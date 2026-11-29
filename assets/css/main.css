@@ -1,5 +1,6 @@
 /* SEITO — i-D direction: white ground, black type, big images */
 :root {
+  --brand: #88271d;
   --ink: #000;
   --ink-2: #333;
   --ink-3: #595959;
@@ -392,3 +393,35 @@ body { padding-top: var(--header-h, 147px); }
 
 .article-body .ig-origin { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
 .article-body .ig-origin a { color: inherit; }
+
+/* ---------- 招牌色 #88271d ---------- */
+::selection { background: var(--brand); color: #fff; }
+/* 選單底線：目前所在頁面與滑過時 */
+.header-left a::after, .header-right a::after, .site-nav a::after { background: var(--brand); }
+/* 分類小字 */
+.kicker, .reel-kicker { color: var(--brand); }
+.filter.is-active { text-decoration-color: var(--brand); }
+/* 滑過時的標題與連結底線 */
+.card .card-title, .text-link { background-image: linear-gradient(var(--brand), var(--brand)); }
+.article-body a { text-decoration-color: var(--brand); text-underline-offset: 3px; }
+/* 大字引言：紅色引號 */
+.article-body blockquote::before {
+  content: "“"; display: block; font-family: Georgia, "Times New Roman", serif;
+  font-size: 80px; line-height: .6; height: 36px; color: var(--brand);
+}
+/* 首頁 Archive：整條紅底色塊 */
+.archive-band {
+  position: relative; color: #fff; background: var(--brand);
+  box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax);
+  padding-top: 48px; padding-bottom: 56px;
+}
+.archive-band .section-title, .archive-band .card-title, .archive-band .text-link, .archive-band .kicker { color: #fff; }
+.archive-band .card .card-title, .archive-band .text-link { background-image: linear-gradient(#fff, #fff); }
+.archive-band .section-head { border-color: #fff; }
+.archive-band .badge { background: #fff; color: var(--brand); }
+/* 頁尾：紅底白字 */
+.site-footer { background: var(--brand); color: #fff; border-top: 0; }
+.site-footer .footer-brand p, .site-footer .footer-meta { color: rgba(255,255,255,.8); }
+.site-footer a { color: #fff; }
+.archive-band { border-top-color: var(--brand); }
+.archive-band + .home-section { border-top: 0; }
