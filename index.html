@@ -61,7 +61,7 @@ body_class: home
     </div>
   </section>
 
-  {% assign rlist = site.reels | sort: "order" %}
+  {% assign rlist = site.reels | sort: "date" | reverse %}
   {% if rlist.size > 0 %}
   <section class="home-section">
     <div class="section-head">

@@ -132,11 +132,11 @@ content:
     path: _reels
     filename: "{primary}.md"
     view:
-      fields: [title, order]
+      fields: [title, date]
     fields:
       - { name: title, label: 標題, type: string, required: true }
       - { name: series, label: 系列（例如 TALK NICE）, type: string }
       - { name: url_ig, label: Instagram 連結, type: string, required: true }
       - { name: cover, label: 封面（直式 9:16）, type: image }
       - { name: preview, label: 預覽短片（3–5 秒、無聲）, type: file }
-      - { name: order, label: 排序（數字小的在前）, type: number }
+      - { name: date, label: 發布日期, type: date }
