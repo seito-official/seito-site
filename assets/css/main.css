@@ -389,3 +389,6 @@ a.filter.is-active { text-decoration: underline; text-decoration-thickness: 2px;
 body { padding-top: var(--header-h, 147px); }
 .site-header.no-anim, .site-header.no-anim * { transition: none !important; }
 @media (max-width: 680px) { .site-nav.is-open { max-height: calc(100vh - 80px); overflow-y: auto; } }
+
+.article-body .ig-origin { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.article-body .ig-origin a { color: inherit; }

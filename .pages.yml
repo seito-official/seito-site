@@ -14,6 +14,7 @@ content:
     fields:
       - { name: title, label: 標題, type: string, required: true }
       - { name: date, label: 發布日期, type: date }
+      - { name: instagram_post, label: IG 原貼文連結, type: string }
       - { name: dek, label: 導言（一句話）, type: text }
       - name: section
         label: Articles 分類

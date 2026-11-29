@@ -1,4 +1,6 @@
 ---
+date: 2026-11-18 22:00:00 +0800
+instagram_post: https://www.instagram.com/p/Df4q4y-GCC2/
 redirect_from: /stories/hadouken-photos/
 title: 日本女高中生一張「被打飛」照片，成為 2013 年最傻的網路遊戲
 dek: 在日本原本叫「魔貫光殺砲」，紅到國外後，甚至舉辦起「波動拳」照片比賽。

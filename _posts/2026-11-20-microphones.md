@@ -1,4 +1,6 @@
 ---
+date: 2026-11-20 12:00:00 +0800
+instagram_post: https://www.instagram.com/p/Df8v41qk94Q/
 redirect_from: /stories/microphones/
 title: 舞臺、音樂、穿搭都有人討論，但你注意過他們的麥克風嗎？
 dek: 從鑲滿寶石的金屬雕花，到意想不到的怪奇造型，歌手們把麥克風變成了配件。

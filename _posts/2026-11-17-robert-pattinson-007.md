@@ -1,4 +1,6 @@
 ---
+date: 2026-11-17 08:00:00 +0800
+instagram_post: https://www.instagram.com/p/Df0mBkQk5yg/
 title: Robert Pattinson 確定接演新一代 007，成為第 7 位「James Bond」
 dek: 從 Sean Connery 到 Daniel Craig，一次回顧歷代 007 與他們的代表作。
 section: article

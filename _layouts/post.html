@@ -17,12 +17,14 @@ layout: default
   {% if page.style == "gallery" %}
     <div class="article-body js-gallery">
       {{ content }}
+      {% if page.instagram_post %}<p class="ig-origin">本文首次刊登於 {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}，<a href="{{ page.instagram_post }}" target="_blank" rel="noopener">在 Instagram 查看原貼文 ↗</a></p>{% endif %}
     </div>
     {% include slider.html %}
   {% else %}
     {% include hero.html %}
     <div class="article-body js-gallery">
       {{ content }}
+      {% if page.instagram_post %}<p class="ig-origin">本文首次刊登於 {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}，<a href="{{ page.instagram_post }}" target="_blank" rel="noopener">在 Instagram 查看原貼文 ↗</a></p>{% endif %}
     </div>
   {% endif %}
 </article>
