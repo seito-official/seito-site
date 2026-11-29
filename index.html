@@ -26,7 +26,7 @@ body_class: home
   <section class="home-section">
     <div class="section-head">
       <h2 class="section-title">Articles</h2>
-      <a class="text-link" href="{{ '/stories/' | relative_url }}">All stories</a>
+      <a class="text-link" href="{{ '/articles/' | relative_url }}">All articles</a>
     </div>
     <div class="grid grid-3">
       {% assign shown = 0 %}
@@ -60,6 +60,19 @@ body_class: home
       {% endfor %}
     </div>
   </section>
+
+  {% assign rlist = site.reels | sort: "order" %}
+  {% if rlist.size > 0 %}
+  <section class="home-section">
+    <div class="section-head">
+      <h2 class="section-title">Reels</h2>
+      <a class="text-link" href="{{ '/reels/' | relative_url }}">All reels</a>
+    </div>
+    <div class="reel-grid">
+      {% for r in rlist limit: 4 %}{% include reel-card.html %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
   {% endif %}
 
   <section class="home-section archive-band">

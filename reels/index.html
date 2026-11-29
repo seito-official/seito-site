@@ -1,0 +1,14 @@
+---
+layout: default
+title: Reels
+---
+<div class="container">
+  <header class="page-head">
+    <h1>Reels</h1>
+    <p>SEITO 的影音企劃與短片，點開即到 Instagram 觀看完整影片。</p>
+  </header>
+  {% assign rlist = site.reels | sort: "order" %}
+  <div class="reel-grid">
+    {% for r in rlist %}{% include reel-card.html %}{% endfor %}
+  </div>
+</div>

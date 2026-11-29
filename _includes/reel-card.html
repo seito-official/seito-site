@@ -1,0 +1,10 @@
+<a class="reel-card" href="{{ r.url_ig }}" target="_blank" rel="noopener" aria-label="在 Instagram 觀看 {{ r.title }}（另開新視窗）">
+  <div class="reel-media">
+    <img src="{{ r.cover | relative_url }}" alt="" loading="lazy">
+    {% if r.preview %}<video data-src="{{ r.preview | relative_url }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
+    <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+    <span class="reel-cta">在 Instagram 觀看 ↗</span>
+  </div>
+  <p class="reel-kicker">Reels{% if r.series and r.series != r.title %} · {{ r.series }}{% endif %}</p>
+  <h3 class="reel-title">{{ r.title }}</h3>
+</a>

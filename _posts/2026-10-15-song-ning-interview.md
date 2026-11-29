@@ -1,4 +1,5 @@
 ---
+redirect_from: /stories/song-ning-interview/
 title: 一首唱著「流浪貓」的歌，她的慵懶煙嗓讓大家無比著迷
 dek: SEITO INTERVIEW：Song Ning 談創作、日更三個月的 Song Cover，以及 12/12 首場個人音樂會。
 section: interview

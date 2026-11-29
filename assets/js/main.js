@@ -111,3 +111,34 @@
     sx = null;
   });
 })();
+
+// Reels：滑鼠移上去（桌機）或捲到畫面中（手機）時播放幾秒靜音預覽
+(function () {
+  var cards = document.querySelectorAll('.reel-card');
+  if (!cards.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  function play(card) {
+    var v = card.querySelector('video'); if (!v) return;
+    if (!v.src) v.src = v.dataset.src;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    card.classList.add('is-playing');
+  }
+  function stop(card) {
+    var v = card.querySelector('video'); if (!v) return;
+    v.pause(); card.classList.remove('is-playing');
+  }
+  var hover = window.matchMedia('(hover: hover)').matches;
+  cards.forEach(function (c) {
+    if (hover) {
+      c.addEventListener('mouseenter', function () { play(c); });
+      c.addEventListener('mouseleave', function () { stop(c); });
+    }
+  });
+  if (!hover && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting && e.intersectionRatio > .6 ? play(e.target) : stop(e.target); });
+    }, { threshold: [0, .6] });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+})();

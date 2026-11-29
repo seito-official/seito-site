@@ -358,3 +358,29 @@ a.filter.is-active { text-decoration: underline; text-decoration-thickness: 2px;
 
 /* portrait covers on project pages: show whole image */
 .project .article-hero img { width: auto; max-width: 100%; height: auto; max-height: 88vh; object-fit: contain; margin: 0 auto; }
+
+/* 分頁標題只留給螢幕閱讀器，畫面上只顯示一句介紹 */
+.page-head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page-head { padding: 48px 0 32px; }
+.page-head p { font-size: 16px; }
+
+/* Reels */
+.reel-grid { padding-bottom: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
+.reel-card { display: block; color: inherit; text-decoration: none; }
+.reel-media { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: #111; }
+.reel-media img, .reel-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-media video { opacity: 0; transition: opacity .3s; }
+.reel-card.is-playing .reel-media video { opacity: 1; }
+.reel-play {
+  position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.45); backdrop-filter: blur(4px);
+}
+.reel-cta {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px;
+  font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #fff;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+}
+.reel-card:hover .reel-cta, .reel-card:focus-visible .reel-cta { text-decoration: underline; text-underline-offset: 4px; }
+.reel-kicker { margin: 12px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.reel-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; }
+@media (max-width: 900px) { .reel-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; } }

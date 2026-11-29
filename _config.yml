@@ -12,19 +12,20 @@ instagram: https://www.instagram.com/seito__official/
 
 plugins:
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
 
-permalink: /stories/:title/
+permalink: /articles/:title/
 
 # Stories 底下的小分類
 sections:
-  - { key: interview, label: 專訪, en: Interviews, path: /stories/interviews/ }
-  - { key: profile, label: 人物誌, en: Profiles, path: /stories/profiles/ }
-  - { key: article, label: 文章, en: Articles, path: /stories/articles/ }
+  - { key: interview, label: 專訪, en: Interviews, path: /articles/interviews/ }
+  - { key: profile, label: 人物誌, en: Profiles, path: /articles/profiles/ }
+  - { key: article, label: 文章, en: Features, path: /articles/features/ }
 
 collections:
   events:
@@ -36,6 +37,8 @@ collections:
   projects:
     output: true
     permalink: /creative/:name/
+  reels:
+    output: false
 
 defaults:
   - scope: { path: "", type: posts }
