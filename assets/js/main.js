@@ -1,14 +1,30 @@
 (function () {
   // Header shrinks after scrolling
   var header = document.getElementById('site-header');
+  // 量出 header 展開時的高度，給頁面頂部留同樣的空間
+  var measure = function () {
+    if (!header) return;
+    var c = header.classList.contains('is-compact');
+    var nav = document.getElementById('site-nav');
+    var open = nav && nav.classList.contains('is-open');
+    header.classList.add('no-anim');
+    if (c) header.classList.remove('is-compact');
+    if (open) nav.classList.remove('is-open');
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    if (c) header.classList.add('is-compact');
+    if (open) nav.classList.add('is-open');
+    void header.offsetHeight;
+    header.classList.remove('no-anim');
+  };
   var onScroll = function () {
-    // 縮小與展開用不同門檻：header 縮小會讓頁面變短約 44px，
-    // 只用同一個門檻時捲到某些位置會來回觸發而跳動
     if (!header) return;
     var y = window.scrollY, c = header.classList.contains('is-compact');
     if (!c && y > 120) header.classList.add('is-compact');
     else if (c && y < 30) header.classList.remove('is-compact');
   };
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
