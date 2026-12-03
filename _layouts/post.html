@@ -2,6 +2,7 @@
 layout: default
 ---
 <article class="article style-{{ page.style | default: 'interleave' }}">
+  {% unless page.style == "gallery" %}<div class="article-top">{% endunless %}
   <header class="article-head">
     {% assign sec = site.sections | where: "key", page.section | first %}
     <span class="kicker">{% if sec %}<a href="{{ sec.path | relative_url }}">{{ sec.label }}</a> · {% endif %}{{ page.category | default: "Story" }}</span>
@@ -13,6 +14,7 @@ layout: default
       <span>{{ page.date | date: "%B %-d, %Y" }}</span>
     </p>
   </header>
+  {% unless page.style == "gallery" %}{% include hero.html %}</div>{% endunless %}
 
   {% if page.style == "gallery" %}
     <div class="article-body js-gallery">
@@ -21,7 +23,6 @@ layout: default
     </div>
     {% include slider.html %}
   {% else %}
-    {% include hero.html %}
     <div class="article-body js-gallery">
       {{ content }}
       {% if page.instagram_post %}<p class="ig-origin">本文首次刊登於 {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}，<a href="{{ page.instagram_post }}" target="_blank" rel="noopener">在 Instagram 查看原貼文 ↗</a></p>{% endif %}
