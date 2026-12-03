@@ -425,3 +425,31 @@ body { padding-top: var(--header-h, 147px); }
 .site-footer a { color: #fff; }
 .archive-band { border-top-color: var(--brand); }
 .archive-band + .home-section { border-top: 0; }
+
+/* ---------- 專訪版型（對應 IG 專訪的設計語言） ---------- */
+.article-body .lede { font-size: 22px; font-weight: 700; line-height: 1.65; margin-bottom: 1.6em; }
+.article-body .qa-head { margin: 3.4em 0 1.1em; padding-top: 16px; border-top: 2px solid var(--ink); }
+.article-body .qa-num { display: block; font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: var(--brand); }
+.article-body .qa-q { margin: .45em 0 0; font-size: 22px; font-weight: 900; line-height: 1.5; }
+.article-body .speaker { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.article-body .pull { margin: 3.2em -6%; text-align: center; }
+.article-body .pull blockquote { margin: 0; }
+.article-body .pull .pull-en { margin: .9em 0 0; font-size: 15px; font-style: italic; line-height: 1.6; color: var(--ink-3); }
+.article-body .pull figcaption { margin-top: .9em; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.article-body .m-full { width: 100vw; max-width: 1280px; position: relative; left: 50%; transform: translateX(-50%); margin-top: 3em; margin-bottom: 3em; }
+.article-body .m-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-left: -12%; margin-right: -12%; }
+.article-body .m-trio img { aspect-ratio: 3 / 4; object-fit: cover; }
+.article-body .info-box { margin: 3em 0; padding: 20px 24px; border-left: 4px solid var(--brand); background: #f6f2f1; font-size: 15px; line-height: 1.8; }
+.article-body .info-box p { margin: 0; }
+.article-body .m-embeds { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-left: -12%; margin-right: -12%; }
+.article-body .m-embeds blockquote { margin: 0 !important; min-width: 0 !important; max-width: 100% !important; font-size: 14px; font-weight: 400; text-align: left; }
+.article-body .m-embeds blockquote::before { content: none; }
+.article-body .embeds-title { margin: 3em 0 1em; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+@media (max-width: 680px) {
+  .article-body .qa-num { font-size: 48px; }
+  .article-body .qa-q { font-size: 19px; }
+  .article-body .lede { font-size: 19px; }
+  .article-body .pull, .article-body .m-trio, .article-body .m-embeds { margin-left: 0; margin-right: 0; }
+  .article-body .m-embeds { grid-template-columns: 1fr; }
+  .article-body .m-trio { gap: 6px; }
+}
