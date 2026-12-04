@@ -515,3 +515,9 @@ html, body { overflow-x: clip; }
   .article-top .article-hero img, .article-top .article-hero video { height: auto; max-height: 85vh; }
 }
 .article-body .split { align-items: center; }
+/* 並排裡每張圖各自帶說明（例如電影劇照的片名） */
+.article-body figure.cell { margin: 0; display: flex; flex-direction: column; }
+.article-body .m-pair > figure.cell img, .article-body .m-trio > figure.cell img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.article-body .m-full > figure.cell img { width: 100%; height: auto; }
+.article-body figure.cell figcaption { margin: 8px 0 0; padding: 0 12px; font-size: 13px; color: var(--ink-3); text-align: left; }
+@media (max-width: 680px) { .article-body .m-trio { grid-template-columns: 1fr; gap: 16px; } }
