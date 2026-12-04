@@ -502,7 +502,7 @@ html, body { overflow-x: clip; }
   .article-body .quote-img img { height: 80vh; }
 }
 /* 文章開頭：標題與封面左右並排，封面填滿右半邊（i-D 式） */
-.article-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: calc(100vh - 150px); border-bottom: 1px solid var(--line); }
+.article-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: calc(100vh - 150px); }
 .article-top .article-head { align-items: flex-start; text-align: left; padding: 48px clamp(24px, 5vw, 80px); max-width: none; margin: 0; }
 .article-top .article-head .dek { max-width: 560px; }
 .article-top .article-meta { justify-content: flex-start; }

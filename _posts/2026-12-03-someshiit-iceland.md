@@ -8,7 +8,7 @@ category: Music
 author: SEITO 編輯部
 featured: false
 style: interleave
-cover: /assets/uploads/stories/someshiit-iceland/18.jpg
+cover: /assets/uploads/stories/someshiit-iceland/03.jpg
 ---
 
 <p class="lede">十一月初，當 <a href="https://www.instagram.com/someshiitonthemic/">someshiit 山姆</a>受邀登上冰島 <a href="https://www.instagram.com/icelandairwaves/">Iceland Airwaves</a> 音樂節演出之際，我們將一臺一次性即可拍相機交給他，希望透過他的視角看看「世界的盡頭」是什麼模樣，同時也問問他內心對於本趟旅程的想法。</p>
@@ -43,7 +43,7 @@ cover: /assets/uploads/stories/someshiit-iceland/18.jpg
 
 <figure class="quote-img"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/17.jpg" alt=""><div class="qi-text"><blockquote>盡力讓我的一字一句，在聽眾的耳朵裡都能夠是一個畫面。</blockquote></div></figure>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/21.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/18.jpg" alt=""></figure>
 
 <div class="qa-head"><span class="qa-num">Q4</span><h3 class="qa-q">除了音樂節之外，這趟冰島之旅還有哪些你已經安排好的行程，或是出乎意料之外的事？</h3></div>
 
@@ -59,7 +59,7 @@ cover: /assets/uploads/stories/someshiit-iceland/18.jpg
 
 <figure class="quote-img"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/24.jpg" alt=""><div class="qi-text"><blockquote>一趟旅程最深刻的，往往不是期待中的目的地，而是路上不期而遇的那些什麼。</blockquote></div></figure>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/03.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/21.jpg" alt=""></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q5</span><h3 class="qa-q">在冰島寒天凍地的環境下，你這次準備了哪些穿搭來對抗這個天氣？</h3></div>
 <p>很榮幸在前往冰島前收到了 The North Face 的邀請，讓我能夠在全身都是 The North Face 的前提下，迎戰極端的溫度與氣候。</p>
 <p>除了守護頭與脖子的頭套毛帽，還有意外拯救僵硬雙手的手套之外，我的 MVP 應該就是無視內搭的保暖之王 Baltoro Jacket；最後值得一提的則是擁有拉鍊口袋的圍巾，只能說在穿得厚重時有個溫暖並且還能夠放置小物的圍巾是非常重要的。</p>

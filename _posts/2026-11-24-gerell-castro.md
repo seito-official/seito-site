@@ -8,7 +8,7 @@ category: Culture
 author: SEITO 編輯部
 featured: false
 style: interleave
-cover: /assets/uploads/stories/gerell-castro/06.jpg
+cover: /assets/uploads/stories/gerell-castro/cover.jpg
 cover_video: /assets/uploads/stories/gerell-castro/cover.mp4
 thumb: /assets/uploads/stories/gerell-castro/cover.jpg
 ---

@@ -8,7 +8,7 @@ category: Music
 author: SEITO 編輯部
 featured: false
 style: interleave
-cover: /assets/uploads/stories/weeknd-hk/still-02.jpg
+cover: /assets/uploads/stories/weeknd-hk/still-01.jpg
 ---
 [The Weeknd](https://www.instagram.com/theweeknd/) 花了三週，把這封寫給香港的情書完整交了出來。
 
@@ -26,7 +26,7 @@ cover: /assets/uploads/stories/weeknd-hk/still-02.jpg
 <p>連單曲封面也有講究。封面由攝影師杜可風（Christopher Doyle）拍攝；他正是《重慶森林》的攝影師，而那部電影的女主角，就是王菲。此次 MV 的女主角則由演唱會版的模特兒<a href="https://www.instagram.com/__wiwenwen__/">王柳雯</a>，替換成中國超模<a href="https://www.instagram.com/mingxi11/">奚夢瑤</a>主演。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/weeknd-hk/still-01.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/weeknd-hk/still-03.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/weeknd-hk/still-02.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/weeknd-hk/still-03.jpg" alt=""></figure>
 
 1993 年的粵語歌、1995 年的電影，到 2026 年重新演繹的歌手。
 
