@@ -1,6 +1,6 @@
 ---
 program: wear-story
-title: "HowZ × 刺青匠人 YORK：何謂「職人」"
+title: "HowZ × 刺青匠人 YORK"
 series: WEAR STORY PROJECT EP.02
 note: w/ STORY WEAR、寶島製造 共同策劃製作
 date: 2026-11-18

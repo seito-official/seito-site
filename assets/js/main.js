@@ -41,7 +41,7 @@
 
   // Mark current section in nav
   var path = location.pathname;
-  document.querySelectorAll('.site-nav a').forEach(function (a) {
+  document.querySelectorAll('.site-nav > a, .site-nav .nav-item > a').forEach(function (a) {
     var href = a.getAttribute('href');
     if (href && href !== '/' && path.indexOf(href.replace(/index\.html$/, '')) !== -1) {
       a.setAttribute('aria-current', 'page');

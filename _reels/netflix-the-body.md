@@ -1,5 +1,5 @@
 ---
-title: "Netflix《The Body》：首播 5 天累積 510 萬次觀看"
+title: "NETFLIX 這部新劇一上線，首播五天就破 510 萬次點閱？"
 date: 2026-11-30 17:52:37 +0800
 url_ig: https://www.instagram.com/reel/DgXIGWgTEIz/
 cover: /assets/uploads/reels/netflix-the-body/cover.jpg

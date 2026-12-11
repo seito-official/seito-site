@@ -1,5 +1,5 @@
 ---
-title: "HowZ × 改裝匠人 WINSTON：何謂「職人」"
+title: "HowZ × 改裝匠人 WINSTON"
 series: WEAR STORY PROJECT EP.03
 program: wear-story
 note: w/ STORY WEAR、寶島製造 共同策劃製作
