@@ -1,0 +1,9 @@
+---
+title: "HowZ × 木工匠人 ZAC：何謂「職人」"
+series: WEAR STORY PROJECT EP.01
+note: w/ STORY WEAR、寶島製造 共同策劃製作
+date: 2026-11-25 11:54:47 +0800
+url_ig: https://www.instagram.com/reel/DgJnLHLv4Aq/
+cover: /assets/uploads/reels/wear-story-project-ep01/cover.jpg
+preview: /assets/uploads/reels/wear-story-project-ep01/preview.mp4
+---
