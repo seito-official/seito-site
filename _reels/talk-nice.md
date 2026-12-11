@@ -1,5 +1,5 @@
 ---
-title: TALK NICE
+title: "TALK NICE - Josh"
 series: TALK NICE
 url_ig: https://www.instagram.com/p/De-8hNAzbDE/
 cover: /assets/uploads/reels/talk-nice/cover.jpg
