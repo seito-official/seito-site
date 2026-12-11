@@ -131,6 +131,7 @@
     if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
     sx = null;
   });
+
 })();
 
 // Reels：滑鼠移上去（桌機）或捲到畫面中（手機）時播放幾秒靜音預覽
@@ -162,4 +163,37 @@
     }, { threshold: [0, .6] });
     cards.forEach(function (c) { io.observe(c); });
   }
+})();
+
+(function () {
+  // Mega menu: hover intent + group switching
+  document.querySelectorAll('.nav-item.has-mega').forEach(function (item) {
+    var t; var mega = item.querySelector('[data-mega]');
+    var open = function () { clearTimeout(t); t = setTimeout(function () {
+      document.querySelectorAll('.nav-item.has-mega.is-open').forEach(function (o) { if (o !== item) o.classList.remove('is-open'); });
+      item.classList.add('is-open'); }, 90); };
+    var close = function () { clearTimeout(t); t = setTimeout(function () { item.classList.remove('is-open'); reset(); }, 220); };
+    var links = mega.querySelectorAll('.mega-list a'), groups = mega.querySelectorAll('.mega-group');
+    var show = function (key, swap) {
+      links.forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('data-group') === key); });
+      groups.forEach(function (g) {
+        var on = g.getAttribute('data-group') === key;
+        if (on && !g.classList.contains('is-on') && swap) {
+          g.classList.add('is-swap'); g.querySelectorAll('.mega-card').forEach(function (c) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; });
+        }
+        g.classList.toggle('is-on', on);
+      });
+    };
+    var reset = function () { setTimeout(function () { if (!item.classList.contains('is-open')) { groups.forEach(function (g) { g.classList.remove('is-swap'); }); show('all', false); } }, 600); };
+    item.addEventListener('mouseenter', open);
+    item.addEventListener('mouseleave', close);
+    item.addEventListener('focusin', function () { clearTimeout(t); item.classList.add('is-open'); });
+    item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) close(); });
+    item.addEventListener('keydown', function (e) { if (e.key === 'Escape') { item.classList.remove('is-open'); item.querySelector('a').focus(); } });
+    links.forEach(function (l) {
+      var k = l.getAttribute('data-group');
+      l.addEventListener('mouseenter', function () { show(k, true); });
+      l.addEventListener('focus', function () { show(k, true); });
+    });
+  });
 })();

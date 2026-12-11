@@ -1,0 +1,5 @@
+<a class="mega-card" href="{{ item.url | relative_url }}">
+  <span class="mega-thumb">{% assign pic = item.thumb | default: item.cover %}{% if pic %}<img src="{{ pic | relative_url }}" alt="" loading="lazy">{% endif %}</span>
+  <span class="mega-title">{{ item.title }}</span>
+  <span class="mega-date">{{ item.date | date: "%Y.%m.%d" }}</span>
+</a>

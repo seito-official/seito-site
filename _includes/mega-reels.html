@@ -1,0 +1,22 @@
+<div class="mega" data-mega>
+  <div class="mega-inner">
+    <ul class="mega-list">
+      <li><a href="{{ '/reels/' | relative_url }}" data-group="all" class="is-on"><span>全部</span><i aria-hidden="true">→</i></a></li>
+      {% for p in site.reel_programs %}<li><a href="{{ p.path | relative_url }}" data-group="{{ p.key }}"><span>{{ p.label }}</span><i aria-hidden="true">→</i></a></li>{% endfor %}
+    </ul>
+    {% assign rl = site.reels | sort: "date" | reverse %}
+    <div class="mega-stage is-reels">
+      <p class="mega-label">Latest</p>
+      <div class="mega-group is-on" data-group="all">
+        {% for r in rl limit: 4 %}{% include mega-reel.html %}{% endfor %}
+      </div>
+      {% for p in site.reel_programs %}
+      <div class="mega-group" data-group="{{ p.key }}">
+        {% assign n = 0 %}
+        {% for r in rl %}{% if r.program == p.key and n < 4 %}{% include mega-reel.html %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+        {% if n == 0 %}<p class="mega-empty">即將登場。</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

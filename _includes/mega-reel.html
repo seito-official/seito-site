@@ -1,0 +1,5 @@
+<a class="mega-card" href="{{ r.url_ig }}" target="_blank" rel="noopener">
+  <span class="mega-thumb"><img src="{{ r.cover | relative_url }}" alt="" loading="lazy"></span>
+  <span class="mega-title">{{ r.title }}</span>
+  <span class="mega-date">{% if r.series %}{{ r.series }} · {% endif %}{{ r.date | date: "%Y.%m.%d" }}</span>
+</a>
