@@ -1,4 +1,5 @@
 ---
+program: get-it-done
 series: GET IT DONE
 title: "GET IT DONE - someshiit 山姆"
 date: 2026-09-19

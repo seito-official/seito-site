@@ -1,4 +1,5 @@
 ---
+program: seito-talk
 title: "SEITO TALK 010 w/ SHINGO ARAI"
 series: SEITO TALK
 date: 2026-11-04

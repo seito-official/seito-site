@@ -1,4 +1,5 @@
 ---
+program: talk-nice
 title: "TALK NICE - Josh"
 series: TALK NICE
 url_ig: https://www.instagram.com/p/De-8hNAzbDE/

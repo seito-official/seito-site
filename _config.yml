@@ -28,6 +28,14 @@ sections:
   - { key: diary, label: Diary, en: Diary, path: /articles/diary/ }
   - { key: article, label: 文章, en: Features, path: /articles/features/ }
 
+reel_programs:
+  - { key: talk-nice, label: TALK NICE, path: /reels/talk-nice/, intro: "TALK NICE 的完整集數。" }
+  - { key: get-it-done, label: GET IT DONE, path: /reels/get-it-done/, intro: "GET IT DONE：每一集定義一個任務，和來賓一起把它做好。" }
+  - { key: knock-knock, label: KNOCK KNOCK, path: /reels/knock-knock/, intro: "KNOCK KNOCK：走進實體店舖，用一連串情境題帶出來賓與店的故事。" }
+  - { key: seito-talk, label: SEITO TALK, path: /reels/seito-talk/, intro: "SEITO TALK：與聯名或系列背後的創作者對談，聊作品之所以成形的原因。" }
+  - { key: 60-seconds, label: 請給我 60 秒, path: /reels/60-seconds/, intro: "請給我 60 秒的完整集數。" }
+  - { key: wear-story, label: WEAR STORY PROJECT, path: /reels/wear-story/, intro: "WEAR STORY PROJECT：與 STORY WEAR、寶島製造共同策劃，和各領域的匠人聊何謂「職人」。" }
+
 collections:
   events:
     output: true

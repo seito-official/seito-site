@@ -1,0 +1,23 @@
+<div class="container">
+  <header class="page-head">
+    <h1>Reels</h1>
+    <p>{{ list_intro | default: "SEITO 的影音企劃與短片，點開即到 Instagram 觀看完整影片。" }}</p>
+  </header>
+  <nav class="filter-bar" aria-label="Reels 節目">
+    <a class="filter{% if list_key == nil or list_key == '' %} is-active{% endif %}" href="{{ '/reels/' | relative_url }}">全部</a>
+    {% for p in site.reel_programs %}
+    <a class="filter{% if list_key == p.key %} is-active{% endif %}" href="{{ p.path | relative_url }}">{{ p.label }}</a>
+    {% endfor %}
+  </nav>
+  {% assign rlist = site.reels | sort: "date" | reverse %}
+  {% assign shown = 0 %}
+  <div class="reel-grid">
+    {% for r in rlist %}
+      {% if list_key == nil or list_key == "" or r.program == list_key %}
+        {% include reel-card.html %}
+        {% assign shown = shown | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if shown == 0 %}<p class="empty">即將登場。</p>{% endif %}
+</div>
