@@ -9,16 +9,10 @@
     <a class="filter{% if list_key == s.key %} is-active{% endif %}" href="{{ s.path | relative_url }}">{{ s.label }}</a>
     {% endfor %}
   </nav>
-  {% assign shown = 0 %}
-  <div class="grid grid-3">
-    {% for item in site.posts %}
-      {% assign item_key = item.section | default: "article" %}
-      {% if list_key == nil or list_key == "" or item_key == list_key %}
-        {% assign card_ratio = "45" %}
-        {% include card.html %}
-        {% assign shown = shown | plus: 1 %}
-      {% endif %}
-    {% endfor %}
-  </div>
+  {% assign shown = 0 %}{% assign wall_items = "" | split: "" %}
+  {% for item in site.posts %}{% assign item_key = item.section | default: "article" %}
+    {% if list_key == nil or list_key == "" or item_key == list_key %}{% assign wall_items = wall_items | push: item %}{% assign shown = shown | plus: 1 %}{% endif %}
+  {% endfor %}
+  {% if shown > 0 %}{% assign wall_lead = "1" %}{% assign wall_limit = nil %}{% assign wall_more_href = nil %}{% assign wall_more_label = nil %}{% assign wall_more_small = nil %}{% include wall.html %}{% endif %}
   {% if shown == 0 %}<p class="empty">{{ list_empty | default: "即將登場。" }}</p>{% endif %}
 </div>

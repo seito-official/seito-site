@@ -1,0 +1,26 @@
+{% comment %}
+  Tangram wall: rows of equal height, widths follow each cover's ratio, rows fill edge to edge.
+  Inputs: wall_items (array of posts), wall_lead ("1" for a taller first row), wall_limit.
+  Quote tiles come from the first pull quote of articles in the list.
+{% endcomment %}
+<div class="wall" data-wall data-lead="{{ wall_lead | default: '0' }}" data-more-href="{{ wall_more_href | default: site.instagram }}" data-more-label="{{ wall_more_label | default: '在 Instagram 看更多' }}" data-more-small="{{ wall_more_small | default: 'Instagram →' }}">
+  {% assign wn = 0 %}
+  {% for item in wall_items %}{% if wall_limit and wn >= wall_limit %}{% break %}{% endif %}
+  {% assign pic = item.thumb | default: item.cover %}{% assign t = site.data.thumbs[pic] %}
+  {% if t %}{% assign wr = t.w | times: 1.0 | divided_by: t.h %}{% else %}{% assign wr = 0.8 %}{% endif %}
+  {% assign sec = site.sections | where: "key", item.section | first %}
+  <a class="tile" href="{{ item.url | relative_url }}" data-r="{{ wr }}">
+    <span class="tile-im">{% if pic %}<img src="{{ pic | relative_url }}" alt="" loading="lazy">{% endif %}</span>
+    <span class="tile-cap"><span class="kicker">{% if sec and item.section != "article" %}{{ sec.label }} · {% endif %}{{ item.category | default: "Story" }}</span><span class="tile-t">{{ item.title }}</span></span>
+  </a>
+  {% assign wn = wn | plus: 1 %}{% endfor %}
+  <template data-quotes>
+    {% assign qn = 0 %}
+    {% for item in wall_items %}{% if qn >= 6 %}{% break %}{% endif %}
+      {% assign parts = item.content | split: '<figure class="pull"><blockquote>' %}
+      {% if parts.size > 1 %}{% assign q = parts[1] | split: '</blockquote>' | first | strip_html | strip %}
+      <a class="tile qtile{% cycle 'qc': '', ' ink' %}" href="{{ item.url | relative_url }}" data-r="0.9"><blockquote>{{ q }}</blockquote><small>{{ item.title | truncate: 26 }} →</small></a>
+      {% assign qn = qn | plus: 1 %}{% endif %}
+    {% endfor %}
+  </template>
+</div>

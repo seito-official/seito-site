@@ -33,6 +33,6 @@ section: article
 
 <figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/invincible-vans/13.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/invincible-vans/14.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/invincible-vans/15.jpg" alt=""></figure>
 
-<figure class="m-single"><img src="{{ site.baseurl }}/assets/uploads/stories/invincible-vans/16.jpg" alt=""></figure>
-
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/invincible-vans/16.jpg" alt=""></figure><div class="split-text">
 <div class="info-box"><p>▍發售資訊<br>▍名稱｜INVINCIBLE® x Vans「Crash Work」LX Authentic<br>▍時間｜2026 年 12 月 19 日（六）；官網抽籤 12 月 10 日至 12 月 17 日中午 12 點<br>▍地點｜INVINCIBLE® 臺北、信義 A11、臺中、高雄新光三越左營店，以及上海、成都與雅加達門市；Vans 全球指定門市與臺灣官方網站同步發售<br>▍深藍色為 INVINCIBLE® 獨家限定款</p></div>
+</div></section>

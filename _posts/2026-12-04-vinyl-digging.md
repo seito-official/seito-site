@@ -44,7 +44,7 @@ section: article
 
 <figure class="pull"><blockquote>挖唱片的樂趣，不在於找到的唱片多稀有，而在於「找」這件事本身。</blockquote></figure>
 
-花上時間、碰碰運氣，也同樣接受空手而回；但當你遇見被一張意料之外的唱片擊中的時刻，就足夠記得很久很久。
-
-<figure class="m-single"><video src="{{ site.baseurl }}/assets/uploads/stories/vinyl/v12.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/vinyl/v12.jpg" autoplay muted loop playsinline controls preload="metadata"></video></figure>
+<section class="split rev"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/vinyl/v12.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/vinyl/v12.jpg" autoplay muted loop playsinline controls preload="metadata"></video></figure><div class="split-text">
+<p>花上時間、碰碰運氣，也同樣接受空手而回；但當你遇見被一張意料之外的唱片擊中的時刻，就足夠記得很久很久。</p>
+</div></section>
 

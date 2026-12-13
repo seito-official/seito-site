@@ -35,7 +35,7 @@ section: article
 <figure class="pull"><blockquote>一份告訴你別再複製貼上的清單，本身也可能成為下一個被複製的範本。</blockquote></figure>
 </div></section>
 
-或許 2027 年該回答的，並不是人們會不會離開演算法，而是當「個人風格」也被寫進趨勢預測，我們還能不能分辨哪些選擇真的是從自己出發。
-
-<figure class="m-single"><img src="{{ site.baseurl }}/assets/uploads/stories/pinterest-2027/06.jpg" alt=""></figure>
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/pinterest-2027/06.jpg" alt=""></figure><div class="split-text">
+<p>或許 2027 年該回答的，並不是人們會不會離開演算法，而是當「個人風格」也被寫進趨勢預測，我們還能不能分辨哪些選擇真的是從自己出發。</p>
+</div></section>
 

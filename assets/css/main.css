@@ -643,3 +643,56 @@ html, body { overflow-x: clip; }
 .essay-item, .merch-gallery figure { background: transparent; }
 .essay-item img, .merch-gallery img { height: auto; object-fit: contain; }
 .essay-item:hover img, .merch-gallery figure:hover img { transform: none; }
+
+/* ==========================================================
+   Article opening — the cover decides the layout.
+   is-port: title on the left (sticky), cover on the right at full column width;
+            a tall cover simply runs past the fold and is revealed by scrolling (i-D).
+   is-land: cover full-bleed on top, title beneath.
+   ========================================================== */
+.article-top.is-port { align-items: start; min-height: 0; }
+.article-top.is-port .article-head {
+  position: sticky; top: var(--header-h, 147px); align-self: start;
+  min-height: calc(100vh - var(--header-h, 147px)); justify-content: center;
+}
+.article-top.is-port .article-hero { height: auto; display: block; }
+.article-top.is-port .article-hero img, .article-top.is-port .article-hero video { width: 100%; height: auto; max-height: none; object-fit: contain; }
+.article-top.is-land { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.article-top.is-land .article-hero { order: -1; height: auto; display: block; }
+.article-top.is-land .article-hero img { width: 100%; height: auto; max-height: none; }
+.article-top.is-land .article-head {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 48px; align-items: end;
+  padding: 40px clamp(24px, 5vw, 96px) 8px;
+}
+.article-top.is-land .article-head .kicker { grid-column: 1; }
+.article-top.is-land .article-head h1 { grid-column: 1; grid-row: 2 / span 2; margin-bottom: 0; }
+.article-top.is-land .article-head .dek { grid-column: 2; grid-row: 2; align-self: end; }
+.article-top.is-land .article-head .article-meta { grid-column: 2; grid-row: 3; }
+@media (max-width: 900px) {
+  .article-top.is-port .article-head { position: static; min-height: 0; }
+  .article-top.is-land .article-head { grid-template-columns: 1fr; }
+  .article-top.is-land .article-head h1, .article-top.is-land .article-head .dek, .article-top.is-land .article-head .article-meta { grid-column: 1; grid-row: auto; }
+}
+
+/* ==========================================================
+   Tangram wall (home + article lists): equal-height rows that
+   fill the width exactly; widths follow each cover. Laid out by main.js.
+   ========================================================== */
+.wall { margin: 8px 0 24px; }
+.wall-row { display: flex; gap: 14px; margin-bottom: 44px; align-items: stretch; }
+.wall .tile { display: flex; flex-direction: column; color: var(--ink); min-width: 0; flex: 0 0 auto; }
+.wall .tile-im { display: block; background: var(--placeholder); }
+.wall .tile-im img { display: block; width: 100%; height: 100%; transition: opacity .3s var(--ease); }
+.wall .tile:hover .tile-im img { opacity: .86; }
+.wall .tile-cap { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.wall .tile-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 19px; font-weight: 900; line-height: 1.32; min-height: 2.64em; transition: color .25s var(--ease); }
+.wall-row.is-lead .tile-t { font-size: 26px; }
+.wall .tile:hover .tile-t { color: var(--brand); }
+.wall .qtile { justify-content: space-between; background: var(--brand); color: #fff; padding: 28px; }
+.wall .qtile.ink { background: var(--ink); }
+.wall .qtile blockquote { margin: 0; font-size: clamp(19px, 1.7vw, 28px); font-weight: 900; line-height: 1.38; }
+.wall .qtile blockquote::before { content: none; }
+.wall .qtile small { font-size: 12px; font-weight: 700; letter-spacing: .1em; opacity: .85; }
+.wall .qtile:hover { opacity: .92; }
+.wall:not(.is-built) .tile { width: calc(33% - 10px); display: inline-flex; vertical-align: top; margin: 0 10px 40px 0; }
+@media (max-width: 680px) { .wall-row { gap: 8px; margin-bottom: 32px; } .wall .tile-t { font-size: 15px; } .wall-row.is-lead .tile-t { font-size: 19px; } .wall .qtile { padding: 18px; } }

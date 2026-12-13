@@ -2,7 +2,8 @@
 layout: default
 ---
 <article class="article style-{{ page.style | default: 'interleave' }}">
-  {% unless page.style == "gallery" %}<div class="article-top">{% endunless %}
+  {% assign ct = site.data.thumbs[page.cover] %}{% assign top_cls = "is-port" %}{% if ct and page.cover_video == nil %}{% assign wlim = ct.h | times: 1.15 %}{% if ct.w > wlim %}{% assign top_cls = "is-land" %}{% endif %}{% endif %}
+  {% unless page.style == "gallery" %}<div class="article-top {{ top_cls }}">{% endunless %}
   <header class="article-head">
     {% assign sec = site.sections | where: "key", page.section | first %}
     <span class="kicker">{% if sec %}<a href="{{ sec.path | relative_url }}">{{ sec.label }}</a> · {% endif %}{{ page.category | default: "Story" }}</span>

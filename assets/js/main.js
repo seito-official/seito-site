@@ -247,3 +247,71 @@
   });
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { rows.forEach(layout); }, 120); });
 })();
+
+// Tangram wall: justified rows (no crop, no gaps), quote tiles woven in.
+(function () {
+  document.querySelectorAll('[data-wall]').forEach(function (wall) {
+    var tiles = Array.prototype.slice.call(wall.querySelectorAll(':scope > .tile'));
+    var tpl = wall.querySelector('template[data-quotes]');
+    var qs = tpl ? Array.prototype.slice.call(tpl.content.children) : [];
+    var seq = [], used = {};
+    tiles.forEach(function (t, i) {
+      seq.push(t);
+      if (i % 5 === 4 && i < tiles.length - 2) {
+        // next quote whose article isn't among the tiles just shown
+        var near = tiles.slice(Math.max(0, i - 5), i + 3).map(function (x) { return x.getAttribute('href'); });
+        for (var k = 0; k < qs.length; k++) {
+          var h = qs[k].getAttribute('href');
+          if (!used[h] && near.indexOf(h) < 0) { used[h] = 1; seq.push(qs[k].cloneNode(true)); break; }
+        }
+      }
+    });
+    var lead = wall.getAttribute('data-lead') === '1', GAP;
+    function build() {
+      var W = wall.clientWidth; if (!W) return;
+      GAP = W < 680 ? 8 : 14;
+      var frag = document.createDocumentFragment(), i = 0, rowNo = 0;
+      while (i < seq.length) {
+        var target = (lead && rowNo === 0) ? Math.min(window.innerHeight * 0.62, 620) : (W < 680 ? 200 : W < 1100 ? 280 : 340);
+        var row = [], sum = 0;
+        while (i < seq.length) {
+          var r0 = parseFloat(seq[i].getAttribute('data-r')) || 1;
+          var before = sum * target + GAP * Math.max(0, row.length - 1);
+          var after = (sum + r0) * target + GAP * row.length;
+          // stop before an item that would overshoot more than the current gap
+          if (row.length && after > W && (after - W) > (W - before)) break;
+          row.push(seq[i]); sum += r0; i++;
+          if (after >= W) break;
+        }
+        var natural = sum * target + GAP * (row.length - 1);
+        // a nearly full last row is simply stretched; otherwise a closing tile fills it
+        var full = i < seq.length || natural >= W - Math.max(260, W * 0.22);
+        var h = full ? (W - GAP * (row.length - 1)) / sum : target;
+        var el = document.createElement('div'); el.className = 'wall-row' + (lead && rowNo === 0 ? ' is-lead' : '');
+        row.forEach(function (t) {
+          var r = parseFloat(t.getAttribute('data-r')) || 1;
+          t.style.width = (r * h) + 'px';
+          var im = t.querySelector('.tile-im'); if (im) im.style.height = h + 'px'; else t.style.minHeight = h + 'px';
+          el.appendChild(t);
+        });
+        if (!full && row.length) {
+          var last = row[row.length - 1];
+          if (last.classList.contains('qtile')) { last.style.width = ''; last.style.flex = '1'; }
+          else {
+            var more = document.createElement('a'); more.className = 'tile qtile ink'; more.href = wall.getAttribute('data-more-href'); more.style.flex = '1'; more.style.minHeight = h + 'px';
+            if (/^https?:/.test(more.href) && more.host !== location.host) { more.target = '_blank'; more.rel = 'noopener'; }
+            more.innerHTML = '<blockquote></blockquote><small></small>';
+            more.querySelector('blockquote').textContent = wall.getAttribute('data-more-label');
+            more.querySelector('small').textContent = wall.getAttribute('data-more-small'); el.appendChild(more);
+          }
+        }
+        frag.appendChild(el); rowNo++;
+      }
+      wall.querySelectorAll('.wall-row').forEach(function (r) { r.remove(); });
+      wall.insertBefore(frag, tpl || null);
+      wall.classList.add('is-built');
+    }
+    build();
+    var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(build, 150); });
+  });
+})();
