@@ -1,0 +1,134 @@
+---
+layout: default
+title: 版面試版
+noindex: true
+sitemap: false
+permalink: /lab/
+---
+{% assign vir = site.posts | where_exp: "p", "p.url contains 'virgil'" | first %}
+{% assign tnf = site.posts | where_exp: "p", "p.url contains 'tnf-skims'" | first %}
+<style>
+.lab-note { max-width: 860px; margin: 0 auto; padding: 56px var(--gutter) 28px; }
+.lab-note .k { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--brand); text-transform: uppercase; }
+.lab-note h2 { margin: 8px 0 10px; font-size: 28px; font-weight: 900; }
+.lab-note p { margin: 0; color: var(--ink-2); line-height: 1.7; }
+.lab-sep { border: 0; border-top: 1px solid var(--line); margin: 72px 0 0; }
+
+/* ---------- A. portrait cover: image sets its own width, title takes the rest ---------- */
+.top-port { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: calc(100vh - var(--header-h, 147px)); min-height: 560px; }
+.top-port .head { display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(24px, 5vw, 96px); gap: 22px; }
+.top-port h1 { margin: 0; font-size: clamp(44px, 5.6vw, 104px); font-weight: 900; line-height: 1.05; letter-spacing: -.02em; }
+.top-port img { display: block; height: calc(100vh - var(--header-h, 147px)); min-height: 560px; width: auto; max-width: none; }
+.kick { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--brand); text-transform: uppercase; }
+.dekx { max-width: 640px; font-size: 20px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+.meta { font-size: 14px; color: var(--ink-3); }
+
+/* ---------- B. landscape cover: full-bleed image, title beneath ---------- */
+.top-land img { display: block; width: 100%; height: auto; }
+.top-land .head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: end; padding: 40px clamp(24px, 5vw, 96px) 0; }
+.top-land h1 { margin: 10px 0 0; font-size: clamp(40px, 4.6vw, 84px); font-weight: 900; line-height: 1.06; letter-spacing: -.02em; }
+
+/* ---------- C. single portrait inside an article ---------- */
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cmp > div { padding: 32px 0 40px; }
+.cmp > div + div { border-left: 1px solid var(--line); }
+.cmp .lbl { padding: 0 24px 18px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.cmp .old img { display: block; height: 520px; width: auto; max-width: none; margin: 0 auto; }
+.cmp .new { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.cmp .new img { display: block; height: 520px; width: auto; max-width: none; }
+.cmp .new p { margin: 0; padding: 0 32px; font-size: 17px; line-height: 1.9; }
+
+/* ---------- D. tangram / justified wall ---------- */
+.wall { padding: 0 var(--gutter) 80px; }
+.wall-row { display: flex; gap: 14px; margin-bottom: 40px; }
+.tile { display: flex; flex-direction: column; color: var(--ink); min-width: 0; }
+.tile .im { display: block; overflow: hidden; background: var(--placeholder); }
+.tile .im img { display: block; width: 100%; height: 100%; transition: opacity .3s; }
+.tile:hover .im img { opacity: .85; }
+.tile .cap { margin-top: 12px; }
+.tile .cat { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.tile .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-weight: 900; line-height: 1.3; font-size: 18px; min-height: 2.6em; }
+.wall-row.is-lead .tile .t { font-size: 26px; }
+.tile:hover .t { color: var(--brand); }
+.qtile { display: flex; flex-direction: column; justify-content: space-between; background: var(--brand); color: #fff; padding: 28px; }
+.qtile blockquote { margin: 0; font-size: clamp(20px, 1.8vw, 30px); font-weight: 900; line-height: 1.35; }
+.qtile small { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.qtile.ink { background: var(--ink); }
+@media (max-width: 900px) {
+  .top-port { grid-template-columns: 1fr; height: auto; }
+  .top-port img { width: 100%; height: auto; }
+  .top-land .head, .cmp, .cmp .new { grid-template-columns: 1fr; }
+  .cmp .old img, .cmp .new img { height: auto; width: 100%; }
+}
+</style>
+
+<div class="lab-note"><div class="k">試版 · 不會出現在選單</div><h2>圖片決定版面，不裁圖也不留白</h2><p>以下四個區塊都是真實文章與原始圖片。A、B 是文章開頭依封面方向換配置；C 是內文直式單張的前後對比；D 是列表頁的七巧板圖牆。</p></div>
+
+<div class="lab-note"><div class="k">A · 直式封面</div><p>封面固定為整個螢幕高，寬度照比例；標題吃掉剩下的寬度。</p></div>
+<section class="top-port">
+  <div class="head"><span class="kick">文章 · Culture</span><h1>{{ vir.title }}</h1><p class="dekx">{{ vir.dek }}</p><span class="meta">Words by <b>SEITO 編輯部</b>　{{ vir.date | date: "%B %-d, %Y" }}</span></div>
+  <img src="{{ vir.cover | relative_url }}" alt="">
+</section>
+
+<hr class="lab-sep">
+<div class="lab-note"><div class="k">B · 橫式封面</div><p>封面滿版橫跨整個寬度，標題接在圖片下方。</p></div>
+<section class="top-land">
+  <img src="{{ tnf.cover | relative_url }}" alt="">
+  <div class="head"><div><span class="kick">文章 · Fashion</span><h1>{{ tnf.title }}</h1></div><div><p class="dekx">{{ tnf.dek }}</p><p class="meta" style="margin-top:14px">Words by <b>SEITO 編輯部</b>　{{ tnf.date | date: "%B %-d, %Y" }}</p></div></div>
+</section>
+
+<hr class="lab-sep">
+<div class="lab-note"><div class="k">C · 內文的直式單張</div><p>左邊是現在的置中單張（兩側留白）；右邊是改成圖文並排，白邊變成文字的位置。</p></div>
+<div class="cmp">
+  <div class="old"><div class="lbl">現在</div><img src="{{ '/assets/uploads/stories/virgil-codes/06.jpg' | relative_url }}" alt=""></div>
+  <div class="new-wrap"><div class="lbl">試版</div><div class="new"><img src="{{ '/assets/uploads/stories/virgil-codes/06.jpg' | relative_url }}" alt=""><p>你願意把想像拆成一些小事：畫下一張草圖、寄出一封信、做出一個未臻完美的 demo；這些過程或許彆扭尷尬，也跟社群上被大家看見的成功相差甚遠，但卻是實際存在、循序漸進的踏實。</p></div></div>
+</div>
+
+<hr class="lab-sep">
+<div class="lab-note"><div class="k">D · 列表頁七巧板</div><p>每一排等高、寬度照圖片比例，剛好填滿左右；第一排是大排。排不滿的地方用品牌紅或黑色的金句塊補上，點了進入該篇文章。</p></div>
+<div class="wall" id="wall">
+  {% for p in site.posts limit: 22 %}{% assign pic = p.thumb | default: p.cover %}{% assign t = site.data.thumbs[pic] %}{% if t %}
+  <a class="tile" href="{{ p.url | relative_url }}" data-r="{{ t.w | times: 1.0 | divided_by: t.h }}"><span class="im"><img src="{{ pic | relative_url }}" alt="" loading="lazy"></span><span class="cap"><span class="cat">{{ p.category }}</span><span class="t">{{ p.title }}</span></span></a>
+  {% endif %}{% endfor %}
+</div>
+<template id="quotes">
+  <a class="tile qtile" href="{{ '/articles/vinyl-digging/' | relative_url }}" data-r="0.9"><blockquote>挖唱片的樂趣，不在於找到的唱片多稀有，而在於「找」這件事本身。</blockquote><small>黑膠回來了 →</small></a>
+  <a class="tile qtile ink" href="{{ '/articles/pinterest-predicts-2027/' | relative_url }}" data-r="0.9"><blockquote>一份告訴你別再複製貼上的清單，本身也可能成為下一個被複製的範本。</blockquote><small>Pinterest Predicts 2027 →</small></a>
+  <a class="tile qtile" href="{{ '/articles/virgil-abloh-dreams/' | relative_url }}" data-r="0.9"><blockquote>那些沒有掌聲的努力，就是夢想成真之前最真實的一段路。</blockquote><small>Virgil Abloh →</small></a>
+</template>
+<script>
+(function () {
+  var wall = document.getElementById('wall');
+  var tiles = Array.prototype.slice.call(wall.querySelectorAll('.tile'));
+  var qs = Array.prototype.slice.call(document.getElementById('quotes').content.children);
+  // weave a quote tile in after every 5 photos
+  var seq = []; tiles.forEach(function (t, i) { seq.push(t); if (i > 0 && i % 5 === 4 && qs.length) seq.push(qs.shift().cloneNode(true)); });
+  var GAP = 14;
+  function build() {
+    var W = wall.clientWidth; wall.innerHTML = '';
+    var i = 0, rowNo = 0;
+    while (i < seq.length) {
+      var target = rowNo === 0 ? Math.min(window.innerHeight * 0.62, 620) : (W < 700 ? 260 : 340);
+      var row = [], sum = 0;
+      while (i < seq.length) {
+        var r = parseFloat(seq[i].getAttribute('data-r')) || 1;
+        row.push(seq[i]); sum += r; i++;
+        if (sum * target + GAP * (row.length - 1) >= W) break;
+      }
+      var full = sum * target + GAP * (row.length - 1) >= W || rowNo === 0;
+      var h = full ? (W - GAP * (row.length - 1)) / sum : target;
+      var el = document.createElement('div'); el.className = 'wall-row' + (rowNo === 0 ? ' is-lead' : '');
+      row.forEach(function (t) {
+        var r = parseFloat(t.getAttribute('data-r')) || 1, w = r * h;
+        t.style.width = w + 'px';
+        var im = t.querySelector('.im'); if (im) im.style.height = h + 'px'; else t.style.minHeight = h + 'px';
+        el.appendChild(t);
+      });
+      if (!full) { var more = document.createElement('a'); more.className = 'tile qtile ink'; more.href = '{{ "/articles/" | relative_url }}'; more.style.flex = '1'; more.style.minHeight = h + 'px'; more.innerHTML = '<blockquote>更多文章</blockquote><small>Articles →</small>'; el.appendChild(more); }
+      wall.appendChild(el); rowNo++;
+    }
+  }
+  build();
+  var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(build, 150); });
+})();
+</script>
