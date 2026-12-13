@@ -607,3 +607,39 @@ html, body { overflow-x: clip; }
 .mega-group.is-on .mega-card:nth-child(6) { animation-delay: .5s !important; }
 .mega-group.is-swap .mega-card:nth-child(5) { animation-delay: .16s !important; }
 .mega-group.is-swap .mega-card:nth-child(6) { animation-delay: .2s !important; }
+
+/* ==========================================================
+   No cropping: every photo is shown whole, at its own ratio.
+   Rows of 2–3 images are "justified" by main.js: each image
+   gets a flex share equal to its width/height ratio, so they
+   end up the same height without cutting anything off.
+   ========================================================== */
+.article-body .m-pair, .article-body .m-trio { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; box-sizing: border-box; }
+.article-body .m-pair > img, .article-body .m-pair > video, .article-body .m-pair > figure.cell,
+.article-body .m-trio > img, .article-body .m-trio > video, .article-body .m-trio > figure.cell { flex: 1 1 0; min-width: 0; }
+.article-body .m-pair > img, .article-body .m-pair > video,
+.article-body .m-trio > img, .article-body .m-trio > video { width: 100%; height: auto; max-height: none; object-fit: contain; }
+.article-body .m-pair > figure.cell img, .article-body .m-trio > figure.cell img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.article-body .m-pair > figcaption, .article-body .m-trio > figcaption { flex: 0 0 100%; }
+@media (max-width: 680px) {
+  .article-body .m-pair, .article-body .m-trio { gap: 4px; }
+  .article-body .m-trio { flex-direction: column; gap: 16px; }
+  .article-body .m-trio > * { flex: none !important; width: 100%; }
+}
+/* quote laid over a photo: side padding (set by main.js) makes the frame follow the photo */
+.article-body .quote-img { box-sizing: border-box; --pad: 0px; }
+.article-body .quote-img img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.article-body .quote-img::after { left: var(--pad); right: var(--pad); }
+.article-body .quote-img .qi-text { width: min(900px, calc(100% - 2 * var(--pad) - 48px)); }
+@media (max-width: 680px) { .article-body .quote-img img { height: auto; } }
+/* article cover: whole image inside its half of the screen */
+.article-top .article-hero { display: flex; align-items: center; justify-content: center; }
+.article-top .article-hero img, .article-top .article-hero video { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 150px); object-fit: contain; }
+/* listing cards and galleries: natural proportions, no crop */
+.card-media, .card-media.ratio-45, .card-media.ratio-32, .lead-media { aspect-ratio: auto; background: transparent; }
+.card-media img, .lead-media img { height: auto; object-fit: contain; }
+.card:hover .card-media img, .lead-story:hover .lead-media img { transform: none; opacity: .88; }
+.slide img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.essay-item, .merch-gallery figure { background: transparent; }
+.essay-item img, .merch-gallery img { height: auto; object-fit: contain; }
+.essay-item:hover img, .merch-gallery figure:hover img { transform: none; }

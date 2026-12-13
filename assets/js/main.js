@@ -197,3 +197,53 @@
     });
   });
 })();
+
+// Justified image rows for .m-pair / .m-trio: same height, nothing cropped.
+(function () {
+  var rows = document.querySelectorAll('.article-body .m-pair, .article-body .m-trio');
+  var quotes = document.querySelectorAll('.article-body .quote-img');
+  function fitQuote(fig) {
+    var img = fig.querySelector('img'); if (!img || !img.naturalWidth) return;
+    var r = img.naturalWidth / img.naturalHeight, w = fig.clientWidth;
+    var maxH = window.innerHeight * (window.innerWidth <= 680 ? 0.8 : 0.92);
+    var pad = Math.max(0, Math.floor((w - r * maxH) / 2));
+    fig.style.paddingLeft = fig.style.paddingRight = pad + 'px';
+    fig.style.setProperty('--pad', pad + 'px');
+  }
+  quotes.forEach(function (fig) {
+    var img = fig.querySelector('img');
+    if (img && !img.complete) img.addEventListener('load', function () { fitQuote(fig); });
+    fitQuote(fig);
+  });
+  window.addEventListener('resize', function () { quotes.forEach(fitQuote); });
+  if (!rows.length) return;
+  var GAP = 12;
+  function media(el) { return el.matches('img, video') ? el : el.querySelector('img, video'); }
+  function ratio(m) {
+    if (!m) return 0;
+    if (m.tagName === 'VIDEO') return m.videoWidth ? m.videoWidth / m.videoHeight : 0;
+    return m.naturalWidth ? m.naturalWidth / m.naturalHeight : 0;
+  }
+  function layout(row) {
+    var items = Array.prototype.filter.call(row.children, function (c) { return c.matches('img, video, figure.cell'); });
+    var rs = items.map(function (c) { return ratio(media(c)); });
+    if (rs.some(function (r) { return !r; })) return;
+    var stacked = getComputedStyle(row).flexDirection === 'column';
+    items.forEach(function (c, i) { c.style.flex = stacked ? '' : rs[i] + ' 1 0'; });
+    row.style.paddingLeft = row.style.paddingRight = '';
+    if (stacked) return;
+    var sum = rs.reduce(function (a, b) { return a + b; }, 0);
+    var gaps = GAP * (items.length - 1);
+    var w = row.clientWidth, h = (w - gaps) / sum, maxH = window.innerHeight * 0.92;
+    if (h > maxH) { var pad = Math.floor((w - (maxH * sum + gaps)) / 2); row.style.paddingLeft = row.style.paddingRight = pad + 'px'; }
+  }
+  rows.forEach(function (row) {
+    var ms = Array.prototype.map.call(row.querySelectorAll('img, video'), function (m) { return m; });
+    ms.forEach(function (m) {
+      if (m.tagName === 'VIDEO') m.addEventListener('loadedmetadata', function () { layout(row); });
+      else if (!m.complete) m.addEventListener('load', function () { layout(row); });
+    });
+    layout(row);
+  });
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { rows.forEach(layout); }, 120); });
+})();

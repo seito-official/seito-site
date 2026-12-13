@@ -22,9 +22,9 @@ thumb: /assets/uploads/stories/gerell-castro/cover.jpg
 <section class="split"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/v7.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/v7.jpg" autoplay muted loop playsinline controls preload="metadata"></video></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q1</span><h3 class="qa-q">你的影片看起來像在房間裡奔跑、走進一個全新的地方，但你其實沒有真的「移動」；你是什麼時候發現自己做得到的？</h3></div>
 <p>2020 年，原地跑步、原地走路的影片開始流行，我覺得那種「在移動」的錯覺很酷，就開始錄自己的 TikTok；從那之後，每一支影片都變成一次實驗。</p>
-<p>我會問自己：「跑步或走路在影片裡可以看起來多真實？」於是我開始鑽研細節，讓手指、雙腳，甚至連眨眼都變成慢動作。</p>
-<p>我愛上了做這些影片的過程；說起來有點好笑，但我覺得自己就是為了做這件事而生的。</p>
+<p>我會問自己：「跑步或走路在影片裡可以看起來多真實？」於是：</p>
 <figure class="pull"><blockquote>我開始鑽研細節，讓手指、雙腳，甚至連眨眼都變成慢動作。</blockquote><p class="pull-en">I got deep into the details like my fingers going in slomo, my legs in slo mo, and even blinking in slomo.</p></figure>
+<p>我愛上了做這些影片的過程；說起來有點好笑，但我覺得自己就是為了做這件事而生的。</p>
 </div></section>
 
 <section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/09.jpg" alt=""></figure><div class="split-text">
@@ -47,7 +47,7 @@ thumb: /assets/uploads/stories/gerell-castro/cover.jpg
 <div class="qa-head"><span class="qa-num">Q4</span><h3 class="qa-q">你的動作很有控制感，有時也會融入一些舞步；你有跳舞的背景嗎？它怎麼影響你的創作？</h3></div>
 <p>有，我從國小就開始跳舞了。以前看了超多 YouTube 和電視上的舞蹈影片，其中影響我最深的是舞蹈節目《America's Best Dance Crew》。</p>
 <p>我後來慢慢走出的舞蹈風格，跟慢動作影片很合，讓我的動作看起來順暢又有控制感。</p>
-<p>我從小就會自己編舞，這也很有幫助；因為做影片的時候我還是得編舞，而剪輯和導演某種程度上也是一種編舞。</p>
+<p>我從小就會自己編舞，這也很有幫助；因為做影片的時候我還是得編舞，而且：</p>
 <figure class="pull"><blockquote>剪輯和導演，某種程度上也是一種編舞。</blockquote><p class="pull-en">Editing and directing is sort of choreography itself.</p></figure>
 </div></section>
 

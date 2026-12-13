@@ -21,8 +21,8 @@ featured: false
 <div class="qa-head"><span class="qa-num">Q2</span><h3 class="qa-q">在喜歡你的歌曲與創作之外，大家也被你做 Song Cover 時的那份真實吸引；你會怎麼說「音樂」與你之間的關係？</h3></div>
 <p>當時做 Song Cover 堅持日更了有差不多三個月的時間，身體已經形成習慣，這段期間也漸漸被很多人聽見我的聲音。</p>
 <p>後來開始專注在自己的創作之後，發現自己的創作能和大家產生共鳴是一件很爽的事，希望可以一直創作一直爽。</p>
-<p>我會說「音樂」是我的枕頭，不管快樂或悲傷都可以輕輕的被接住，有它在會讓我很舒服。</p>
 <figure class="pull"><blockquote>「音樂」是我的枕頭，不管快樂或悲傷都可以輕輕的被接住。</blockquote></figure>
+<p>有它在會讓我很舒服。</p>
 </div></section>
 
 <section class="split"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/song-ning/clip-03.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/song-ning/clip-03.jpg" controls playsinline preload="metadata"></video></figure><div class="split-text">

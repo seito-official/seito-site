@@ -18,8 +18,6 @@ section: article
 
 <figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/04.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/07.jpg" alt=""></figure>
 
-「夢」其實是個矛盾的字：我們只有睡著時才會做夢，夢見那些觸不可及的畫面，但當我們談起想實現的夢想，它卻被放在了醒著的那一邊。
-
 <figure class="pull"><blockquote>「夢」是個矛盾的字：我們只有睡著時才會做夢，但當我們談起想實現的夢想，它卻被放在了醒著的那一邊。</blockquote></figure>
 
 <section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/03.jpg" alt=""></figure><div class="split-text">
@@ -28,7 +26,7 @@ section: article
 
 <figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/01.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/02.jpg" alt=""></figure>
 
-當你將心力投入一個不一定能兌現的夢想，你勢必會經歷某種「不睡覺」的階段，或許 24 小時的專注都不夠加速目標的成功，但這樣的熬夜並不代表渴求無果，而是你在躺下做夢之前願意選擇清醒。
+當你將心力投入一個不一定能兌現的夢想，你勢必會經歷某種「不睡覺」的階段，或許 24 小時的專注都不夠加速目標的成功。
 
 <figure class="pull"><blockquote>這樣的熬夜並不代表渴求無果，而是你在躺下做夢之前願意選擇清醒。</blockquote></figure>
 
@@ -38,7 +36,7 @@ section: article
 
 <figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/08.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/virgil-codes/10.jpg" alt=""></figure>
 
-「Dreams come true when you don't sleep.」：這句話說的不只是熬夜；當你想把夢想留到明天執行，它提醒了你今天還醒著、你還能多做一點，而那些沒有掌聲的努力，就是夢想成真之前最真實的一段路。
+「Dreams come true when you don't sleep.」：這句話說的不只是熬夜；當你想把夢想留到明天執行，它提醒了你今天還醒著、你還能多做一點。
 
 <figure class="pull"><blockquote>那些沒有掌聲的努力，就是夢想成真之前最真實的一段路。</blockquote></figure>
 

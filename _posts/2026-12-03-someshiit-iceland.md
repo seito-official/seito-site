@@ -38,7 +38,7 @@ cover: /assets/uploads/stories/someshiit-iceland/03.jpg
 <div class="qa-head"><span class="qa-num">Q3</span><h3 class="qa-q">你的音樂被形容為「Bedroom Rap」。面對可能不熟悉中文饒舌、也不熟悉臺灣的觀眾，你最希望他們在你的表演裡感受到什麼？</h3></div>
 <p>由於語言的隔閡，聽眾肯定不明白歌詞的內容，但當我試著去讓角色互換，我在想，如果我也會被聽不懂的語言所感動的話，那其中微妙的差異會發生在哪裡？</p>
 <p>而對我來說，最後的答案會是情緒和口氣，但前提當然是優秀的樂手夥伴們已經營造出足夠深刻的氛圍，而剩下就是我的工作，我要如何透過口氣和肢體讓大家明白這首歌是一個怎麼樣的故事，而這個故事現在發展到何處？</p>
-<p>可能是沮喪憤怒，可能是放下執著，盡力讓我的一字一句在聽眾的耳朵裡都能夠是一個畫面，於是共鳴才會有可能產生。</p>
+<p>可能是沮喪憤怒，可能是放下執著。</p>
 </div></section>
 
 <figure class="quote-img"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/17.jpg" alt=""><div class="qi-text"><blockquote>盡力讓我的一字一句，在聽眾的耳朵裡都能夠是一個畫面。</blockquote></div></figure>
@@ -47,7 +47,6 @@ cover: /assets/uploads/stories/someshiit-iceland/03.jpg
 
 <div class="qa-head"><span class="qa-num">Q4</span><h3 class="qa-q">除了音樂節之外，這趟冰島之旅還有哪些你已經安排好的行程，或是出乎意料之外的事？</h3></div>
 
-<p>一直以來，對我來說一趟旅程最深刻的往往都不是期待中的目的地，而是在前往目的地的路上，不期而遇的那些什麼。</p>
 <p>在某趟回市區的路上，我們在車裡看見了窗外星星滿天，於是儘管會更晚到家，我們還是臨時起意地決定要停在公路旁邊。</p>
 
 <figure class="m-full"><img src="{{ site.baseurl }}/assets/uploads/stories/someshiit-iceland/19.jpg" alt=""></figure>
