@@ -696,3 +696,9 @@ html, body { overflow-x: clip; }
 .wall .qtile:hover { opacity: .92; }
 .wall:not(.is-built) .tile { width: calc(33% - 10px); display: inline-flex; vertical-align: top; margin: 0 10px 40px 0; }
 @media (max-width: 680px) { .wall-row { gap: 8px; margin-bottom: 32px; } .wall .tile-t { font-size: 15px; } .wall-row.is-lead .tile-t { font-size: 19px; } .wall .qtile { padding: 18px; } }
+
+/* hover: slow zoom inside the frame (restored) */
+.wall .tile-im, .card-media, .lead-media { overflow: hidden; }
+.wall .tile-im img, .card-media img, .lead-media img { transition: transform .9s var(--ease); }
+.wall .tile:hover .tile-im img, .card:hover .card-media img, .lead-story:hover .lead-media img { transform: scale(1.04); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wall .tile:hover .tile-im img, .card:hover .card-media img, .lead-story:hover .lead-media img { transform: none; } }
