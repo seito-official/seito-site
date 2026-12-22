@@ -1,5 +1,6 @@
 ---
-date: 2026-12-16 12:00:00 +0800
+date: 2026-12-16 09:00:19 +0800
+instagram_post: https://www.instagram.com/p/Dg_X5qyk_ro/
 title: "1959–2026，《鋼彈》漫畫家近藤和久辭世，享年 67 歲"
 dek: "從《吉翁的再興》到《MS 戰記》，他用 40 多年畫出鋼彈的軍事質感。"
 section: article
