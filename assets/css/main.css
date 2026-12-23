@@ -719,3 +719,6 @@ html, body { overflow-x: clip; }
 .photo-rows { max-width: var(--max); padding: 0 var(--gutter) 72px; }
 .article-body.photo-rows > div { width: auto; max-width: none; margin: 0 0 12px; left: auto; transform: none; padding-left: 0; padding-right: 0; }
 .article-body.photo-rows img { margin: 0; cursor: zoom-in; }
+/* opening sentence on one line (phrase.js); no paragraph ends on one or two stray characters */
+.article-body .lede.is-one { width: max-content; max-width: none; white-space: nowrap; }
+.article-body p { text-wrap: pretty; }

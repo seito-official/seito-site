@@ -2,7 +2,7 @@
 (function () {
   var cv = document.createElement('canvas').getContext('2d');
   var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
-  var STRONG = /[，。；：！？!?…]$/, WEAK = /[、]$/, OPEN = /^[「『《〈（(“]+$/, CLOSE = /^[，。；：！？!?…、」』》〉）)”.,%]+$/;
+  var STRONG = /[，。；：！？!?…][」』》”]?$/, WEAK = /[、]$/, OPEN = /^[「『《〈（(“]+$/, CLOSE = /^[，。；：！？!?…、」』》〉）)”.,%]+$/;
   var STICK = /^(的|了|嗎|呢|吧|著|過|地|得|們)$/, LEAD = /^(與|和|及|跟|把|被)$/;
 
   // words, with punctuation glued to the word it belongs to
@@ -11,7 +11,7 @@
     var raw = seg ? [].concat.apply([], t.split(/(買家)/).map(function (p) { return p === '買家' ? [p] : Array.from(seg.segment(p), function (x) { return x.segment; }); })) : t.match(/[A-Za-z0-9'’.&\-]+|\s+|[\s\S]/g) || [];
     var out = [], open = '';
     raw.forEach(function (w) {
-      if (OPEN.test(w) || LEAD.test(w)) { open += w; return; }
+      if (OPEN.test(w) || LEAD.test(w) || open && /^\s+$/.test(w)) { open += w; return; }
       var n = out.length, prev = n ? out[n - 1] : '';
       if (!open && n && (CLOSE.test(w) || /^\s+$/.test(w) || STICK.test(w) && !/[，。；：！？!?、\s]$/.test(prev) || /\d\s*$/.test(prev) && /^[\u4e00-\u9fff]/.test(w) || /\d\s*月\s*$/.test(prev) && /^\d/.test(w) || /[A-Za-z]\s+$/.test(prev) && /^\d/.test(w) || /\d\s*日$/.test(prev) && /^[至到]$/.test(w) || /\d\s*日[至到]\s*$/.test(prev) && /^\d/.test(w))) out[n - 1] += w;
       else { out.push(open + w); open = ''; }
@@ -35,6 +35,11 @@
         if (j > 0 && !STRONG.test(w[j - 1].trim())) for (var k = j; k < i - 1; k++) if (STRONG.test(w[k].trim())) { c += 60; break; }
         // or a clause that only just starts after a comma and is cut off
         if (i < n && !STRONG.test(end)) for (var m = j; m < i - 1; m++) if (STRONG.test(w[m].trim())) { c += 60; break; }
+        if (j > 0 && /^的/.test(line)) c += 40;
+        if (j > 0 && /^[x×X&]\s/.test(line)) c += 60;
+        if (i < n && /(^|\s)[x×X&]$/.test(end)) c += 60; // keep "A x B" together
+        // "…；今年，" left hanging at the end of a line
+        if (i < n && STRONG.test(end)) { var tail = /[，。；：！？!?…][」』》”]?([^，。；：！？!?…]{1,3})[，：]$/.exec(line); if (tail) c += 24; }
         if (line.length < 3) c += 60;
         if (best[j] + c < best[i]) { best[i] = best[j] + c; from[i] = j; }
       }
@@ -67,8 +72,30 @@
     });
     return lines;
   }
+
+  // opening sentence: one line whenever it fits, otherwise broken at the end of a clause. Links inside it are kept.
+  // room: how far one line may run; W: width of the text column
+  function open(el, W, room, max, min) {
+    if (el._h === undefined) el._h = el.innerHTML; else el.innerHTML = el._h;
+    el.classList.remove('is-one'); el.style.fontSize = '';
+    var raw = el.textContent, text = raw.trim().replace(/\s+/g, ' '), cs = getComputedStyle(el), size, lines = null;
+    for (size = max; size >= min; size -= .5) { cv.font = cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily; if (cv.measureText(text).width <= room - 4) { lines = [text]; break; } }
+    if (!lines) { size = max; cv.font = cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily; lines = wrap(text, W - 4); }
+    el.style.fontSize = size + 'px'; el.classList.toggle('is-one', lines.length === 1);
+    // put each break back at the same character of the original markup
+    var stops = [], n = 0; lines.slice(0, -1).forEach(function (l) { n += l.replace(/\s/g, '').length; stops.push(n); });
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], node; while ((node = walk.nextNode())) nodes.push(node);
+    n = 0; nodes.forEach(function (t) {
+      for (var i = 0; i < t.data.length && stops.length; i++) {
+        if (/\s/.test(t.data[i])) continue;
+        if (n === stops[0]) { stops.shift(); t = i ? t.splitText(i) : t; t.parentNode.insertBefore(document.createElement('br'), t); i = 0; }
+        n++;
+      }
+    });
+    return lines;
+  }
   var undo = function (el) { if (el._t && el.querySelector('.ln')) { el.textContent = el._t; el.style.fontSize = ''; } };
-  window.SEITO = { lay: lay, wrap: wrap, ctx: cv };
+  window.SEITO = { open: open, lay: lay, wrap: wrap, ctx: cv };
 
   // ---- desktop and tablet ----
   var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -95,6 +122,7 @@
     });
     all('.lead-story h1').forEach(function (h) { lay(h, h.parentNode.clientWidth, { max: Math.min(72, window.innerWidth * .05), min: Math.max(26, Math.min(44, window.innerWidth * .025)), title: 1, hang: 1, flush: 1 }); });
     all('.article-head .dek, .lead-story .dek').forEach(function (d) { lay(d, Math.min(d.parentNode.clientWidth, inner(d.parentNode), d.closest('.is-land') ? d.clientWidth : 640)); });
+    all('.article-body .lede').forEach(function (e) { e.style.fontSize = ''; e.classList.remove('is-one'); var W = inner(e), x = e.getBoundingClientRect().left; open(e, W, Math.max(W, Math.min(920, document.documentElement.clientWidth - x - 40)), 22, 20); });
     all('.read-next .card-title').forEach(function (e) { lay(e, e.parentNode.clientWidth, { max: 24, min: 18, title: 1 }); });
     all('[data-wall].is-built').forEach(SEITO.wall);
   }

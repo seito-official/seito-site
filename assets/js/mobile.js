@@ -119,6 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $$('.m-swipe .card-title').forEach(function (e) { lay(e, e.parentNode.clientWidth || V * .74, { max: 18, min: 16, title: 1 }); });
     $$('.grid-3 .card-title, .grid-2:not(.m-swipe) .card-title').forEach(function (e) { if (!e.closest('.m-swipe')) lay(e, e.parentNode.clientWidth, { max: 18, min: 16, title: 1 }); });
     $$('.reel-title').forEach(function (e) { lay(e, e.parentNode.clientWidth, { title: 1 }); });
+    $$('.article-body .lede').forEach(function (e) { SEITO.open(e, col, col, 18, 16.5); });
     $$('.article-body .qa-q').forEach(function (e) { if (!e.children.length || e._t) lay(e, col); });
     $$('.article-body .pull blockquote, .article-body .quote-img blockquote').forEach(function (e) { if (!e.children.length || e._t) lay(e, col, { title: 1 }); });
   };
