@@ -312,6 +312,7 @@
       wall.querySelectorAll('.wall-row').forEach(function (r) { r.remove(); });
       wall.insertBefore(frag, tpl || null);
       wall.classList.add('is-built');
+      if (window.SEITO) SEITO.wall(wall);
     }
     build();
     var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(build, 150); });

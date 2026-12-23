@@ -3,7 +3,7 @@ date: 2026-11-16 22:46:00 +0800
 instagram_post: https://www.instagram.com/p/Dfzmi9wmAAM/
 redirect_from: /stories/pokemon-ai-city/
 title: 當神奇寶貝住進城市街景？！
-title_lines: ["當神奇寶貝住進城市街景？"]
+title_lines: ["當神奇寶貝住進城市街景？！"]
 dek: 這波 AI 創作內容熱潮，或許也反映著我們小時候看世界的方式。
 section: article
 category: Culture

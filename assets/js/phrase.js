@@ -1,4 +1,4 @@
-// SEITO — line breaks that follow the sentence, first screens that hold together, and share cards. Phones only.
+// SEITO — titles set one phrase per line, as written in the manuscript.
 (function () {
   var cv = document.createElement('canvas').getContext('2d');
   var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
@@ -7,12 +7,13 @@
 
   // words, with punctuation glued to the word it belongs to
   function words(t) {
-    var raw = seg ? Array.from(seg.segment(t), function (x) { return x.segment; }) : t.match(/[A-Za-z0-9'’.&\-]+|\s+|[\s\S]/g) || [];
+    // words the browser's dictionary splits wrongly
+    var raw = seg ? [].concat.apply([], t.split(/(買家)/).map(function (p) { return p === '買家' ? [p] : Array.from(seg.segment(p), function (x) { return x.segment; }); })) : t.match(/[A-Za-z0-9'’.&\-]+|\s+|[\s\S]/g) || [];
     var out = [], open = '';
     raw.forEach(function (w) {
       if (OPEN.test(w) || LEAD.test(w)) { open += w; return; }
       var n = out.length, prev = n ? out[n - 1] : '';
-      if (!open && n && (CLOSE.test(w) || /^\s+$/.test(w) || STICK.test(w) && !/[，。；：！？!?、\s]$/.test(prev))) out[n - 1] += w;
+      if (!open && n && (CLOSE.test(w) || /^\s+$/.test(w) || STICK.test(w) && !/[，。；：！？!?、\s]$/.test(prev) || /\d\s*$/.test(prev) && /^[\u4e00-\u9fff]/.test(w) || /\d\s*月\s*$/.test(prev) && /^\d/.test(w) || /\d\s*日$/.test(prev) && /^[至到]$/.test(w) || /\d\s*日[至到]\s*$/.test(prev) && /^\d/.test(w))) out[n - 1] += w;
       else { out.push(open + w); open = ''; }
     });
     if (open) out.push(open);
@@ -29,7 +30,7 @@
         var line = w.slice(j, i).join('').trim(), width = cv.measureText(line).width;
         if (width > W + .5 && j < i - 1) break;
         var end = w[i - 1].trim(), slack = Math.max(0, 1 - width / W), c = 34 + slack * slack * (i === n ? 22 : 34);
-        if (i < n) c += STRONG.test(end) || /[，。；：！？!?…][」』》”]$/.test(end) ? 0 : WEAK.test(end) ? 14 : depth[i] ? 60 : /\s$/.test(w[i - 1]) ? 24 : 30;
+        if (i < n) c += STRONG.test(end) || /[，。；：！？!?…][」』》”]$/.test(end) ? 0 : WEAK.test(end) ? 28 : depth[i] ? 60 : /\s$/.test(w[i - 1]) ? 24 : 30;
         // a clause that began on the line above and ends in the middle of this one
         if (j > 0 && !STRONG.test(w[j - 1].trim())) for (var k = j; k < i - 1; k++) if (STRONG.test(w[k].trim())) { c += 60; break; }
         // or a clause that only just starts after a comma and is cut off
@@ -44,18 +45,59 @@
 
   // el: text element. o.max / o.min: font size range. o.title: drop the comma at the end of a line
   function lay(el, W, o) {
-    o = o || {};
+    o = o || {}; W -= 2;
     var text = el._t || (el._t = el.textContent.trim().replace(/\s+/g, ' ')), given = el.dataset.l ? el.dataset.l.split('|') : null;
     var cs = getComputedStyle(el), max = o.max || parseFloat(cs.fontSize), min = o.min || max, size = max, lines;
     var font = function (s) { cv.font = cs.fontWeight + ' ' + s + 'px ' + cs.fontFamily; };
     var make = function () { font(size); return given ? [].concat.apply([], given.map(function (g) { return wrap(g, W); })) : wrap(text, W); };
-    if (given) { font(max); var wide = Math.max.apply(null, given.map(function (g) { return cv.measureText(g).width; })); size = Math.max(min, Math.min(max, Math.floor(max * W / wide * 2 - .5) / 2)); }
+    var hang = function (l) { return o.hang && /^[「『《〈]/.test(l) ? .46 : 0; }; // opening bracket sits outside the edge
+    if (given) { font(max); var wide = Math.max.apply(null, given.map(function (g) { return cv.measureText(g).width - hang(g) * max; })); size = Math.max(min, Math.min(max, Math.floor(max * W / wide * 2 - .5) / 2)); }
     lines = make();
     if (o.title) lines = lines.map(function (l) { return l.replace(/[，、]$/, ''); });
     el.style.fontSize = size === parseFloat(cs.fontSize) && !el.style.fontSize ? '' : size + 'px';
     el.textContent = '';
-    lines.forEach(function (l, i) { var s = document.createElement('span'); s.className = 'ln'; s.textContent = l; if (i) el.appendChild(document.createTextNode(' ')); el.appendChild(s); });
+    font(size);
+    var ws = lines.map(function (l) { return cv.measureText(l).width - hang(l) * size; }), top = Math.max.apply(null, ws);
+    lines.forEach(function (l, i) {
+      var s = document.createElement('span'); s.className = 'ln'; s.textContent = l;
+      if (hang(l)) s.style.marginLeft = -hang(l) + 'em';
+      // a line that almost reaches the edge is opened up to meet it; clearly shorter lines stay short
+      var gap = (top - ws[i]) / Math.max(1, l.length - 1) / size; if (o.flush && ws[i] < top && gap <= .06 && ws[i] / top > .93) s.style.letterSpacing = gap + 'em';
+      if (i) el.appendChild(document.createTextNode(' ')); el.appendChild(s);
+    });
     return lines;
   }
+  var undo = function (el) { if (el._t && el.querySelector('.ln')) { el.textContent = el._t; el.style.fontSize = ''; } };
   window.SEITO = { lay: lay, wrap: wrap, ctx: cv };
+
+  // ---- desktop and tablet ----
+  var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var inner = function (e) { var c = getComputedStyle(e); return e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); };
+  SEITO.wall = function (wall) {
+    if (window.innerWidth <= 680) return;
+    all('.wall-row', wall).forEach(function (row) {
+      var big = row.classList.contains('is-lead');
+      var ts = all('.tile-t', row), hi = big ? 26 : 19, lo = big ? 20 : 16;
+      // one size for the whole row
+      var set = function (e) { e.classList.add('is-set'); lay(e, e.parentNode.clientWidth, { max: hi, min: lo, title: 1 }); return parseFloat(e.style.fontSize) || hi; };
+      hi = lo = Math.min.apply(null, ts.map(set).concat(hi)); ts.forEach(set);
+      all('.qtile blockquote', row).forEach(function (e) { if ((e._t || e.textContent.trim()).length <= 34) lay(e, e.clientWidth, { title: 1 }); });
+    });
+  };
+  function desk() {
+    var small = window.innerWidth <= 680, m2 = document.documentElement.classList.contains('m2');
+    document.documentElement.classList.toggle('set-titles', !small);
+    if (small) { if (!m2) all('h1, .dek, .card-title, .tile-t').forEach(undo); return; }
+    all('.article-head h1').forEach(function (h) {
+      var box = h.parentNode, W = box.classList.contains('article-head') && getComputedStyle(box).display === 'grid' ? h.clientWidth : inner(box);
+      lay(h, W, { max: Math.min(76, window.innerWidth * .05), min: Math.max(28, Math.min(46, window.innerWidth * .027)), title: 1, hang: 1, flush: 1 });
+    });
+    all('.lead-story h1').forEach(function (h) { lay(h, h.parentNode.clientWidth, { max: Math.min(72, window.innerWidth * .05), min: Math.max(26, Math.min(44, window.innerWidth * .025)), title: 1, hang: 1, flush: 1 }); });
+    all('.article-head .dek, .lead-story .dek').forEach(function (d) { lay(d, Math.min(d.parentNode.clientWidth, inner(d.parentNode), d.closest('.is-land') ? d.clientWidth : 640)); });
+    all('.read-next .card-title').forEach(function (e) { lay(e, e.parentNode.clientWidth, { max: 24, min: 18, title: 1 }); });
+    all('[data-wall].is-built').forEach(SEITO.wall);
+  }
+  desk();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(desk);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(desk, 200); });
 })();
