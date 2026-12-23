@@ -225,6 +225,7 @@
     return m.naturalWidth ? m.naturalWidth / m.naturalHeight : 0;
   }
   function layout(row) {
+    if (document.documentElement.classList.contains('m2') && window.innerWidth <= 680) return; // laid out by mobile.js
     var items = Array.prototype.filter.call(row.children, function (c) { return c.matches('img, video, figure.cell'); });
     var rs = items.map(function (c) { return ratio(media(c)); });
     if (rs.some(function (r) { return !r; })) return;
@@ -250,6 +251,7 @@
 
 // Tangram wall: justified rows (no crop, no gaps), quote tiles woven in.
 (function () {
+  if (document.documentElement.classList.contains('m2') && window.innerWidth <= 680) return; // laid out by mobile.js
   document.querySelectorAll('[data-wall]').forEach(function (wall) {
     var tiles = Array.prototype.slice.call(wall.querySelectorAll(':scope > .tile'));
     var tpl = wall.querySelector('template[data-quotes]');
