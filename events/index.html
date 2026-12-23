@@ -14,7 +14,7 @@ title: Events
     <a class="card" href="{{ e.url | relative_url }}">
       <div class="card-media ratio-45">{% assign epic = e.thumb | default: e.cover %}{% if epic %}<img src="{{ epic | relative_url }}" alt="" loading="lazy">{% else %}<span class="img-placeholder">SEITO</span>{% endif %}</div>
       <span class="kicker">{{ e.type | default: "Event" }}</span>
-      <span class="card-title">{{ e.title }}</span>
+      <span class="card-title"{% if e.title_lines %} data-l="{{ e.title_lines | join: "|" | escape }}"{% endif %}>{{ e.title }}</span>
       <span class="byline">{{ e.event_date }}{% if e.venue %} · {{ e.venue }}{% endif %}{% if e.partner %} · with {{ e.partner }}{% endif %}</span>
     </a>
     {% endfor %}

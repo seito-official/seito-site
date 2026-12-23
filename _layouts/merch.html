@@ -28,7 +28,7 @@ layout: default
         {% if page.material %}<dt>Material</dt><dd>{{ page.material }}</dd>{% endif %}
       </dl>
       {% endif %}
-      <div class="merch-story">{{ content }}</div>
+      {% comment %} 還沒填的提示文字（[品項故事：…]）不顯示 {% endcomment %}{% unless content contains '[品項故事' %}<div class="merch-story">{{ content }}</div>{% endunless %}
       <a class="text-link" href="{{ '/archive/' | relative_url }}">&larr; Back to Archive</a>
     </div>
   </aside>

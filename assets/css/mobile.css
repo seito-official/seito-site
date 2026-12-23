@@ -1,4 +1,4 @@
-/* SEITO — mobile proposal. Loaded only with ?m=new (html.m2) until approved. */
+/* SEITO — phone layout, 680px and narrower. Behaviours are in mobile.js. */
 @media (max-width: 680px) {
   .m2 { --gutter: 20px; --header-h: 53px !important; }
   .m2 body { padding-top: 53px; font-size: 16px; }
@@ -180,7 +180,7 @@
   /* ---- share ---- */
   .m2 .m-share { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--ink); background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .m2 .m-share.is-end { display: flex; justify-content: center; width: calc(100% - 2 * var(--gutter)); min-height: 52px; margin: 36px var(--gutter) 0; font-size: 15px; }
-  .m2 .m-card { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 56px var(--gutter) 24px; border: 0; background: var(--brand); color: #fff; }
+  .m2 .m-card { position: fixed; inset: 0; z-index: 100; box-sizing: border-box; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 56px var(--gutter) 24px; border: 0; background: var(--brand); color: #fff; }
   .m2 .m-card[open] { display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .m2 .m-card:focus { outline: 0; }
   .m2 .m-card::backdrop { background: var(--brand); }
@@ -192,4 +192,33 @@
   .m2 .m-card-b > :first-child { background: #fff; color: var(--brand); }
   .m2 .m-card-b > [hidden], .m2 .m-card-h[hidden] { display: none; }
   .m2 .m-card-h { margin: 0; font-size: 13px; }
+
+  /* ---- Creative, Events, Archive ---- */
+  .m2 .page-head + .grid { padding-top: 14px; }
+  .m2 .container > .grid:last-child, .m2 .container > .reel-grid:last-child { padding-bottom: 56px; }
+  .m2 .grid-2 > .project-card .card-title { font-size: 20px; line-height: 1.4; }
+  .m2 .article-top .article-hero { padding-left: 0; padding-right: 0; margin: 0; max-width: none; }
+  .m2 .project-gallery { padding: 36px 0 20px; }
+  .m2 .project-gallery figure { margin: 0 0 6px; }
+  .m2 .project-gallery + .project-credits { padding-top: 16px; }
+  .m2 .project .article-body { padding-bottom: 0; }
+  .m2 .event-intro { display: block; padding: 0; }
+  .m2 .event-intro .article-body { padding: 30px var(--gutter) 0; }
+  .m2 .event-poster { max-width: none; padding: 20px 0 0; }
+  .m2 .event-video { max-width: none; margin: 6px 0 0; padding: 0; }
+  .m2 .article-body.photo-rows { padding: 0; }
+  .m2 .article-body.photo-rows > div { margin-top: 6px; margin-bottom: 6px; }
+  .m2 .article-body.photo-rows > .m-count { margin: 12px var(--gutter) 28px; }
+  .m2 .article-body.photo-rows > .m-trio { margin-top: 28px; }
+  .m2 .event { padding-bottom: 48px; }
+  /* Archive: the piece first, then its details */
+  .m2 .merch-detail { display: flex; flex-direction: column; gap: 0; padding: 0 0 56px; }
+  .m2 .merch-gallery { order: 0; display: block; }
+  .m2 .merch-info { order: 2; padding: 22px var(--gutter) 0; }
+  .m2 .merch-gallery.is-swipe { display: flex; gap: 6px; padding: 16px var(--gutter) 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .m2 .merch-gallery.is-swipe::-webkit-scrollbar { display: none; }
+  .m2 .merch-gallery.is-swipe > * { flex: 0 0 auto; scroll-snap-align: center; }
+  .m2 .merch-gallery.is-swipe img { max-width: none; }
+  .m2 .merch-detail > .m-count { order: 1; margin: 12px var(--gutter) 0; }
+  .m2 .merch-info h1 { font-size: 27px; line-height: 1.3; }
 }

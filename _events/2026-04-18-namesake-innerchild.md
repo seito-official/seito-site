@@ -1,5 +1,6 @@
 ---
 title: NAMESAKE × SEITO「INNERCHILD」IN CONVERSATION
+title_lines: ["NAMESAKE × SEITO", "「INNERCHILD」", "IN CONVERSATION"]
 dek: 慶祝 NAMESAKE SS26 INNERCHILD 系列，以及 SEITO 首本實體刊物 ISSUE 001 發行的對談活動。
 type: Talk Session
 date: 2026-04-18
@@ -10,26 +11,19 @@ style: essay
 cover: /assets/uploads/events/namesake/01.jpg
 poster: /assets/uploads/events/namesake/poster.jpg
 video: /assets/uploads/events/namesake/recap.mp4
-gallery:
-  - /assets/uploads/events/namesake/02.jpg
-  - /assets/uploads/events/namesake/03.jpg
-  - /assets/uploads/events/namesake/04.jpg
-  - /assets/uploads/events/namesake/05.jpg
-  - /assets/uploads/events/namesake/06.jpg
-  - /assets/uploads/events/namesake/07.jpg
-  - /assets/uploads/events/namesake/08.jpg
-  - /assets/uploads/events/namesake/09.jpg
-  - /assets/uploads/events/namesake/10.jpg
-  - /assets/uploads/events/namesake/11.jpg
-  - /assets/uploads/events/namesake/12.jpg
-  - /assets/uploads/events/namesake/13.jpg
-  - /assets/uploads/events/namesake/14.jpg
-  - /assets/uploads/events/namesake/15.jpg
-  - /assets/uploads/events/namesake/16.jpg
-  - /assets/uploads/events/namesake/17.jpg
-  - /assets/uploads/events/namesake/18.jpg
-  - /assets/uploads/events/namesake/19.jpg
-  - /assets/uploads/events/namesake/20.jpg
+# 每一行是一排照片：1 張滿版、2 張並排、3 張並排
+gallery_rows:
+  - [/assets/uploads/events/namesake/02.jpg]
+  - [/assets/uploads/events/namesake/03.jpg, /assets/uploads/events/namesake/04.jpg]
+  - [/assets/uploads/events/namesake/07.jpg, /assets/uploads/events/namesake/10.jpg, /assets/uploads/events/namesake/13.jpg]
+  - [/assets/uploads/events/namesake/12.jpg]
+  - [/assets/uploads/events/namesake/05.jpg, /assets/uploads/events/namesake/06.jpg]
+  - [/assets/uploads/events/namesake/17.jpg, /assets/uploads/events/namesake/18.jpg]
+  - [/assets/uploads/events/namesake/11.jpg]
+  - [/assets/uploads/events/namesake/08.jpg, /assets/uploads/events/namesake/15.jpg]
+  - [/assets/uploads/events/namesake/16.jpg, /assets/uploads/events/namesake/19.jpg]
+  - [/assets/uploads/events/namesake/09.jpg, /assets/uploads/events/namesake/14.jpg]
+  - [/assets/uploads/events/namesake/20.jpg]
 ---
 成長，似乎總是向前。但有時候，是向內看。
 

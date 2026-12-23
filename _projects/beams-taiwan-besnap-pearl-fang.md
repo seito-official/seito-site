@@ -1,5 +1,6 @@
 ---
 title: BESNAP with Pearl Fang for BEAMS Taiwan
+title_lines: ["BESNAP with Pearl Fang", "for BEAMS Taiwan"]
 client: BEAMS Taiwan
 services:
 year:

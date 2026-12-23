@@ -4,7 +4,7 @@ layout: default
 <article class="project">
   <header class="article-head">
     <span class="kicker">Creative{% if page.year %} · {{ page.year }}{% endif %}</span>
-    <h1>{{ page.title }}</h1>
+    <h1{% if page.title_lines %} data-l="{{ page.title_lines | join: "|" | escape }}"{% endif %}>{{ page.title }}</h1>
     <p class="article-meta">
       {% if page.client %}<span>Client <strong>{{ page.client }}</strong></span>{% endif %}
       {% if page.services %}<span>{{ page.services }}</span>{% endif %}
@@ -58,7 +58,7 @@ layout: default
     <a class="card" href="{{ p.url | relative_url }}">
       <div class="card-media ratio-45"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></div>
       <span class="kicker">{{ p.client }}</span>
-      <span class="card-title">{{ p.title }}</span>
+      <span class="card-title"{% if p.title_lines %} data-l="{{ p.title_lines | join: "|" | escape }}"{% endif %}>{{ p.title }}</span>
     </a>
     {% endif %}{% endfor %}
   </div>

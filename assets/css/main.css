@@ -714,3 +714,8 @@ html, body { overflow-x: clip; }
 .set-titles .article-top.is-port .dek, .set-titles .lead-story .dek { max-width: none; font-size: 21px; line-height: 1.65; }
 .set-titles .lead-story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .wall .tile-t.is-set { display: block; overflow: visible; min-height: 0; line-height: 1.42; }
+.container > .grid:last-child { padding-bottom: 72px; }
+/* event photos in rows: whole pictures, equal height, no gaps */
+.photo-rows { max-width: var(--max); padding: 0 var(--gutter) 72px; }
+.article-body.photo-rows > div { width: auto; max-width: none; margin: 0 0 12px; left: auto; transform: none; padding-left: 0; padding-right: 0; }
+.article-body.photo-rows img { margin: 0; cursor: zoom-in; }

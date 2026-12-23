@@ -13,7 +13,7 @@
     raw.forEach(function (w) {
       if (OPEN.test(w) || LEAD.test(w)) { open += w; return; }
       var n = out.length, prev = n ? out[n - 1] : '';
-      if (!open && n && (CLOSE.test(w) || /^\s+$/.test(w) || STICK.test(w) && !/[，。；：！？!?、\s]$/.test(prev) || /\d\s*$/.test(prev) && /^[\u4e00-\u9fff]/.test(w) || /\d\s*月\s*$/.test(prev) && /^\d/.test(w) || /\d\s*日$/.test(prev) && /^[至到]$/.test(w) || /\d\s*日[至到]\s*$/.test(prev) && /^\d/.test(w))) out[n - 1] += w;
+      if (!open && n && (CLOSE.test(w) || /^\s+$/.test(w) || STICK.test(w) && !/[，。；：！？!?、\s]$/.test(prev) || /\d\s*$/.test(prev) && /^[\u4e00-\u9fff]/.test(w) || /\d\s*月\s*$/.test(prev) && /^\d/.test(w) || /[A-Za-z]\s+$/.test(prev) && /^\d/.test(w) || /\d\s*日$/.test(prev) && /^[至到]$/.test(w) || /\d\s*日[至到]\s*$/.test(prev) && /^\d/.test(w))) out[n - 1] += w;
       else { out.push(open + w); open = ''; }
     });
     if (open) out.push(open);
@@ -49,8 +49,8 @@
     var text = el._t || (el._t = el.textContent.trim().replace(/\s+/g, ' ')), given = el.dataset.l ? el.dataset.l.split('|') : null;
     var cs = getComputedStyle(el), max = o.max || parseFloat(cs.fontSize), min = o.min || max, size = max, lines;
     var font = function (s) { cv.font = cs.fontWeight + ' ' + s + 'px ' + cs.fontFamily; };
-    var make = function () { font(size); return given ? [].concat.apply([], given.map(function (g) { return wrap(g, W); })) : wrap(text, W); };
     var hang = function (l) { return o.hang && /^[「『《〈]/.test(l) ? .46 : 0; }; // opening bracket sits outside the edge
+    var make = function () { font(size); return given ? [].concat.apply([], given.map(function (g) { return wrap(g, W + hang(g) * size); })) : wrap(text, W); };
     if (given) { font(max); var wide = Math.max.apply(null, given.map(function (g) { return cv.measureText(g).width - hang(g) * max; })); size = Math.max(min, Math.min(max, Math.floor(max * W / wide * 2 - .5) / 2)); }
     lines = make();
     if (o.title) lines = lines.map(function (l) { return l.replace(/[，、]$/, ''); });
@@ -90,7 +90,8 @@
     if (small) { if (!m2) all('h1, .dek, .card-title, .tile-t').forEach(undo); return; }
     all('.article-head h1').forEach(function (h) {
       var box = h.parentNode, W = box.classList.contains('article-head') && getComputedStyle(box).display === 'grid' ? h.clientWidth : inner(box);
-      lay(h, W, { max: Math.min(76, window.innerWidth * .05), min: Math.max(28, Math.min(46, window.innerWidth * .027)), title: 1, hang: 1, flush: 1 });
+      var left = getComputedStyle(h).textAlign !== 'center' ? 1 : 0;
+      lay(h, W, { max: Math.min(76, window.innerWidth * .05), min: Math.max(28, Math.min(46, window.innerWidth * .027)), title: 1, hang: left, flush: left });
     });
     all('.lead-story h1').forEach(function (h) { lay(h, h.parentNode.clientWidth, { max: Math.min(72, window.innerWidth * .05), min: Math.max(26, Math.min(44, window.innerWidth * .025)), title: 1, hang: 1, flush: 1 }); });
     all('.article-head .dek, .lead-story .dek').forEach(function (d) { lay(d, Math.min(d.parentNode.clientWidth, inner(d.parentNode), d.closest('.is-land') ? d.clientWidth : 640)); });

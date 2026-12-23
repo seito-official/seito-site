@@ -16,7 +16,7 @@ title: Creative
         {% if p.images[1] %}<img class="swap" src="{{ p.images[1] | relative_url }}" alt="" loading="lazy">{% endif %}
       </div>
       <span class="kicker">{{ p.client }}{% if p.year %} · {{ p.year }}{% endif %}</span>
-      <span class="card-title">{{ p.title }}</span>
+      <span class="card-title"{% if p.title_lines %} data-l="{{ p.title_lines | join: "|" | escape }}"{% endif %}>{{ p.title }}</span>
       {% if p.services %}<span class="byline">{{ p.services }}</span>{% endif %}
     </a>
     {% endfor %}

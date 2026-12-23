@@ -11,7 +11,7 @@ body_class: home
   {% assign lead_pic = lead.thumb | default: lead.cover %}
   <a class="lead-story" href="{{ lead.url | relative_url }}">
     <div class="lead-media">
-      {% if lead_pic %}<img src="{{ lead_pic | relative_url }}" alt="">{% else %}<span class="img-placeholder">SEITO</span>{% endif %}
+      {% if lead_pic %}<img src="{{ lead_pic | relative_url }}" alt=""{% assign ht = site.data.thumbs[lead_pic] %}{% if ht %} data-r="{{ ht.w | times: 1.0 | divided_by: ht.h }}" style="aspect-ratio: auto {{ ht.w }} / {{ ht.h }}"{% endif %}>{% else %}<span class="img-placeholder">SEITO</span>{% endif %}
     </div>
     <div class="lead-text">
       <span class="kicker">{{ lead.category | default: "Story" }}</span>
@@ -48,7 +48,7 @@ body_class: home
           {% if p.images[1] %}<img class="swap" src="{{ p.images[1] | relative_url }}" alt="" loading="lazy">{% endif %}
         </div>
         <span class="kicker">{{ p.client }}</span>
-        <span class="card-title">{{ p.title }}</span>
+        <span class="card-title"{% if p.title_lines %} data-l="{{ p.title_lines | join: "|" | escape }}"{% endif %}>{{ p.title }}</span>
       </a>
       {% endfor %}
     </div>
@@ -98,7 +98,7 @@ body_class: home
       <a class="card" href="{{ e.url | relative_url }}">
         <div class="card-media ratio-45">{% assign epic = e.thumb | default: e.cover %}{% if epic %}<img src="{{ epic | relative_url }}" alt="" loading="lazy">{% else %}<span class="img-placeholder">SEITO</span>{% endif %}</div>
         <span class="kicker">{{ e.type | default: "Event" }} · {{ e.event_date }}</span>
-        <span class="card-title">{{ e.title }}</span>
+        <span class="card-title"{% if e.title_lines %} data-l="{{ e.title_lines | join: "|" | escape }}"{% endif %}>{{ e.title }}</span>
         {% if e.venue %}<span class="byline">{{ e.venue }}</span>{% endif %}
       </a>
       {% endfor %}

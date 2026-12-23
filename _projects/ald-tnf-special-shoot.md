@@ -1,5 +1,6 @@
 ---
 title: Aimé Leon Dore x THE NORTH FACE 特別拍攝企劃
+title_lines: ["Aimé Leon Dore", "x THE NORTH FACE", "特別拍攝企劃"]
 client: Aimé Leon Dore x THE NORTH FACE
 services: Creative Direction, Production
 year:
