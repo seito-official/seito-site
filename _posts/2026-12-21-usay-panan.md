@@ -2,6 +2,7 @@
 date: 2026-12-21 18:00:05 +0800
 instagram_post: https://www.instagram.com/p/DhNNpg7mHRb/
 title: "把 Afrobeat 跟電子編曲融進原住民母語裡，這是專屬於 Usay Panan 的歌聲"
+title_lines: ["把 Afrobeat 跟電子編曲", "融進原住民母語裡", "這是專屬於 Usay Panan 的歌聲"]
 dek: "專訪阿美族創作歌手 Usay Panan，聊身分、音樂，與正在誕生的首張專輯。"
 section: interview
 category: Music

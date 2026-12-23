@@ -39,10 +39,11 @@ iframe { width:390px; height:693px; border:0; display:block; transform:scale(var
 <div class="small"><h1>手機版提案</h1><p>你現在用手機打開，直接點下面的頁面就是提案版。</p><div id="links"></div></div>
 <script>
 var T=[
- ['首頁','/',[['封面貼齊螢幕','主打文章的圖左右不留邊，標題從第一個畫面就看得到。'],['大圖和小列交替','一張滿版大圖配三則小圖列表，取代每張一樣大的兩欄。'],['標題完整顯示','不再用「…」截斷。'],['Creative、Reels、Archive 左右滑','Archive 原本會排成階梯狀，留一大塊空白。']]],
- ['文章列表','/articles/',[['分類列固定在上面','往下滑也能隨時切換。'],['先出 12 篇','按「載入更多」再往下，頁面短一半。'],['金句改成整條色塊','不再擠在半欄裡。']]],
- ['文章','/articles/virgil-abloh-dreams/',[['圖先出來，標題在下面','標題從 34px 降到 27px，行距從 1.08 拉到 1.38。'],['三張圖改成左右滑','像 IG 輪播，每張都完整，不用連滑三個畫面。'],['所有圖片貼齊螢幕','原本有的留邊、有的滿版。'],['金句靠左','避免最後一行只剩一兩個字掛在中間。']]],
- ['專訪','/articles/usay-panan/',[['先看到問題，再看到照片','原本照片在問題前面，會像是上一題的圖。'],['Q 編號縮小','讓問題本身成為重點。']]],
+ ['首頁','/',[['第一個畫面就是完整的一張','封面和標題會依螢幕高度調整，剛好放進同一頁。'],['大圖和小列交替','一張滿版大圖配三則小圖列表，取代每張一樣大的兩欄。'],['一句一行','標題照你原稿的斷行，不再用「…」截斷。'],['Creative、Reels、Archive 左右滑','Archive 原本會排成階梯狀，留一大塊空白。']]],
+ ['文章列表','/articles/',[['一句一行','大圖和小列的標題都照語意斷行。'],['分類列固定在上面','往下滑也能隨時切換。'],['先出 12 篇','按「載入更多」再往下，頁面短一半。'],['金句改成整條色塊','不再擠在半欄裡。']]],
+ ['文章','/articles/virgil-abloh-dreams/',[['一句一行','主標照你原稿的斷行，副標斷在逗號或句號。'],['第一個畫面就能截圖','封面完整加上標題，剛好一頁，副標從下一頁開始。'],['三張圖改成左右滑','像 IG 輪播，每張都完整，不用連滑三個畫面。'],['金句靠左','避免最後一行只剩一兩個字掛在中間。']]],
+ ['分享圖','/articles/virgil-abloh-dreams/',[['不用截圖，直接產生一張','按「分享這篇」，會做出一張 9:16 的圖，可以直接發限動。'],['每篇文章都有','標題下方和文章最後各有一個按鈕。'],['避開限動的介面','上下留白，不會被帳號和回覆欄蓋住。']],2],
+ ['專訪','/articles/usay-panan/',[['先看到問題，再看到照片','原本照片在問題前面，會像是上一題的圖。'],['問題也照語意斷行','一個子句一行，比較好讀。'],['Q 編號縮小','讓問題本身成為重點。']]],
  ['橫式封面','/articles/tnf-skims/',[['封面和標題同一個畫面','橫圖比較矮，標題、副標、日期一次看完。']]],
  ['Reels','/reels/',[['節目分類變成一行','原本佔四行，現在左右滑。'],['拿掉重複的字','每支影片上都有「在 Instagram 觀看」，改成只留播放鍵。']]],
  ['選單','/',[['整頁品牌紅','字夠大，單手好按。'],['補上子分類','現在手機選單進不到 TALK NICE、專訪這些分頁。'],['上方選單會自動收起','往下讀時讓出空間，往上滑就回來。']],1]
@@ -52,8 +53,8 @@ function openMenu(f){var m=f.contentDocument.querySelector('.menu-toggle');if(m)
 function go(i){var t=T[i];
  [].forEach.call(tabs.children,function(x,k){x.setAttribute('aria-selected',k===i)});
  notes.innerHTML=t[2].map(function(n){return '<li><b>'+n[0]+'</b>'+n[1]+'</li>'}).join('');
- a.onload=t[3]?function(){openMenu(a)}:null; b.onload=t[3]?function(){openMenu(b)}:null;
- var k=t[3]?'&v=menu':''; a.src=t[1]+(k?'?v=menu':''); b.src=t[1]+'?m=new'+k;
+ a.onload=t[3]===1?function(){openMenu(a)}:null; b.onload=t[3]===1?function(){openMenu(b)}:t[3]===2?function(){var s=b.contentDocument.querySelector('.m-share');if(s)setTimeout(function(){s.click()},300)}:null;
+ var k=t[3]?'&v='+t[3]:''; a.src=t[1]+(k?'?v='+t[3]:''); b.src=t[1]+'?m=new'+k;
  history.replaceState(null,'','#'+i)}
 T.forEach(function(t,i){var x=document.createElement('button');x.type='button';x.role='tab';x.textContent=t[0];x.onclick=function(){go(i)};tabs.appendChild(x);
  if(!t[3])document.getElementById('links').insertAdjacentHTML('beforeend','<a href="'+t[1]+'?m=new">'+t[0]+' →</a>')});

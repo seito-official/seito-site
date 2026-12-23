@@ -2,6 +2,7 @@
 date: 2026-12-15 18:00:21 +0800
 instagram_post: https://www.instagram.com/p/Dg9w6NMmKSv/
 title: "當一切都變得太方便，年輕人開始刻意「找麻煩」，它叫做 Friction Maxxing"
+title_lines: ["當一切都變得太方便", "年輕人開始刻意「找麻煩」", "它叫做 Friction Maxxing"]
 dek: "我們想找回的或許不是不方便，而是「我自己來也可以」的感覺。"
 section: article
 category: Culture

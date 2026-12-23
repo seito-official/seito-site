@@ -1,6 +1,7 @@
 ---
 date: 2026-12-11 12:00:00 +0800
 title: 故意不修飾的縫線與潑漆，INVINCIBLE 與 Vans 第三度聯手，把工裝細節做進 LX Authentic
+title_lines: ["故意不修飾的縫線與潑漆", "INVINCIBLE 與 Vans 第三度聯手", "把工裝細節做進 LX Authentic"]
 dek: INVINCIBLE® x Vans「Crash Work」LX Authentic 12 月 19 日發售，官網抽籤至 12 月 17 日。
 category: Fashion
 cover: /assets/uploads/stories/invincible-vans/01.jpg

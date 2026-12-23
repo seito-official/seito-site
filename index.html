@@ -15,7 +15,7 @@ body_class: home
     </div>
     <div class="lead-text">
       <span class="kicker">{{ lead.category | default: "Story" }}</span>
-      <h1>{{ lead.title }}</h1>
+      <h1{% if lead.title_lines %} data-l="{{ lead.title_lines | join: "|" | escape }}"{% endif %}>{{ lead.title }}</h1>
       {% if lead.dek %}<p class="dek">{{ lead.dek }}</p>{% endif %}
       <span class="byline">{{ lead.author | default: "SEITO 編輯部" }} · {{ lead.date | date: "%B %-d, %Y" }}</span>
       <span class="text-link">Read story</span>

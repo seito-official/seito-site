@@ -1,6 +1,7 @@
 ---
 date: 2026-12-04 12:00:00 +0800
 title: "黑膠回來了，但「挖黑膠」的淡去，則是我們輕視過程的映照"
+title_lines: ["黑膠回來了", "但「挖黑膠」的淡去", "則是我們輕視過程的映照"]
 dek: "在「擁有黑膠」這個結果之前，其實還有個「挖唱片」的迷人過程。"
 category: Music
 cover: /assets/uploads/stories/vinyl/02.jpg

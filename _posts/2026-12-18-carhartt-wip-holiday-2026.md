@@ -1,6 +1,7 @@
 ---
 date: 2026-12-18 12:00:00 +0800
 title: "把冬天交給帆布和羽絨，Carhartt WIP 節日系列從大衣、丹寧一路做到睡衣和瓷器"
+title_lines: ["把冬天交給帆布和羽絨", "Carhartt WIP 節日系列", "從大衣、丹寧一路做到睡衣和瓷器"]
 dek: "Carhartt WIP 2026 節日系列，現已於全臺門市與官網發售。"
 section: article
 category: Fashion

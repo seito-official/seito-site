@@ -2,6 +2,7 @@
 date: 2026-12-16 20:43:22 +0800
 instagram_post: https://www.instagram.com/p/DhAoW9XGEaI/
 title: "26 年前借用 Gucci 配色，如今海報現身紐約，Supreme x Gucci 來真的？"
+title_lines: ["26 年前借用 Gucci 配色", "如今海報現身紐約", "Supreme x Gucci 來真的？"]
 dek: "2000 年的 Box Logo 就用過這組配色，只是那一次，不是正式聯名。"
 section: article
 category: Fashion

@@ -97,6 +97,121 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // ---- one phrase per line ----
+  var svh = (function () { var d = document.createElement('div'); d.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden'; document.body.appendChild(d); var h = d.offsetHeight || window.innerHeight; d.remove(); return h; })();
+  var phrases = function () {
+    var V = document.documentElement.clientWidth, col = V - 40, lay = SEITO.lay;
+    $$('.article:not(:has(.article-top)) .article-head h1, .merch-info h1').forEach(function (e) { lay(e, col, { max: 27, min: 22, title: 1 }); });
+    $$('.article:not(:has(.article-top)) .article-head .dek').forEach(function (e) { lay(e, col); });
+    $$('.wall .is-big .tile-t').forEach(function (e) { lay(e, col, { max: 22, min: 19, title: 1 }); });
+    $$('.wall .is-row .tile-t').forEach(function (e) { lay(e, V - 40 - 108 - 16, { max: 15.5, min: 14, title: 1 }); });
+    $$('.wall .qtile blockquote').forEach(function (e) { lay(e, col, { title: 1 }); });
+    $$('.m-swipe .card-title').forEach(function (e) { lay(e, e.parentNode.clientWidth || V * .74, { max: 18, min: 16, title: 1 }); });
+    $$('.grid-3 .card-title, .grid-2:not(.m-swipe) .card-title').forEach(function (e) { if (!e.closest('.m-swipe')) lay(e, e.parentNode.clientWidth, { max: 18, min: 16, title: 1 }); });
+    $$('.reel-title').forEach(function (e) { lay(e, e.parentNode.clientWidth, { title: 1 }); });
+    $$('.article-body .qa-q').forEach(function (e) { if (!e.children.length || e._t) lay(e, col); });
+    $$('.article-body .pull blockquote, .article-body .quote-img blockquote').forEach(function (e) { if (!e.children.length || e._t) lay(e, col, { title: 1 }); });
+  };
+  phrases();
+
+  // ---- a picture and its title always fit on one screen; the picture is never cropped ----
+  // full width when it fits, otherwise no wider than the text column
+  var fit = function (im, room, min) {
+    var V = document.documentElement.clientWidth, r = +im.dataset.r || ratio(im); if (!(r > 0)) return 1;
+    var full = V / r <= room, w = full ? V : Math.max(min, Math.min(V - 40, (room - 16) * r));
+    im.style.setProperty('width', w + 'px', 'important'); im.parentNode.classList.toggle('is-inset', !full);
+    return w / V;
+  };
+  var span = function (els) { els = els.filter(Boolean); return els.length ? els[els.length - 1].getBoundingClientRect().bottom - els[0].getBoundingClientRect().top : 0; };
+  // opening of an article and the home lead: picture + heading fill one screen, words start at the picture's left edge
+  var opening = function (im, box, air) {
+    var q = function (s) { return box.querySelector(s); }, k = q('.kicker'), h = q('h1'), d = q('.dek'), m = q('.article-meta');
+    var V = document.documentElement.clientWidth, room = svh - 53 - air - 20, sets = [[k, h, d, m], [k, h, d], [k, h]];
+    var base = box.classList.contains('lead-text') ? 20 : 0;
+    var pad = function (L) { box.style.setProperty('padding-left', L - base + 'px', 'important'); SEITO.lay(h, V - L - 20, { max: 27, min: 21, title: 1 }); if (d) SEITO.lay(d, V - L - 20); };
+    var best = function () {
+      var i; for (i = 0; i < 3; i++) if (fit(im, room - span(sets[i]), V * .55) === 1) return i; // edge to edge if any version allows it
+      for (i = 0; i < 3; i++) if (fit(im, room - span(sets[i]), V * .55) >= .8 || i === 2) return i;
+    };
+    $$('.is-next', box).forEach(function (e) { e.classList.remove('is-next'); });
+    pad(20); best();
+    var left = function () { return im.parentNode.classList.contains('is-inset') ? Math.max(20, (V - parseFloat(im.style.width)) / 2) : 20; };
+    var L = left(); pad(L);
+    var n = best(), rest = [d, m, null].slice(n === 2 ? 0 : n === 1 ? 1 : 2)[0]; if (rest && im.parentNode.classList.contains('is-inset')) rest.classList.add('is-next');
+    pad(left());
+  };
+  var screens = function () {
+    var im = document.querySelector('.article-top .article-hero img, .article-top .article-hero video');
+    if (im) opening(im, document.querySelector('.article-top .article-head'), 22);
+    var li = document.querySelector('.lead-story .lead-media img');
+    if (li) opening(li, document.querySelector('.lead-story .lead-text'), 18);
+    // feed: edge to edge, or exactly as wide as the text
+    var V = document.documentElement.clientWidth, bar = document.body.classList.contains('home') ? 0 : 49;
+    $$('.wall .is-big').forEach(function (t) {
+      if (t.hidden) return; var i = t.querySelector('img'), r = +t.dataset.r;
+      if (i) { i.dataset.r = r; fit(i, svh - bar - 14 - 16 - span([t.querySelector('.tile-cap')]), Math.min(V - 40, (svh - 100) * r)); }
+    });
+  };
+  screens();
+  $$('.article-hero img, .article-hero video, .lead-media img').forEach(function (m) { m.addEventListener(m.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', screens); });
+  $$('.wall button.m-more').forEach(function (b) { b.addEventListener('click', screens); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { phrases(); screens(); });
+  var lastW = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; phrases(); screens(); } });
+
+  // ---- share card: a finished 9:16 picture instead of a screenshot ----
+  var art = document.querySelector('.article[data-cover]');
+  if (art) {
+    var share = document.createElement('button'); share.type = 'button'; share.className = 'm-share';
+    share.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5"/></svg>分享這篇';
+    var again = share.cloneNode(true); art.querySelector('.article-head').appendChild(share); art.appendChild(again); again.classList.add('is-end');
+    var load = function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); };
+    var h1 = art.querySelector('h1'), kick = art.querySelector('.kicker').textContent.trim().toUpperCase(), titleText = h1._t, card;
+    var draw = function () {
+      var fam = getComputedStyle(h1).fontFamily, f = function (w, s) { return w + ' ' + s + 'px ' + fam; };
+      var got = document.fonts ? Promise.all([document.fonts.load(f(900, 60), titleText), document.fonts.load(f(700, 30), kick)]).catch(function () {}) : Promise.resolve();
+      return Promise.all([load(art.dataset.cover), load('/assets/img/logo-black.png'), got]).then(function (a) {
+        var pic = a[0], logo = a[1], W = 1080, H = 1920, M = 84, c = document.createElement('canvas'); c.width = W; c.height = H;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic'; x.imageSmoothingQuality = 'high';
+        var given = h1.dataset.l ? h1.dataset.l.split('|') : null, size = 68, lines;
+        SEITO.ctx.font = f(900, 68);
+        if (given) { size = Math.max(52, Math.min(68, Math.floor(68 * (W - 2 * M) / Math.max.apply(null, given.map(function (g) { return SEITO.ctx.measureText(g).width; }))))); SEITO.ctx.font = f(900, size); }
+        lines = [].concat.apply([], (given || [titleText]).map(function (g) { return SEITO.wrap(g, W - 2 * M); })).map(function (l) { return l.replace(/[，、]$/, ''); });
+        // IG covers roughly the top and bottom 13% with its own controls; keep words clear of them
+        var lh = size * 1.4, textH = 64 + 34 + 30 + lines.length * lh, lw = 210, lhgt = lw * logo.height / logo.width, topY = 210, bottom = H - 250;
+        var room = bottom - topY - lhgt - 56 - textH, r = pic.width / pic.height, w = W, h = W / r;
+        if (h > room) { w = Math.min(W - 2 * M, room * r); h = w / r; }
+        var used = lhgt + 56 + h + textH, y = topY + Math.max(0, (bottom - topY - used) / 2), left = w === W ? M : (W - w) / 2, tl = w >= W - 2 * M ? M : left;
+        var widest = (x.font = f(900, size), Math.max.apply(null, lines.map(function (l) { return x.measureText(l).width; })));
+        tl = Math.max(M, Math.min(tl, W - M - widest));
+        x.drawImage(logo, tl, y, lw, lhgt); y += lhgt + 56;
+        x.drawImage(pic, w === W ? 0 : tl, y, w, h); y += h + 64 + 30;
+        x.fillStyle = '#88271d'; x.font = f(700, 30); x.fillText(kick, tl, y); y += 34;
+        x.fillStyle = '#000'; x.font = f(900, size); lines.forEach(function (l, i) { x.fillText(l, tl, y + lh * i + size); });
+        x.fillStyle = '#595959'; x.font = f(500, 28); x.fillText('seito-official.com', tl, H - 176);
+        return new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', .94); });
+      });
+    };
+    var open = function () {
+      if (!card) {
+        card = document.createElement('dialog'); card.className = 'm-card'; card.tabIndex = -1; card.autofocus = true; card.setAttribute('aria-label', '分享這篇文章');
+        card.innerHTML = '<button type="button" class="m-card-x" aria-label="關閉">&times;</button><div class="m-card-im"><p>正在製作圖片…</p></div><div class="m-card-b"><button type="button" data-a="share" hidden>分享圖片</button><a data-a="save" hidden>儲存圖片</a><button type="button" data-a="link">複製連結</button></div><p class="m-card-h" hidden>也可以長按圖片儲存</p>';
+        document.body.appendChild(card);
+        card.querySelector('.m-card-x').onclick = function () { card.close(); };
+        card.addEventListener('click', function (e) { if (e.target === card) card.close(); });
+        var url = art.dataset.url, lk = card.querySelector('[data-a=link]');
+        lk.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { lk.textContent = '已複製'; setTimeout(function () { lk.textContent = '複製連結'; }, 1600); }, function () { window.prompt('複製這個連結', url); }); };
+        draw().then(function (blob) {
+          var name = 'seito-' + url.replace(/\/$/, '').split('/').pop() + '.jpg', u = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/jpeg' });
+          card.querySelector('.m-card-im').innerHTML = '<img alt="分享圖片：' + titleText.replace(/"/g, '') + '" src="' + u + '">';
+          var sv = card.querySelector('[data-a=save]'); sv.href = u; sv.download = name; sv.hidden = false; card.querySelector('.m-card-h').hidden = false;
+          if (navigator.canShare && navigator.canShare({ files: [file] })) { var sh = card.querySelector('[data-a=share]'); sh.hidden = false; sh.onclick = function () { navigator.share({ files: [file] }).catch(function () {}); }; }
+        }).catch(function () { card.querySelector('.m-card-im').innerHTML = '<p>圖片沒有做成功，請先用複製連結分享。</p>'; });
+      }
+      card.showModal(); card.focus();
+    };
+    share.onclick = again.onclick = open;
+  }
+
   // drag with a mouse (desktop preview)
   $$('.m-swipe, .m-trio, .filter-bar').forEach(function (el) {
     var x = null, s = 0, moved = false;

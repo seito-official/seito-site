@@ -4,7 +4,7 @@
   </div>
   {% assign sec = site.sections | where: "key", item.section | first %}
   <span class="kicker">{% if sec and item.section != "article" %}{{ sec.label }} · {% endif %}{{ item.category | default: "Story" }}</span>
-  <span class="card-title">{{ item.title }}</span>
+  <span class="card-title"{% if item.title_lines %} data-l="{{ item.title_lines | join: "|" | escape }}"{% endif %}>{{ item.title }}</span>
   {% if item.dek %}<span class="card-dek">{{ item.dek }}</span>{% endif %}
   <span class="byline">{{ item.author | default: "SEITO 編輯部" }}</span>
 </a>

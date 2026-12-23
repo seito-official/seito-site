@@ -2,6 +2,7 @@
 date: 2026-12-18 12:05:04 +0800
 instagram_post: https://www.instagram.com/p/DhE2onhEbXB/
 title: "外套塞得下整個行李箱？IKEA 一件羽絨外套，連拉鍊頭都是六角扳手"
+title_lines: ["外套塞得下整個行李箱？", "IKEA 一件羽絨外套", "連拉鍊頭都是六角扳手"]
 dek: "由巴黎設計師 Gilles Asquin 操刀，詮釋極致收納的「Storage Jacket」。"
 section: article
 category: Culture

@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-<article class="article style-{{ page.style | default: 'interleave' }}">
+<article class="article style-{{ page.style | default: 'interleave' }}" data-url="{{ page.url | absolute_url }}"{% if page.cover_video == nil %} data-cover="{{ page.cover | relative_url }}"{% elsif page.thumb %} data-cover="{{ page.thumb | relative_url }}"{% endif %}>
   {% assign ct = site.data.thumbs[page.cover] %}{% assign top_cls = "is-port" %}{% if ct and page.cover_video == nil %}{% assign wlim = ct.h | times: 1.15 %}{% if ct.w > wlim %}{% assign top_cls = "is-land" %}{% endif %}{% endif %}
   {% unless page.style == "gallery" %}<div class="article-top {{ top_cls }}">{% endunless %}
   <header class="article-head">
     {% assign sec = site.sections | where: "key", page.section | first %}
     <span class="kicker">{% if sec %}<a href="{{ sec.path | relative_url }}">{{ sec.label }}</a> · {% endif %}{{ page.category | default: "Story" }}</span>
-    <h1>{{ page.title }}</h1>
+    <h1{% if page.title_lines %} data-l="{{ page.title_lines | join: "|" | escape }}"{% endif %}>{{ page.title }}</h1>
     {% if page.dek %}<p class="dek">{{ page.dek }}</p>{% endif %}
     <p class="article-meta">
       <span>Words by <strong>{{ page.author | default: "SEITO 編輯部" }}</strong></span>

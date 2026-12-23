@@ -1,6 +1,7 @@
 ---
 date: 2026-12-12 12:00:00 +0800
 title: "「不睡覺，夢想才會成真」，Virgil Abloh 八年前的這句話，說的其實不只是熬夜"
+title_lines: ["「不睡覺，夢想才會成真」", "Virgil Abloh 八年前的這句話", "說的其實不只是熬夜"]
 dek: "一頂來自《Virgil Abloh: The Codes》展覽的帽子，談的是一個關於「努力」的老問題。"
 category: Culture
 cover: /assets/uploads/stories/virgil-codes/11.jpg

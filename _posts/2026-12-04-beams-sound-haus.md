@@ -1,6 +1,7 @@
 ---
 date: 2026-12-04 09:00:00 +0800
 title: 穿上喜歡的衣服，和播一首喜歡的歌一樣：BEAMS 50 週年用音樂收尾
+title_lines: ["穿上喜歡的衣服", "和播一首喜歡的歌一樣", "BEAMS 50 週年用音樂收尾"]
 dek: STUTS 與 9m88 同台，「BEAMS SOUND HAUS」2027 年 1 月 10 日於 Legacy Taipei 登場。
 category: Music
 cover: /assets/uploads/stories/sound-haus/01.jpg

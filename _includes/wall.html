@@ -11,7 +11,7 @@
   {% assign sec = site.sections | where: "key", item.section | first %}
   <a class="tile" href="{{ item.url | relative_url }}" data-r="{{ wr }}"{% if t %} data-thumb="{{ t.src | relative_url }}"{% endif %}>
     <span class="tile-im">{% if pic %}<img src="{{ pic | relative_url }}" alt="" loading="lazy">{% endif %}</span>
-    <span class="tile-cap"><span class="kicker">{% if sec and item.section != "article" %}{{ sec.label }} · {% endif %}{{ item.category | default: "Story" }}</span><span class="tile-t">{{ item.title }}</span></span>
+    <span class="tile-cap"><span class="kicker">{% if sec and item.section != "article" %}{{ sec.label }} · {% endif %}{{ item.category | default: "Story" }}</span><span class="tile-t"{% if item.title_lines %} data-l="{{ item.title_lines | join: "|" | escape }}"{% endif %}>{{ item.title }}</span></span>
   </a>
   {% assign wn = wn | plus: 1 %}{% endfor %}
   <template data-quotes>

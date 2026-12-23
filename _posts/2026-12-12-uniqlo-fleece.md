@@ -1,6 +1,7 @@
 ---
 date: 2026-12-12 12:00:00 +0800
 title: 一件刷毛外套曾讓 UNIQLO 登報宣布增產，30 年後它又帶著 20 種新色回來
+title_lines: ["一件刷毛外套", "曾讓 UNIQLO 登報宣布增產", "30 年後它又帶著 20 種新色回來"]
 dek: UNIQLO FLEECE 2026 系列登場，「舒暖刷毛週」12 月 11 日至 17 日舉行。
 category: Fashion
 cover: /assets/uploads/stories/uniqlo-fleece/01.jpg

@@ -1,6 +1,7 @@
 ---
 date: 2026-11-27 12:00:00 +0800
 title: 吹風機走進展覽、黑膠帶你穿梭五座城市，恆隆行把選品變成了生活體驗
+title_lines: ["吹風機走進展覽", "黑膠帶你穿梭五座城市", "恆隆行把選品變成了生活體驗"]
 dek: zonezone《電氣時態》11 月 12 日起展出，《區間》音樂節目接力至 12 月 23 日。
 category: Culture
 cover: /assets/uploads/stories/hengtai/21.jpg

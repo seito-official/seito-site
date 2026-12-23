@@ -1,6 +1,7 @@
 ---
 date: 2026-12-10 12:00:00 +0800
 title: "新的一年，大家不想被「演算法」決定，至少 Pinterest 是這麼說"
+title_lines: ["新的一年", "大家不想被「演算法」決定", "至少 Pinterest 是這麼說"]
 dek: "來自 Pinterest 的公開預測，但這個結論本身就是演算法的產物。"
 category: Culture
 cover: /assets/uploads/stories/pinterest-2027/04.jpg

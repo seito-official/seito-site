@@ -1,6 +1,7 @@
 ---
 date: 2026-12-18 12:20:00 +0800
 title: "上班、旅行、爬山都穿同一套？韓國戶外品牌 CAYL 在信義 A13 堆出一座「日常方塊」"
+title_lines: ["上班、旅行、爬山都穿同一套？", "韓國戶外品牌 CAYL", "在信義 A13 堆出一座「日常方塊」"]
 dek: "CAYL 2026 A/W POP-UP「Everyday Ground Cube」，即日起至 2027 年 2 月 28 日於 WHITEROCK 信義遠百 A13 登場。"
 section: article
 category: Fashion

@@ -2,6 +2,7 @@
 date: 2026-12-20 18:41:31 +0800
 instagram_post: https://www.instagram.com/p/DhKtl_uGIEB/
 title: "一張玫瑰照就讓全網倒數，Frank Ocean 的聖誕回歸這次會是真的嗎？"
+title_lines: ["一張玫瑰照就讓全網倒數", "Frank Ocean 的聖誕回歸", "這次會是真的嗎？"]
 dek: "新專輯、A24 導演作《Philly》傳聞齊發，官方至今仍未鬆口。"
 section: article
 category: Music

@@ -1,6 +1,7 @@
 ---
 date: 2026-12-07 12:00:00 +0800
 title: "在毫不費力中詮釋性感，Saint Laurent x Levi's 終於亮相，也是 Vaccarello 留下的最後禮物"
+title_lines: ["在毫不費力中詮釋性感", "Saint Laurent x Levi's 終於亮相", "也是 Vaccarello 留下的最後禮物"]
 dek: "Saint Laurent Spring 27 形象大片公開，ROSÉ、Zoë Kravitz 都現身其中。"
 category: Fashion
 cover: /assets/uploads/stories/ysl-levis/01.jpg

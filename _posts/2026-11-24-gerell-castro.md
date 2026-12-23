@@ -2,6 +2,7 @@
 date: 2026-11-24 12:00:00 +0800
 instagram_post: https://www.instagram.com/p/DgHC_gjGJDv/
 title: 他沒有離開過那個地點，卻能在鏡頭裡跑出整個世界
+title_lines: ["他沒有離開過那個地點", "卻能在鏡頭裡跑出整個世界"]
 dek: 專訪創作者 Gerell Castro，聊聊他怎麼「操控」時間與空間。
 section: interview
 category: Culture

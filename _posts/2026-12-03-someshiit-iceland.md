@@ -2,6 +2,7 @@
 date: 2026-12-03 18:00:00 +0800
 instagram_post: https://www.instagram.com/p/Dge3an5GJpd/
 title: 在 someshiit 山姆眼裡，原來冰島是這個樣子
+title_lines: ["在 someshiit 山姆眼裡", "原來冰島是這個樣子"]
 dek: 受邀登上 Iceland Airwaves 之際，我們將一臺一次性即可拍相機交給他，看看「世界的盡頭」是什麼模樣。
 section: diary
 category: Music

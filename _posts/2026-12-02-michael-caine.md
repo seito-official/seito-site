@@ -2,6 +2,7 @@
 date: 2026-12-02 09:44:00 +0800
 instagram_post: https://www.instagram.com/p/DgbZ270E16A/
 title: 1933–2026，傳奇影星 Michael Caine 享耆壽 93 歲
+title_lines: ["1933–2026", "傳奇影星 Michael Caine", "享耆壽 93 歲"]
 dek: 演藝生涯橫跨六十多年、超過 150 部電影，兩度奪下奧斯卡最佳男配角。
 category: Culture
 cover: /assets/uploads/stories/michael-caine/cover.jpg

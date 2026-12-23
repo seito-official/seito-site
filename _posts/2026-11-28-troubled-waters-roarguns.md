@@ -2,6 +2,7 @@
 date: 2026-11-28 12:40:00 +0800
 instagram_post: https://www.instagram.com/p/DgRa0zumLHD/
 title: 有著與生俱來的叛逆，想說的卻是「愛與和平」
+title_lines: ["有著與生俱來的叛逆", "想說的卻是「愛與和平」"]
 dek: 專訪 TROUBLED WATERS × ROARGUNS，與他們的「THE LAST PEACEMAKER」。
 section: interview
 category: Fashion

@@ -1,6 +1,7 @@
 ---
 date: 2026-12-18 12:10:00 +0800
 title: "一樓喝咖啡、二樓逛 16 個品牌，臺中勤美多了一間選品店，開幕就請來 ANOWHEREMAN 首個女裝系列"
+title_lines: ["一樓喝咖啡、二樓逛 16 個品牌", "臺中勤美多了一間選品店", "開幕就請來 ANOWHEREMAN 首個女裝系列"]
 dek: "時尚生活選品店 NIPIKO 於 12 月 18 日在臺中勤美商圈正式開幕。"
 section: article
 category: Fashion

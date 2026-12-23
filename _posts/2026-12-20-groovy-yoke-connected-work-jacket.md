@@ -1,6 +1,7 @@
 ---
 date: 2026-12-20 12:10:00 +0800
 title: "一件工裝外套，腋下到下擺卻冒出刷毛，GROOVY 為 YOKE 調了兩種獨家顏色"
+title_lines: ["一件工裝外套", "腋下到下擺卻冒出刷毛", "GROOVY 為 YOKE 調了兩種獨家顏色"]
 dek: "YOKE for GROOVY「CONNECTED WORK JACKET」，12 月 19 日起於 GROOVY II 與官網發售。"
 section: article
 category: Fashion

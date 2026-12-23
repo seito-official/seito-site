@@ -1,6 +1,7 @@
 ---
 date: 2026-12-20 12:00:00 +0800
 title: "挑一件飾品、拍一張貼紙照，REC 三週年想把每一次相遇都記下來"
+title_lines: ["挑一件飾品、拍一張貼紙照", "REC 三週年", "想把每一次相遇都記下來"]
 dek: "REC 三週年活動「ON RECORD」，12 月 25、26 日於 REC TAIPEI 舉辦。"
 section: article
 category: Fashion

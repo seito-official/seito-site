@@ -2,6 +2,7 @@
 date: 2026-12-01 12:00:00 +0800
 instagram_post: https://www.instagram.com/p/DgZEjphk3eL/
 title: 當每個人都在「策展」，誰還在創作？
+title_lines: ["當每個人都在「策展」", "誰還在創作？"]
 dek: 挑選與製作之間，「展現品味」這件事還能走多遠。
 category: Culture
 cover: /assets/uploads/stories/curation/cover.jpg

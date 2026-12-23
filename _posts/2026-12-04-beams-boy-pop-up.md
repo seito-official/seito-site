@@ -1,6 +1,7 @@
 ---
 date: 2026-12-04 08:30:00 +0800
 title: 不用飛原宿也能逛到 BEAMS BOY 的限定商品，連設計總監都親自來了
+title_lines: ["不用飛原宿", "也能逛到 BEAMS BOY 的限定商品", "連設計總監都親自來了"]
 dek: BEAMS BOY POP-UP 於 12 月 11 日至 20 日在 BEAMS 臺北店登場。
 category: Fashion
 cover: /assets/uploads/stories/beams-boy/06.jpg
