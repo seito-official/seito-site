@@ -1,5 +1,6 @@
 ---
 title: "HowZ × 改裝匠人 WINSTON"
+title_en: "HowZ × custom builder WINSTON"
 series: WEAR STORY PROJECT EP.03
 program: wear-story
 note: w/ STORY WEAR、寶島製造 共同策劃製作

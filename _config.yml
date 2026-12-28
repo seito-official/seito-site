@@ -8,6 +8,8 @@ url: "https://seito-official.com"
 baseurl: ""
 lang: zh-Hant
 timezone: Asia/Taipei
+email: info@seito-official.com
+media_kit: https://docs.google.com/presentation/d/1asQeeVghsQIwS0P13hFmmdFYK_2KZyXMtWw3f0ClJ2U/mobilepresent
 instagram: https://www.instagram.com/seito__official/
 
 plugins:
@@ -23,18 +25,18 @@ permalink: /articles/:title/
 
 # Stories 底下的小分類
 sections:
-  - { key: interview, label: 專訪, en: Interviews, path: /articles/interviews/ }
-  - { key: profile, label: 人物誌, en: Profiles, path: /articles/profiles/ }
-  - { key: diary, label: Diary, en: Diary, path: /articles/diary/ }
-  - { key: article, label: 文章, en: Features, path: /articles/features/ }
+  - { key: interview, label: 專訪, en: Interviews, tag: Interview, path: /articles/interviews/, intro: SEITO 與音樂人、創作者和品牌主理人的對話。, intro_en: "Conversations with musicians, creators and the people behind brands." }
+  - { key: profile, label: 人物誌, en: Profiles, tag: Profile, path: /articles/profiles/, intro: 快問快答，認識那些有趣的人。, intro_en: "Quick questions, quick answers, and interesting people to know." }
+  - { key: diary, label: Diary, en: Diary, tag: Diary, path: /articles/diary/, intro: 我們把一臺一次性即可拍交給特定的人，讓他們帶著我們，從他們的視角看鏡頭外的世界，也聊聊他們的想法。, intro_en: "We hand one person a disposable camera and see the world beyond the lens from their point of view, along with what is on their mind." }
+  - { key: article, label: 文章, en: Features, tag: Feature, path: /articles/features/, intro: SEITO 的觀察、整理與評論。, intro_en: "SEITO’s observations, reporting and commentary." }
 
 reel_programs:
-  - { key: talk-nice, label: TALK NICE, path: /reels/talk-nice/, intro: "TALK NICE 的完整集數。" }
-  - { key: get-it-done, label: GET IT DONE, path: /reels/get-it-done/, intro: "GET IT DONE：每一集定義一個任務，和來賓一起把它做好。" }
-  - { key: knock-knock, label: KNOCK KNOCK, path: /reels/knock-knock/, intro: "KNOCK KNOCK：走進實體店舖，用一連串情境題帶出來賓與店的故事。" }
-  - { key: seito-talk, label: SEITO TALK, path: /reels/seito-talk/, intro: "SEITO TALK：與聯名或系列背後的創作者對談，聊作品之所以成形的原因。" }
-  - { key: 60-seconds, label: 請給我 60 秒, path: /reels/60-seconds/, intro: "請給我 60 秒的完整集數。" }
-  - { key: wear-story, label: WEAR STORY PROJECT, path: /reels/wear-story/, intro: "WEAR STORY PROJECT：與 STORY WEAR、寶島製造共同策劃，和各領域的匠人聊何謂「職人」。" }
+  - { key: talk-nice, label: TALK NICE, en: "TALK NICE", path: /reels/talk-nice/, intro: "TALK NICE 的完整集數。", intro_en: "TALK NICE: candid conversations filmed in the back seat of a car, starting from something the guest always wanted to post but never dared to." }
+  - { key: get-it-done, label: GET IT DONE, en: "GET IT DONE", path: /reels/get-it-done/, intro: "GET IT DONE：每一集定義一個任務，和來賓一起把它做好。", intro_en: "GET IT DONE: every episode defines a single mission, and we see it through with our guest." }
+  - { key: knock-knock, label: KNOCK KNOCK, en: "KNOCK KNOCK", path: /reels/knock-knock/, intro: "KNOCK KNOCK：走進實體店舖，用一連串情境題帶出來賓與店的故事。", intro_en: "KNOCK KNOCK: inside a real store, a series of scenario questions brings out the story of the guest and the shop." }
+  - { key: seito-talk, label: SEITO TALK, en: "SEITO TALK", path: /reels/seito-talk/, intro: "SEITO TALK：與聯名或系列背後的創作者對談，聊作品之所以成形的原因。", intro_en: "SEITO TALK: conversations with the creators behind a collaboration or collection, on why the work came to be." }
+  - { key: 60-seconds, label: 請給我 60 秒, en: "60 SECONDS, PLEASE", path: /reels/60-seconds/, intro: "請給我 60 秒的完整集數。", intro_en: "60 Seconds, Please: every episode." }
+  - { key: wear-story, label: WEAR STORY PROJECT, en: "WEAR STORY PROJECT", path: /reels/wear-story/, intro: "WEAR STORY PROJECT：與 STORY WEAR、寶島製造共同策劃，和各領域的匠人聊何謂「職人」。", intro_en: "WEAR STORY PROJECT: with STORY WEAR and 寶島製造, we ask craftspeople from different fields what it means to master a craft." }
 
 collections:
   events:
@@ -48,6 +50,19 @@ collections:
     permalink: /creative/:name/
   reels:
     output: false
+  # 英文版：由 tools/build_en.py 產生，不要手動修改
+  posts_en:
+    output: true
+    permalink: /en/articles/:name/
+  projects_en:
+    output: true
+    permalink: /en/creative/:name/
+  events_en:
+    output: true
+    permalink: /en/events/:name/
+  merch_en:
+    output: true
+    permalink: /en/archive/:name/
 
 defaults:
   - scope: { path: "", type: posts }
@@ -58,8 +73,17 @@ defaults:
     values: { layout: merch }
   - scope: { path: "", type: projects }
     values: { layout: project }
+  - scope: { path: "", type: posts_en }
+    values: { layout: post, lang: en }
+  - scope: { path: "", type: events_en }
+    values: { layout: event, lang: en }
+  - scope: { path: "", type: merch_en }
+    values: { layout: merch, lang: en }
+  - scope: { path: "", type: projects_en }
+    values: { layout: project, lang: en }
 
 exclude:
   - README.md
+  - tools
   - seito-apps-script.txt
   - .pages.yml

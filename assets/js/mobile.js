@@ -1,5 +1,6 @@
 // SEITO — phone behaviours (680px and narrower). Layout rules are in mobile.css.
 document.addEventListener('DOMContentLoaded', function () {
+  var EN = document.documentElement.lang === 'en', T = function (zh, en) { return EN ? en : zh; };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var phone = matchMedia('(max-width: 680px)'), wasPhone = phone.matches;
   // turning the phone on its side changes the layout: rebuild the page, unless a video or the share card is open
@@ -45,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var frag = document.createDocumentFragment(), shown = home ? 8 : 12, all = [];
     var near = function (h, i) { return tiles.slice(Math.max(0, i - 6), i + 7).some(function (t) { return t.getAttribute('href') === h; }); };
     tiles.forEach(function (t, i) {
-      var big = home ? i % 4 === 3 : i % 4 === 0;
+      var big = wall.dataset.size ? true : home ? i % 4 === 3 : i % 4 === 0;
       t.classList.add(big ? 'is-big' : 'is-row');
       if (!big) { var im = t.querySelector('img'); if (im && t.dataset.thumb) im.src = t.dataset.thumb; }
       var pic = t.querySelector('img'); if (pic && t.dataset.r) pic.style.aspectRatio = 'auto ' + t.dataset.r;
@@ -60,9 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var paint = function () { all.forEach(function (t) { t.hidden = t._n >= shown; }); };
     paint();
     if (home) {
-      var a = document.createElement('a'); a.className = 'm-more'; a.href = '/articles/'; a.textContent = '看全部文章'; wall.appendChild(a);
+      var a = document.createElement('a'); a.className = 'm-more'; a.href = T('/articles/', '/en/articles/'); a.textContent = T('看全部文章', 'All articles'); wall.appendChild(a);
     } else if (tiles.length > shown) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'm-more'; b.textContent = '載入更多';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'm-more'; b.textContent = T('載入更多', 'Load more');
       b.addEventListener('click', function () { shown += 12; paint(); if (shown >= tiles.length) b.remove(); });
       wall.appendChild(b);
     }
@@ -173,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var art = document.querySelector('.article[data-cover]');
   if (art) {
     var share = document.createElement('button'); share.type = 'button'; share.className = 'm-share';
-    share.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5"/></svg>分享這篇';
+    share.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5"/></svg>' + T('分享這篇', 'Share');
     var again = share.cloneNode(true); art.querySelector('.article-head').appendChild(share); art.appendChild(again); again.classList.add('is-end');
     var load = function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); };
     var h1 = art.querySelector('h1'), kick = art.querySelector('.kicker').textContent.trim().toUpperCase(), titleText = h1._t, card;
@@ -183,8 +184,8 @@ document.addEventListener('DOMContentLoaded', function () {
       return Promise.all([load(art.dataset.cover), load('/assets/img/logo-black.png'), got]).then(function (a) {
         var pic = a[0], logo = a[1], W = 1080, H = 1920, M = 84, c = document.createElement('canvas'); c.width = W; c.height = H;
         var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic'; x.imageSmoothingQuality = 'high';
-        var given = h1.dataset.l ? h1.dataset.l.split('|') : null, size = 68, lines;
-        SEITO.ctx.font = f(900, 68);
+        var given = h1.dataset.l ? h1.dataset.l.split('|') : null, size = EN ? 56 : 68, lines;
+        SEITO.ctx.font = f(900, size);
         if (given) { size = Math.max(52, Math.min(68, Math.floor(68 * (W - 2 * M) / Math.max.apply(null, given.map(function (g) { return SEITO.ctx.measureText(g).width; }))))); SEITO.ctx.font = f(900, size); }
         lines = [].concat.apply([], (given || [titleText]).map(function (g) { return SEITO.wrap(g, W - 2 * M); })).map(function (l) { return l.replace(/[，、]$/, ''); });
         // IG covers roughly the top and bottom 13% with its own controls; keep words clear of them
@@ -204,20 +205,20 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     var open = function () {
       if (!card) {
-        card = document.createElement('dialog'); card.className = 'm-card'; card.tabIndex = -1; card.autofocus = true; card.setAttribute('aria-label', '分享這篇文章');
-        card.innerHTML = '<button type="button" class="m-card-x" aria-label="關閉">&times;</button><div class="m-card-im"><p>正在製作圖片…</p></div><div class="m-card-b"><button type="button" data-a="share" hidden>分享圖片</button><a data-a="save" hidden>儲存圖片</a><button type="button" data-a="link">複製連結</button></div><p class="m-card-h" hidden>也可以長按圖片儲存</p>';
+        card = document.createElement('dialog'); card.className = 'm-card'; card.tabIndex = -1; card.autofocus = true; card.setAttribute('aria-label', T('分享這篇文章', 'Share this article'));
+        card.innerHTML = '<button type="button" class="m-card-x" aria-label="' + T('關閉', 'Close') + '">&times;</button><div class="m-card-im"><p>' + T('正在製作圖片…', 'Making your image…') + '</p></div><div class="m-card-b"><button type="button" data-a="share" hidden>' + T('分享圖片', 'Share image') + '</button><a data-a="save" hidden>' + T('儲存圖片', 'Save image') + '</a><button type="button" data-a="link">' + T('複製連結', 'Copy link') + '</button></div><p class="m-card-h" hidden>' + T('也可以長按圖片儲存', 'You can also press and hold the image to save it') + '</p>';
         document.body.appendChild(card);
         var shut = function () { if (card.close) card.close(); else card.removeAttribute('open'); };
         card.querySelector('.m-card-x').onclick = shut;
         card.addEventListener('click', function (e) { if (e.target === card) shut(); });
         var url = art.dataset.url, lk = card.querySelector('[data-a=link]');
-        lk.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { lk.textContent = '已複製'; setTimeout(function () { lk.textContent = '複製連結'; }, 1600); }, function () { window.prompt('複製這個連結', url); }); };
+        lk.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { lk.textContent = T('已複製', 'Copied'); setTimeout(function () { lk.textContent = T('複製連結', 'Copy link'); }, 1600); }, function () { window.prompt(T('複製這個連結', 'Copy this link'), url); }); };
         draw().then(function (blob) {
           var name = 'seito-' + url.replace(/\/$/, '').split('/').pop() + '.jpg', u = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/jpeg' });
-          card.querySelector('.m-card-im').innerHTML = '<img alt="分享圖片：' + titleText.replace(/"/g, '') + '" src="' + u + '">';
+          card.querySelector('.m-card-im').innerHTML = '<img alt="' + T('分享圖片：', 'Share image: ') + titleText.replace(/"/g, '') + '" src="' + u + '">';
           var sv = card.querySelector('[data-a=save]'); sv.href = u; sv.download = name; sv.hidden = false; card.querySelector('.m-card-h').hidden = false;
           if (navigator.canShare && navigator.canShare({ files: [file] })) { var sh = card.querySelector('[data-a=share]'); sh.hidden = false; sh.onclick = function () { navigator.share({ files: [file] }).catch(function () {}); }; }
-        }).catch(function () { card.querySelector('.m-card-im').innerHTML = '<p>圖片沒有做成功，請先用複製連結分享。</p>'; });
+        }).catch(function () { card.querySelector('.m-card-im').innerHTML = '<p>' + T('圖片沒有做成功，請先用複製連結分享。', 'The image could not be made. Please copy the link instead.') + '</p>'; });
       }
       if (card.showModal) card.showModal(); else card.setAttribute('open', ''); card.focus();
     };

@@ -1,0 +1,59 @@
+# 介面文字。zh / en 兩邊的 key 要一樣
+zh:
+  html: zh-Hant
+  editors: SEITO 編輯部
+  all: 全部
+  soon: 即將登場。
+  quick: 快速連結
+  mainnav: 主選單
+  footnav: 頁尾選單
+  home: SEITO 首頁
+  close: 關閉
+  prev: 上一張
+  next: 下一張
+  gallery: 圖集
+  photos: 活動照片
+  desc: SEITO 是臺語「梳妝打扮」的諧音，2021 年創立於臺灣的獨立時尚媒體，呈現時尚、創意與社群。For the People, the Community and the Culture.
+  articles_intro: SEITO 的專訪、人物誌與文章。
+  articles_nav: Articles 分類
+  more_articles: 更多文章
+  more_ig: 在 Instagram 看更多
+  reels_intro: SEITO 的影音企劃與短片，點開即到 Instagram 觀看完整影片。
+  reels_nav: Reels 節目
+  watch: 在 Instagram 觀看
+  new_window: （另開新視窗）
+  creative_intro: SEITO 為品牌與創作者企劃、製作的拍攝、影音與活動合作。
+  events_intro: 從一個數位計畫走到實體社群。SEITO 辦過、參與過的講座、快閃與派對。
+  events_empty: 活動紀錄整理中。
+  archive_intro: SEITO 歷年出版品與 merch 的典藏。
+  buy: 立即購買
+  work_with_us: 想和 SEITO 一起做點什麼？
+en:
+  html: en
+  editors: SEITO Editors
+  all: All
+  soon: Coming soon.
+  quick: Quick links
+  mainnav: Main menu
+  footnav: Footer menu
+  home: SEITO home
+  close: Close
+  prev: Previous image
+  next: Next image
+  gallery: Gallery
+  photos: Event photos
+  desc: SEITO is an independent fashion and culture media brand founded in Taiwan in 2021. For the People, the Community and the Culture.
+  articles_intro: Interviews, profiles and features from SEITO.
+  articles_nav: Article sections
+  more_articles: More articles
+  more_ig: See more on Instagram
+  reels_intro: SEITO’s video series and shorts. Tap to watch in full on Instagram.
+  reels_nav: Reels series
+  watch: Watch on Instagram
+  new_window: " (opens in a new window)"
+  creative_intro: Shoots, video series and events SEITO has created and produced with brands and artists.
+  events_intro: From a digital project to a physical community. The talks, pop-ups and parties SEITO has hosted and joined.
+  events_empty: Event records are on their way.
+  archive_intro: An archive of SEITO’s publications and merch.
+  buy: Buy now
+  work_with_us: Want to make something with SEITO?

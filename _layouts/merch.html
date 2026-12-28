@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% include lang.html %}
 <article class="merch-detail">
   <div class="merch-gallery js-gallery">
     {% for img in page.images %}
@@ -16,7 +17,7 @@ layout: default
       {% if page.buy_url %}
       <div class="buy-box">
         {% if page.price %}<span class="buy-price">{{ page.price }}</span>{% endif %}
-        <a class="buy-button" href="{{ page.buy_url | relative_url }}">{{ page.buy_label | default: "立即購買" }} <span aria-hidden="true">&rarr;</span></a>
+        <a class="buy-button" href="{{ page.buy_url | relative_url }}">{{ page.buy_label | default: tx.buy }} <span aria-hidden="true">&rarr;</span></a>
         {% if page.buy_note %}<span class="buy-note">{{ page.buy_note }}</span>{% endif %}
       </div>
       {% endif %}
@@ -29,7 +30,7 @@ layout: default
       </dl>
       {% endif %}
       {% comment %} 還沒填的提示文字（[品項故事：…]）不顯示 {% endcomment %}{% unless content contains '[品項故事' %}<div class="merch-story">{{ content }}</div>{% endunless %}
-      <a class="text-link" href="{{ '/archive/' | relative_url }}">&larr; Back to Archive</a>
+      <a class="text-link" href="{{ '/archive/' | prepend: base | relative_url }}">&larr; Back to Archive</a>
     </div>
   </aside>
 </article>

@@ -1,29 +1,32 @@
+{% include lang.html %}
+{% if en %}{% assign alt_url = page.url | remove_first: "/en" %}{% else %}{% assign alt_url = page.url | prepend: "/en" %}{% if page.collection == "posts" %}{% assign has_en = site.posts_en | where: "url", alt_url %}{% if has_en.size == 0 %}{% assign alt_url = "/en/articles/" %}{% endif %}{% endif %}{% endif %}
 <header class="site-header" id="site-header">
   <div class="header-top">
-    <nav class="header-left" aria-label="快速連結">
-      <a href="{{ '/articles/' | relative_url }}">Latest</a>
-      <a href="{{ '/archive/' | relative_url }}">Archive</a>
+    <nav class="header-left" aria-label="{{ tx.quick }}">
+      <a href="{{ '/articles/' | prepend: base | relative_url }}">Latest</a>
+      <a href="{{ '/archive/' | prepend: base | relative_url }}">Archive</a>
     </nav>
-    <a class="logo" href="{{ '/' | relative_url }}" aria-label="SEITO 首頁">
+    <a class="logo" href="{{ '/' | prepend: base | relative_url }}" aria-label="{{ tx.home }}">
       <img src="{{ '/assets/img/logo-black.png' | relative_url }}" alt="SEITO" width="897" height="332">
     </a>
     <div class="header-right">
+      <span class="lang-switch" role="group" aria-label="語言 / Language">{% if en %}<a href="{{ alt_url | relative_url }}" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh" aria-label="切換成中文">中</a><i aria-hidden="true">/</i><b aria-current="true">EN</b>{% else %}<b aria-current="true">中</b><i aria-hidden="true">/</i><a href="{{ alt_url | relative_url }}" hreflang="en" lang="en" data-lang="en" aria-label="Switch to English">EN</a>{% endif %}</span>
       <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
-  <nav class="site-nav" id="site-nav" aria-label="主選單">
-    <a href="{{ '/creative/' | relative_url }}">Creative</a>
+  <nav class="site-nav" id="site-nav" aria-label="{{ tx.mainnav }}">
+    <a href="{{ '/creative/' | prepend: base | relative_url }}">Creative</a>
     <div class="nav-item has-mega">
-      <a href="{{ '/articles/' | relative_url }}">Articles</a>
+      <a href="{{ '/articles/' | prepend: base | relative_url }}">Articles</a>
       {% include mega-articles.html %}
     </div>
     <div class="nav-item has-mega">
-      <a href="{{ '/reels/' | relative_url }}">Reels</a>
+      <a href="{{ '/reels/' | prepend: base | relative_url }}">Reels</a>
       {% include mega-reels.html %}
     </div>
-    <a href="{{ '/events/' | relative_url }}">Events</a>
-    <a href="{{ '/archive/' | relative_url }}">Archive</a>
-    <a href="{{ '/about/' | relative_url }}">About</a>
+    <a href="{{ '/events/' | prepend: base | relative_url }}">Events</a>
+    <a href="{{ '/archive/' | prepend: base | relative_url }}">Archive</a>
+    <a href="{{ '/about/' | prepend: base | relative_url }}">About</a>
   </nav>
 </header>

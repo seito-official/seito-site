@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% include lang.html %}
 <article class="article event style-{{ page.style | default: 'interleave' }}">
   <header class="article-head">
     <span class="kicker">{{ page.type | default: "Event" }}</span>
@@ -13,7 +14,7 @@ layout: default
     </p>
   </header>
 
-  {% include hero.html %}
+  {% unless page.hero == false %}{% include hero.html %}{% endunless %}
 
   {% if page.poster %}
   <div class="event-intro">
@@ -31,12 +32,12 @@ layout: default
   {% endif %}
 
   {% if page.gallery_rows %}
-  <section class="article-body photo-rows js-gallery" aria-label="活動照片">
+  <section class="article-body photo-rows js-gallery" aria-label="{{ tx.photos }}">
     {% for row in page.gallery_rows %}<div class="{% if row.size == 1 %}m-full{% elsif row.size == 2 %}m-pair{% else %}m-trio{% endif %}">{% for g in row %}<img src="{{ g | relative_url }}" alt="{{ page.title | escape }}" loading="lazy">{% endfor %}</div>
     {% endfor %}
   </section>
   {% elsif page.gallery %}
-  <section class="essay js-gallery" aria-label="活動照片">
+  <section class="essay js-gallery" aria-label="{{ tx.photos }}">
     {% for g in page.gallery %}
     {% assign m = forloop.index0 | modulo: 5 %}
     <figure class="essay-item {% if m == 0 %}is-wide{% endif %}">

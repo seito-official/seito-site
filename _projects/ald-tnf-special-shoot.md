@@ -26,5 +26,9 @@ credits:
   - { role: HMUA, name: "@zooomakeup" }
   - { role: Talent, name: "@someshiitonthemic" }
   - { role: Special Thanks, name: "@sidoli_radio" }
+program: get-it-done
 reels: []
 ---
+這也是《GET IT DONE》系列的一次任務。GET IT DONE 是關於把一件事做好的企劃：每一集為品牌定義一個任務，SEITO 和來賓從頭到尾一起完成它。
+
+這次的任務，就是 THE NORTH FACE x Aimé Leon Dore FW26 的形象拍攝。SEITO 找來 2025 年金曲獎最佳新人 someshiit 山姆，在拍攝空檔聊如何在看似不同的事物之間找到共通點，以及這個系列怎麼把他推出舒適圈。一次製作，同時完成了一支短片與一組形象照。

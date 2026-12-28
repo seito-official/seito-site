@@ -3,7 +3,7 @@
   Inputs: wall_items (array of posts), wall_lead ("1" for a taller first row), wall_limit.
   Quote tiles come from the first pull quote of articles in the list.
 {% endcomment %}
-<div class="wall" data-wall data-lead="{{ wall_lead | default: '0' }}" data-more-href="{{ wall_more_href | default: site.instagram }}" data-more-label="{{ wall_more_label | default: '在 Instagram 看更多' }}" data-more-small="{{ wall_more_small | default: 'Instagram →' }}">
+<div class="wall" data-wall data-lead="{{ wall_lead | default: '0' }}" data-more-href="{{ wall_more_href | default: site.instagram }}" data-more-label="{{ wall_more_label | default: tx.more_ig }}" data-more-small="{{ wall_more_small | default: 'Instagram →' }}">
   {% assign wn = 0 %}
   {% for item in wall_items %}{% if wall_limit and wn >= wall_limit %}{% break %}{% endif %}
   {% assign pic = item.thumb | default: item.cover %}{% assign t = site.data.thumbs[pic] %}
@@ -11,7 +11,7 @@
   {% assign sec = site.sections | where: "key", item.section | first %}
   <a class="tile" href="{{ item.url | relative_url }}" data-r="{{ wr }}"{% if t %} data-thumb="{{ t.src | relative_url }}"{% endif %}>
     <span class="tile-im">{% if pic %}<img src="{{ pic | relative_url }}" alt="" loading="lazy">{% endif %}</span>
-    <span class="tile-cap"><span class="kicker">{% if sec and item.section != "article" %}{{ sec.label }} · {% endif %}{{ item.category | default: "Story" }}</span><span class="tile-t"{% if item.title_lines %} data-l="{{ item.title_lines | join: "|" | escape }}"{% endif %}>{{ item.title }}</span></span>
+    <span class="tile-cap"><span class="kicker">{% if sec and item.section != "article" %}{% if en %}{{ sec.tag }}{% else %}{{ sec.label }}{% endif %} · {% endif %}{{ item.category | default: "Story" }}</span><span class="tile-t"{% if item.title_lines %} data-l="{{ item.title_lines | join: "|" | escape }}"{% endif %}>{{ item.title }}</span></span>
   </a>
   {% assign wn = wn | plus: 1 %}{% endfor %}
   <template data-quotes>

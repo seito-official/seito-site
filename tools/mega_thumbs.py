@@ -11,7 +11,7 @@ def fm(f):
     t = open(f, encoding='utf-8').read().split('---', 2)
     return yaml.safe_load(t[1]) or {}
 paths = set()
-for f in glob.glob(f'{ROOT}/_posts/*.md') + glob.glob(f'{ROOT}/_reels/*.md'):
+for f in glob.glob(f'{ROOT}/_posts/*.md') + glob.glob(f'{ROOT}/_reels/*.md') + glob.glob(f'{ROOT}/_projects/*.md') + glob.glob(f'{ROOT}/_events/*.md'):
     d = fm(f)
     for k in ('thumb', 'cover'):
         if d.get(k): paths.add(d[k])

@@ -1,14 +1,19 @@
-<!doctype html>
-<html lang="zh-Hant" class="m2">
+{% include lang.html %}<!doctype html>
+<html lang="{{ tx.html }}" class="m2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} | {% endif %}SEITO</title>
-{% assign desc = page.dek | default: site.description | strip_newlines | strip %}
+{% assign desc = page.dek | default: tx.desc | strip_newlines | strip %}
 {% assign share_img = page.cover | default: page.images[0] | default: site.og_image %}
 <meta name="description" content="{{ desc | escape }}">
 {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if en %}{% assign zh_url = page.url | remove_first: "/en" %}{% assign en_url = page.url %}{% else %}{% assign zh_url = page.url %}{% assign en_url = page.url | prepend: "/en" %}{% endif %}
+{% unless page.noindex %}<link rel="alternate" hreflang="zh-Hant" href="{{ zh_url | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ zh_url | absolute_url }}">{% endunless %}
+<meta property="og:locale" content="{% if en %}en_US{% else %}zh_TW{% endif %}">
 <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="SEITO">
 <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}SEITO{% endif %}">
@@ -25,6 +30,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"SEITO","url":"{{ site.url }}","logo":"{{ '/assets/img/icon-512.png' | absolute_url }}","image":"{{ site.og_image | absolute_url }}","sameAs":["{{ site.instagram }}"],"email":"info@seito-official.com"}
 </script>
 {% endif %}
+{% if page.url == "/" %}<script>/* returning reader who chose English */try{if(localStorage.getItem('seito-lang')==='en'&&!/seito-official\.com/.test(document.referrer))location.replace('/en/')}catch(e){}</script>{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -38,10 +44,10 @@
 </main>
 {% include footer.html %}
 <div class="lightbox" id="lightbox" hidden>
-  <button type="button" class="lightbox-close" aria-label="關閉">&times;</button>
-  <button type="button" class="lightbox-prev" aria-label="上一張">&larr;</button>
+  <button type="button" class="lightbox-close" aria-label="{{ tx.close }}">&times;</button>
+  <button type="button" class="lightbox-prev" aria-label="{{ tx.prev }}">&larr;</button>
   <img alt="">
-  <button type="button" class="lightbox-next" aria-label="下一張">&rarr;</button>
+  <button type="button" class="lightbox-next" aria-label="{{ tx.next }}">&rarr;</button>
   <p class="lightbox-count"></p>
 </div>
 <script src="{{ '/assets/js/phrase.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

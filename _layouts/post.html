@@ -1,16 +1,17 @@
 ---
 layout: default
 ---
+{% include lang.html %}
 <article class="article style-{{ page.style | default: 'interleave' }}" data-url="{{ page.url | absolute_url }}"{% if page.cover_video == nil %} data-cover="{{ page.cover | relative_url }}"{% elsif page.thumb %} data-cover="{{ page.thumb | relative_url }}"{% endif %}>
   {% assign ct = site.data.thumbs[page.cover] %}{% assign top_cls = "is-port" %}{% if ct and page.cover_video == nil %}{% assign wlim = ct.h | times: 1.15 %}{% if ct.w > wlim %}{% assign top_cls = "is-land" %}{% endif %}{% endif %}
   {% unless page.style == "gallery" %}<div class="article-top {{ top_cls }}">{% endunless %}
   <header class="article-head">
     {% assign sec = site.sections | where: "key", page.section | first %}
-    <span class="kicker">{% if sec %}<a href="{{ sec.path | relative_url }}">{{ sec.label }}</a> · {% endif %}{{ page.category | default: "Story" }}</span>
+    <span class="kicker">{% if sec %}<a href="{{ sec.path | prepend: base | relative_url }}">{% if en %}{{ sec.tag }}{% else %}{{ sec.label }}{% endif %}</a> · {% endif %}{{ page.category | default: "Story" }}</span>
     <h1{% if page.title_lines %} data-l="{{ page.title_lines | join: "|" | escape }}"{% endif %}>{{ page.title }}</h1>
     {% if page.dek %}<p class="dek">{{ page.dek }}</p>{% endif %}
     <p class="article-meta">
-      <span>Words by <strong>{{ page.author | default: "SEITO 編輯部" }}</strong></span>
+      <span>Words by <strong>{{ page.author | default: tx.editors }}</strong></span>
       {% if page.photographer %}<span>Photography by <strong>{{ page.photographer }}</strong></span>{% endif %}
       <span>{{ page.date | date: "%B %-d, %Y" }}</span>
     </p>
@@ -20,13 +21,13 @@ layout: default
   {% if page.style == "gallery" %}
     <div class="article-body js-gallery">
       {{ content }}
-      {% if page.instagram_post %}<p class="ig-origin">本文首次刊登於 {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}，<a href="{{ page.instagram_post }}" target="_blank" rel="noopener">在 Instagram 查看原貼文 ↗</a></p>{% endif %}
+      {% if page.instagram_post %}<p class="ig-origin">{% if en %}First published {{ page.date | date: "%B %-d, %Y" }}. <a href="{{ page.instagram_post }}" target="_blank" rel="noopener">See the original post on Instagram ↗</a>{% else %}本文首次刊登於 {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}，<a href="{{ page.instagram_post }}" target="_blank" rel="noopener">在 Instagram 查看原貼文 ↗</a>{% endif %}</p>{% endif %}
     </div>
     {% include slider.html %}
   {% else %}
     <div class="article-body js-gallery">
       {{ content }}
-      {% if page.instagram_post %}<p class="ig-origin">本文首次刊登於 {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}，<a href="{{ page.instagram_post }}" target="_blank" rel="noopener">在 Instagram 查看原貼文 ↗</a></p>{% endif %}
+      {% if page.instagram_post %}<p class="ig-origin">{% if en %}First published {{ page.date | date: "%B %-d, %Y" }}. <a href="{{ page.instagram_post }}" target="_blank" rel="noopener">See the original post on Instagram ↗</a>{% else %}本文首次刊登於 {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}，<a href="{{ page.instagram_post }}" target="_blank" rel="noopener">在 Instagram 查看原貼文 ↗</a>{% endif %}</p>{% endif %}
     </div>
   {% endif %}
 </article>
@@ -35,7 +36,7 @@ layout: default
   <h2 class="section-title">Read Next</h2>
   <div class="grid grid-3">
     {% assign shown = 0 %}
-    {% for item in site.posts %}
+    {% for item in lposts %}
       {% if item.url != page.url and shown < 3 %}
         {% assign card_ratio = "45" %}
         {% include card.html %}

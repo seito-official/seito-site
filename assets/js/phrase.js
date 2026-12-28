@@ -20,8 +20,21 @@
     return out;
   }
 
+  // English: the fewest lines that fit, evened out, never breaking inside a word or a name like "A x B"
+  var EN = document.documentElement.lang === 'en';
+  function wrapEn(t, W) {
+    var w = t.replace(/ ([x×&]|\|) /g, ' $1\u00a0').split(/ +/), fill = function (M) {
+      var out = [], cur = ''; w.forEach(function (x) { var n = cur ? cur + ' ' + x : x; if (cur && cv.measureText(n).width > M) { out.push(cur); cur = x; } else cur = n; });
+      out.push(cur); return out;
+    };
+    var best = fill(W), lo = W * .4, hi = W, mid, f;
+    if (best.length > 1) for (var i = 0; i < 9; i++) { mid = (lo + hi) / 2; f = fill(mid); if (f.length === best.length && f.every(function (l) { return cv.measureText(l).width <= mid; })) { hi = mid; best = f; } else lo = mid; }
+    return best;
+  }
+
   // choose the breaks with the lowest cost: end of a clause first, never inside a word
   function wrap(t, W) {
+    if (EN) return wrapEn(t, W);
     var w = words(t), n = w.length, best = [0], from = [0], depth = [0], d = 0, i, j;
     w.forEach(function (x, k) { d += (x.match(/[「『《〈（(“]/g) || []).length - (x.match(/[」』》〉）)”]/g) || []).length; depth[k + 1] = Math.max(0, d); });
     for (i = 1; i <= n; i++) {
@@ -58,6 +71,8 @@
     var make = function () { font(size); return given ? [].concat.apply([], given.map(function (g) { return wrap(g, W + hang(g) * size); })) : wrap(text, W); };
     if (given) { font(max); var wide = Math.max.apply(null, given.map(function (g) { return cv.measureText(g).width - hang(g) * max; })); size = Math.max(min, Math.min(max, Math.floor(max * W / wide * 2 - .5) / 2)); }
     lines = make();
+    // English titles run longer: step the size down until they take four lines or fewer
+    if (EN && !given) while (lines.length > (o.lines || 4) && size > min) { size = Math.max(min, size - 1); lines = make(); }
     if (o.title) lines = lines.map(function (l) { return l.replace(/[，、]$/, ''); });
     el.style.fontSize = size === parseFloat(cs.fontSize) && !el.style.fontSize ? '' : size + 'px';
     el.textContent = '';

@@ -1,0 +1,22 @@
+{% include lang.html %}
+<div class="container">
+  <header class="page-head">
+    <h1>Events</h1>
+    <p>{{ tx.events_intro }}</p>
+  </header>
+  {% assign events_sorted = levents %}
+  {% if events_sorted.size > 0 %}
+  <div class="grid grid-3">
+    {% for e in events_sorted %}
+    <a class="card" href="{{ e.url | relative_url }}">
+      <div class="card-media ratio-45">{% assign epic = e.thumb | default: e.cover %}{% if epic %}<img src="{{ epic | relative_url }}" alt="" loading="lazy">{% else %}<span class="img-placeholder">SEITO</span>{% endif %}</div>
+      <span class="kicker">{{ e.type | default: "Event" }}</span>
+      <span class="card-title"{% if e.title_lines %} data-l="{{ e.title_lines | join: "|" | escape }}"{% endif %}>{{ e.title }}</span>
+      <span class="byline">{{ e.event_date }}{% if e.venue %} · {{ e.venue }}{% endif %}{% if e.partner %} · with {{ e.partner }}{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">{{ tx.events_empty }}</p>
+  {% endif %}
+</div>

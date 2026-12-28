@@ -1,0 +1,24 @@
+{% include lang.html %}
+<div class="container">
+  <header class="page-head">
+    <h1>Creative</h1>
+    <p>{{ tx.creative_intro }}</p>
+  </header>
+  {% comment %} 專案在前，接著是有合作品牌的活動；每一排依照片比例拼滿 {% endcomment %}
+  <div class="wall" data-wall data-size="500" data-more-href="mailto:{{ site.email }}" data-more-label="{{ tx.work_with_us }}" data-more-small="{{ site.email }} →">
+    {% for p in lprojects %}
+    {% assign t = site.data.thumbs[p.cover] %}{% if t %}{% assign wr = t.w | times: 1.0 | divided_by: t.h %}{% else %}{% assign wr = 0.8 %}{% endif %}
+    <a class="tile" href="{{ p.url | relative_url }}" data-r="{{ wr }}">
+      <span class="tile-im"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></span>
+      <span class="tile-cap"><span class="kicker">{{ p.client }}{% if p.year %} · {{ p.year }}{% endif %}</span><span class="tile-t"{% if p.title_lines %} data-l="{{ p.title_lines | join: "|" | escape }}"{% endif %}>{{ p.title }}</span><span class="byline">{{ p.services }}</span></span>
+    </a>
+    {% endfor %}
+    {% for e in levents %}{% if e.partner %}
+    {% assign t = site.data.thumbs[e.cover] %}{% if t %}{% assign wr = t.w | times: 1.0 | divided_by: t.h %}{% else %}{% assign wr = 0.8 %}{% endif %}
+    <a class="tile" href="{{ e.url | relative_url }}" data-r="{{ wr }}">
+      <span class="tile-im"><img src="{{ e.cover | relative_url }}" alt="" loading="lazy"></span>
+      <span class="tile-cap"><span class="kicker">{{ e.partner }} · {{ e.date | date: "%Y" }}</span><span class="tile-t"{% if e.title_lines %} data-l="{{ e.title_lines | join: "|" | escape }}"{% endif %}>{{ e.title }}</span><span class="byline">Event · {{ e.type }}</span></span>
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+</div>

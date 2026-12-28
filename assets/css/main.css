@@ -722,3 +722,20 @@ html, body { overflow-x: clip; }
 /* opening sentence on one line (phrase.js); no paragraph ends on one or two stray characters */
 .article-body .lede.is-one { width: max-content; max-width: none; white-space: nowrap; }
 .article-body p { text-wrap: pretty; }
+
+/* ---------- language switch ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lang-switch i { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.lang-switch b { font-weight: 700; color: var(--brand); }
+.lang-switch a { padding: 6px 2px; margin: -6px -2px; }
+.lang-switch a::after { bottom: 2px !important; }
+@media (max-width: 900px) { .header-right .lang-switch a { display: inline; } }
+/* ---------- about: contact ---------- */
+.about-contact { margin: 48px 0 0; border-top: 1px solid var(--line); }
+.about-contact > div { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); align-items: baseline; }
+.about-contact dt { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.about-contact dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.about-contact a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.about-contact a:hover { color: var(--brand); }
+@media (max-width: 680px) { .about-contact > div { grid-template-columns: 1fr; gap: 2px; } }
+.project-reels .reel-grid { padding-bottom: 24px; }

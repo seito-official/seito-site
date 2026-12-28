@@ -1,10 +1,11 @@
-<a class="reel-card" href="{{ r.url_ig }}" target="_blank" rel="noopener" aria-label="在 Instagram 觀看 {{ r.title | default: 'SEITO Reels' }}（另開新視窗）">
+{% if en and r.title_en %}{% assign rt = r.title_en %}{% else %}{% assign rt = r.title %}{% endif %}{% if en and r.series_en %}{% assign rs = r.series_en %}{% else %}{% assign rs = r.series %}{% endif %}
+<a class="reel-card" href="{{ r.url_ig }}" target="_blank" rel="noopener" aria-label="{{ tx.watch }}: {{ rt | default: 'SEITO Reels' }}{{ tx.new_window }}">
   <div class="reel-media">
     <img src="{{ r.cover | relative_url }}" alt="" loading="lazy">
     {% if r.preview %}<video data-src="{{ r.preview | relative_url }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
     <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-    <span class="reel-cta">在 Instagram 觀看 ↗</span>
+    <span class="reel-cta">{{ tx.watch }} ↗</span>
   </div>
-  <p class="reel-kicker">{% if r.series %}{{ r.series }}{% else %}Reels{% endif %} · {{ r.date | date: "%Y.%m.%d" }}</p>
-  {% if r.title != "" and r.title != r.series %}<h3 class="reel-title">{{ r.title }}</h3>{% endif %}
+  <p class="reel-kicker">{% if rs %}{{ rs }}{% else %}Reels{% endif %} · {{ r.date | date: "%Y.%m.%d" }}</p>
+  {% if rt != "" and rt != rs %}<h3 class="reel-title">{{ rt }}</h3>{% endif %}
 </a>

@@ -1,6 +1,6 @@
-{% assign t = site.data.thumbs[r.cover] %}
+{% if en and r.title_en %}{% assign rt = r.title_en %}{% else %}{% assign rt = r.title %}{% endif %}{% if en and r.series_en %}{% assign rs = r.series_en %}{% else %}{% assign rs = r.series %}{% endif %}{% assign t = site.data.thumbs[r.cover] %}
 <a class="mega-card" href="{{ r.url_ig }}" target="_blank" rel="noopener">
   <span class="mega-thumb">{% if t %}<img src="{{ t.src | relative_url }}" width="{{ t.w }}" height="{{ t.h }}" alt="">{% else %}<img src="{{ r.cover | relative_url }}" alt="">{% endif %}</span>
-  <span class="mega-title">{{ r.title }}</span>
-  <span class="mega-date">{% if r.series %}{{ r.series }} · {% endif %}{{ r.date | date: "%Y.%m.%d" }}</span>
+  <span class="mega-title">{{ rt }}</span>
+  <span class="mega-date">{% if rs %}{{ rs }} · {% endif %}{{ r.date | date: "%Y.%m.%d" }}</span>
 </a>

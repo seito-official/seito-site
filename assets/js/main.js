@@ -274,7 +274,8 @@
       GAP = W < 680 ? 8 : 14;
       var frag = document.createDocumentFragment(), i = 0, rowNo = 0;
       while (i < seq.length) {
-        var target = (lead && rowNo === 0) ? Math.min(window.innerHeight * 0.62, 620) : (W < 680 ? 200 : W < 1100 ? 280 : 340);
+        var size = +wall.getAttribute('data-size');
+        var target = size && W >= 680 ? Math.min(size, W * .38) : (lead && rowNo === 0) ? Math.min(window.innerHeight * 0.62, 620) : (W < 680 ? 200 : W < 1100 ? 280 : 340);
         var row = [], sum = 0;
         while (i < seq.length) {
           var r0 = parseFloat(seq[i].getAttribute('data-r')) || 1;
@@ -289,7 +290,7 @@
         // a nearly full last row is simply stretched; otherwise a closing tile fills it
         var full = i < seq.length || natural >= W - Math.max(260, W * 0.22);
         var h = full ? (W - GAP * (row.length - 1)) / sum : target;
-        var el = document.createElement('div'); el.className = 'wall-row' + (lead && rowNo === 0 ? ' is-lead' : '');
+        var el = document.createElement('div'); el.className = 'wall-row' + (lead && rowNo === 0 || size ? ' is-lead' : '');
         row.forEach(function (t) {
           var r = parseFloat(t.getAttribute('data-r')) || 1;
           t.style.width = (r * h) + 'px';
@@ -318,3 +319,6 @@
     var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(build, 150); });
   });
 })();
+
+// remember the language the reader picked
+document.querySelectorAll('.lang-switch a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('seito-lang', a.dataset.lang); } catch (e) {} }); });

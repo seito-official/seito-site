@@ -1,4 +1,4 @@
-<section class="slider js-gallery" aria-label="圖集">
+<section class="slider js-gallery" aria-label="{{ tx.gallery }}">
   <div class="slider-track">
     {% for g in page.gallery %}
     <figure class="slide">
@@ -8,8 +8,8 @@
     {% endfor %}
   </div>
   <div class="slider-nav">
-    <button type="button" class="slider-prev" aria-label="上一張">&larr;</button>
+    <button type="button" class="slider-prev" aria-label="{{ tx.prev }}">&larr;</button>
     <span class="slider-count">{{ page.gallery.size }} images</span>
-    <button type="button" class="slider-next" aria-label="下一張">&rarr;</button>
+    <button type="button" class="slider-next" aria-label="{{ tx.next }}">&rarr;</button>
   </div>
 </section>
