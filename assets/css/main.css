@@ -475,6 +475,8 @@ html, body { overflow-x: clip; }
 .article-body .split-media img, .article-body .split-media video {
   display: block; width: 100%; height: auto; max-height: calc(100vh - 150px); object-fit: contain; object-position: center top; margin: 0; background: transparent;
 }
+/* the player hugs the picture, so its controls never spill past it */
+@media (min-width: 901px) { .article-body .split-media video { width: auto; max-width: 100%; margin-inline: auto; background: none; } }
 .article-body .split-media figcaption { margin-top: 10px; }
 .article-body .split-text { max-width: 600px; padding-top: 8px; }
 .article-body .split-text > :first-child, .article-body .split-text .qa-head:first-child { margin-top: 0; }
