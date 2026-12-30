@@ -17,6 +17,11 @@
       else { out.push(open + w); open = ''; }
     });
     if (open) out.push(open);
+    // a short work title in 《》 stays in one piece
+    for (var i = 0; i < out.length; i++) if (/《[^》]*$/.test(out[i])) {
+      var k = i, sum = out[i]; while (k < out.length - 1 && sum.indexOf('》') < 0) sum += out[++k];
+      if (sum.indexOf('》') > 0 && /《([^》]{1,10})》/.test(sum)) out.splice(i, k - i + 1, sum);
+    }
     return out;
   }
 
@@ -129,7 +134,7 @@
   function desk() {
     var small = window.innerWidth <= 680, m2 = document.documentElement.classList.contains('m2');
     document.documentElement.classList.toggle('set-titles', !small);
-    if (small) { if (!m2) all('h1, .dek, .card-title, .tile-t').forEach(undo); return; }
+    if (small) { if (!m2) all('h1, .dek, .card-title, .tile-t, .pull blockquote').forEach(undo); return; }
     all('.article-head h1').forEach(function (h) {
       var box = h.parentNode, W = box.classList.contains('article-head') && getComputedStyle(box).display === 'grid' ? h.clientWidth : inner(box);
       var left = getComputedStyle(h).textAlign !== 'center' ? 1 : 0;
@@ -138,6 +143,7 @@
     all('.lead-story h1').forEach(function (h) { lay(h, h.parentNode.clientWidth, { max: Math.min(72, window.innerWidth * .05), min: Math.max(26, Math.min(44, window.innerWidth * .025)), title: 1, hang: 1, flush: 1 }); });
     all('.article-head .dek, .lead-story .dek').forEach(function (d) { lay(d, Math.min(d.parentNode.clientWidth, inner(d.parentNode), d.closest('.is-land') ? d.clientWidth : 640)); });
     all('.article-body .lede').forEach(function (e) { e.style.fontSize = ''; e.classList.remove('is-one'); var W = inner(e), x = e.getBoundingClientRect().left; open(e, W, Math.max(W, Math.min(920, document.documentElement.clientWidth - x - 40)), 22, 20); });
+    all('.article-body .pull blockquote').forEach(function (e) { if (!e.children.length || e._t) lay(e, inner(e), { title: 1, lines: 9 }); });
     all('.read-next .card-title').forEach(function (e) { lay(e, e.parentNode.clientWidth, { max: 24, min: 18, title: 1 }); });
     all('[data-wall].is-built').forEach(SEITO.wall);
   }
