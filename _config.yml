@@ -9,7 +9,6 @@ baseurl: ""
 lang: zh-Hant
 timezone: Asia/Taipei
 email: info@seito-official.com
-media_kit: https://docs.google.com/presentation/d/1asQeeVghsQIwS0P13hFmmdFYK_2KZyXMtWw3f0ClJ2U/mobilepresent
 instagram: https://www.instagram.com/seito__official/
 
 plugins:
