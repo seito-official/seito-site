@@ -171,8 +171,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var lastW = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; phrases(); screens(); } });
 
   // ---- share: Instagram Stories, Threads, link ----
-  // Instagram lets only apps open its Story editor with a link attached, so a website hands over the finished
-  // picture through the phone's share menu and puts the link on the clipboard for the link sticker.
+  // the reader gets a finished 9:16 picture of the article page: save it, jump to Instagram's Story camera, pick it.
+  // The article link is a separate, optional copy (a website cannot attach it to a Story by itself).
   var art = document.querySelector('.article[data-cover]');
   if (art) {
     var ico = function (d) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
@@ -202,23 +202,27 @@ document.addEventListener('DOMContentLoaded', function () {
         var pic = a[0], logo = a[1], W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
         var x = c.getContext('2d'), r = pic.width / pic.height, given = h1.dataset.l ? h1.dataset.l.split('|') : null; x.imageSmoothingQuality = 'high'; x.textBaseline = 'alphabetic';
         x.fillStyle = tone(pic); x.fillRect(0, 0, W, H);
-        // the card keeps clear of Instagram's own controls and leaves room under it for the link sticker
-        var top = 220, room = 1530 - top, w, P, size, lines, lh, textH, h, ctx = SEITO.ctx;
+        // the card is the article page in small: site header, picture, title, byline. It keeps clear of Instagram's own controls
+        var meta = art.querySelectorAll('.article-meta span'), by = meta.length ? meta[0].textContent.replace(/\s+/g, ' ').trim() : '', day = meta.length > 1 ? meta[meta.length - 1].textContent.trim() : '', bar = 104;
+        var top = 220, room = 1500 - top, w, P, size, lines, lh, textH, h, ctx = SEITO.ctx;
         for (w = 880; w >= 560; w -= 10) {
           P = Math.round(w * .062); var tw = w - 2 * P; size = EN ? 50 : 62; ctx.font = f(900, size);
-          if (given) { size = Math.max(40, Math.min(62, Math.floor(62 * tw / Math.max.apply(null, given.map(function (g) { return ctx.measureText(g).width; }))))); ctx.font = f(900, size); }
+          if (given) { size = Math.max(33, Math.min(62, Math.floor(62 * tw / Math.max.apply(null, given.map(function (g) { return ctx.measureText(g).width; }))))); ctx.font = f(900, size); }
           do { ctx.font = f(900, size); lines = [].concat.apply([], (given || [titleText]).map(function (g) { return SEITO.wrap(g, tw); })); } while (lines.length > 4 && !given && --size > 38);
-          lh = size * 1.36; textH = P + 26 + 20 + lines.length * lh + 34 + 44 + P; h = w / r; if (h + textH <= room) break;
+          lh = size * 1.36; textH = P + 26 + 20 + lines.length * lh + 30 + 26 + P; h = w / r; if (bar + h + textH <= room) break;
         }
         lines = lines.map(function (l) { return l.replace(/[，、]$/, ''); });
-        var box = h + textH, X0 = (W - w) / 2, y = top + Math.max(0, (room - box) / 2), q = 44;
+        var box = bar + h + textH, X0 = (W - w) / 2, y = top + Math.max(0, (room - box) / 2), q = 44;
         var path = function () { x.beginPath(); x.moveTo(X0 + q, y); x.arcTo(X0 + w, y, X0 + w, y + box, q); x.arcTo(X0 + w, y + box, X0, y + box, q); x.arcTo(X0, y + box, X0, y, q); x.arcTo(X0, y, X0 + w, y, q); x.closePath(); };
         x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = 70; x.shadowOffsetY = 24; x.fillStyle = '#fff'; path(); x.fill(); x.restore();
-        x.save(); path(); x.clip(); x.drawImage(pic, X0, y, w, h); x.restore();
-        var t = y + h + P + 24; x.fillStyle = '#88271d'; x.font = f(700, 26); x.fillText(kick, X0 + P, t); t += 20;
-        x.fillStyle = '#000'; x.font = f(900, size); lines.forEach(function (l, i) { x.fillText(l, X0 + P, t + lh * i + size); }); t += lines.length * lh + 34;
-        var lg = 44 * logo.width / logo.height; x.drawImage(logo, X0 + P, t, lg, 44);
-        x.fillStyle = '#6b6461'; x.font = f(500, 25); x.textAlign = 'right'; x.fillText('seito-official.com', X0 + w - P, t + 34);
+        x.drawImage(pic, X0, y + bar, w, h);
+        var lg = 50 * logo.width / logo.height; x.drawImage(logo, X0 + P, y + (bar - 50) / 2, lg, 50);
+        x.fillStyle = '#000'; x.font = f(700, 23); x.textAlign = 'right'; x.fillText('ARTICLES', X0 + w - P, y + bar / 2 + 8); x.fillRect(X0, y + bar - 2, w, 2); x.textAlign = 'left';
+        var t = y + bar + h + P + 24; x.fillStyle = '#88271d'; x.font = f(700, 26); x.fillText(kick, X0 + P, t); t += 20;
+        x.fillStyle = '#000'; x.font = f(900, size); lines.forEach(function (l, i) { x.fillText(l, X0 + P, t + lh * i + size); }); t += lines.length * lh + 30;
+        x.fillStyle = '#6b6461'; var ms = 23; do x.font = f(500, ms); while (x.measureText(by + day).width > w - 2 * P - 24 && --ms > 17); x.fillText(by, X0 + P, t + 22); x.textAlign = by ? 'right' : 'left'; x.fillText(day, by ? X0 + w - P : X0 + P, t + 22);
+        // under the card: where the article lives
+        x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.78)'; x.font = f(600, 27); x.fillText(T('在網站閱讀全文', 'Read the full article'), W / 2, y + box + 78); x.fillStyle = '#fff'; x.font = f(800, 40); x.fillText('seito-official.com', W / 2, y + box + 130);
         return new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', .94); });
       });
     };
@@ -233,9 +237,9 @@ document.addEventListener('DOMContentLoaded', function () {
         '<button type="button" data-a="more" hidden><i>' + ico(UP) + '</i>' + T('更多', 'More') + '</button></div></div>' +
         '<div data-v="2" hidden><div class="m-sh-bar"><button type="button" class="m-round" data-a="back" aria-label="' + T('返回', 'Back') + '">' + ico('<path d="M14.5 5.5 8 12l6.5 6.5"/>').replace(/26/g, '20') + '</button><b>' + T('分享到限時動態', 'Share to your Story') + '</b>' + x + '</div>' +
         '<div class="m-sh-im"><p>' + T('正在製作圖片…', 'Making your image…') + '</p></div>' +
-        '<ol class="m-sh-how"><li data-c>' + T('文章連結已經幫你複製好了', 'The article link is already copied') + '</li><li>' + T('在分享選單選 Instagram 的限時動態', 'Choose Instagram, then Story') + '</li><li>' + T('點「貼圖 → 連結」，貼上就完成', 'Tap Stickers → Link and paste') + '</li></ol>' +
-        '<button type="button" class="m-sh-cta" data-a="go" hidden>' + T('前往 Instagram', 'Continue to Instagram') + '</button><div class="m-sh-two" hidden><a class="m-sh-cta" data-a="save">' + T('儲存圖片', 'Save image') + '</a><a class="m-sh-cta" data-a="app" href="instagram://story-camera">' + T('打開 Instagram', 'Open Instagram') + '</a></div>' +
-        '<p class="m-sh-tip">' + T('選單裡沒有 Instagram？長按圖片也能儲存', 'No Instagram there? Press and hold the image to save it') + '</p></div>';
+        '<div class="m-sh-two"><button type="button" class="m-sh-cta is-on" data-a="save" disabled><i>1</i>' + T('儲存圖片', 'Save image') + '</button><a class="m-sh-cta" data-a="app" href="instagram://story-camera"><i>2</i>' + T('打開 IG 限動', 'Open IG Story') + '</a></div>' +
+        '<p class="m-sh-tip" aria-live="polite"></p>' +
+        '<div class="m-sh-link"><span>' + T('想順便附上文章連結？', 'Want to add the article link?') + '</span><button type="button" data-a="copy">' + T('複製連結', 'Copy link') + '</button></div></div>';
       document.body.appendChild(sheet);
       var $ = function (s) { return sheet.querySelector(s); }, view = function (n) { $('[data-v="1"]').hidden = n !== 1; $('[data-v="2"]').hidden = n !== 2; sheet.scrollTop = 0; };
       var shut = function () { if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); };
@@ -247,16 +251,29 @@ document.addEventListener('DOMContentLoaded', function () {
       sheet.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = dy > 6 ? 'translateY(' + dy + 'px)' : ''; }, { passive: true });
       sheet.addEventListener('touchend', function () { sheet.style.transform = ''; if (dy > 110) shut(); y0 = null; dy = 0; });
       $('[data-a=th]').href = 'https://www.threads.com/intent/post?text=' + encodeURIComponent(titleText) + '&url=' + encodeURIComponent(url);
-      var lk = $('[data-a=link] span'); $('[data-a=link]').onclick = function () { copy().then(function () { lk.textContent = T('已複製', 'Copied'); setTimeout(function () { lk.textContent = T('複製連結', 'Copy link'); }, 1800); }, function () { window.prompt(T('複製這個連結', 'Copy this link'), url); }); };
+      var copier = function (btn, label, done) { btn.onclick = function () { copy().then(function () { label.textContent = T('已複製', 'Copied'); if (done) done(); setTimeout(function () { label.textContent = T('複製連結', 'Copy link'); }, 1800); }, function () { window.prompt(T('複製這個連結', 'Copy this link'), url); }); }; };
+      copier($('[data-a=link]'), $('[data-a=link] span'));
+      copier($('[data-a=copy]'), $('[data-a=copy]'), function () { $('.m-sh-link span').textContent = T('在限動點「貼圖 → 連結」貼上', 'In your Story: Stickers → Link → paste'); });
       if (navigator.share) { var mo = $('[data-a=more]'); mo.hidden = false; mo.onclick = function () { navigator.share({ title: titleText, url: url }).catch(function () {}); }; }
-      $('[data-a=ig]').onclick = function () { view(2); copy().catch(function () { var li = $('[data-c]'); li.innerHTML = '<button type="button" style="padding:0;border:0;background:none;text-decoration:underline">' + T('先點這裡複製文章連結', 'Tap here to copy the article link') + '</button>'; li.firstChild.onclick = function () { copy().then(function () { li.textContent = T('文章連結已複製', 'Article link copied'); }, function () { window.prompt(T('複製這個連結', 'Copy this link'), url); }); }; }); };
+      var ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1), inApp = /Instagram|FBAN|FBAV|Threads|Line\//i.test(ua);
+      var sv = $('[data-a=save]'), ap = $('[data-a=app]'), say = function (t) { $('.m-sh-tip').textContent = t; }, turn = function (n) { sv.classList.toggle('is-on', n === 1); ap.classList.toggle('is-on', n === 2); };
+      var HOLD = T('長按上面的圖片，就能存進相簿', 'Press and hold the image to save it to your photos');
+      var saved = function () { turn(2); say(T('存好了就打開 IG 限動，從相簿選這張圖發布', 'Saved? Open your IG Story and pick the image from your photos')); };
+      var first = function () { turn(1); say(HOLD); };
+      var first2 = first;
+      $('[data-a=ig]').onclick = function () { view(2); first2(); };
+      ap.addEventListener('click', function () { setTimeout(function () { if (!document.hidden) say(T('沒有跳過去的話，請直接打開 Instagram App', 'If nothing opened, please open the Instagram app yourself')); }, 2200); });
       draw().then(function (blob) {
         var name = 'seito-' + url.replace(/\/$/, '').split('/').pop() + '.jpg', u = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/jpeg' });
-        $('.m-sh-im').innerHTML = '<img alt="' + T('分享圖片：', 'Share image: ') + titleText.replace(/"/g, '') + '" src="' + u + '"><span>' + T('連結貼圖放這裡', 'Link sticker goes here') + '</span>';
-        // an empty title and nothing else: with a title, text or url Instagram has offered Reels only
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { var go = $('[data-a=go]'); go.hidden = false; go.onclick = function () { navigator.share({ files: [file], title: '' }).catch(function () {}); }; }
-        else { var sv = $('[data-a=save]'); sv.href = u; sv.download = name; $('.m-sh-two').hidden = false; $('.m-sh-how li:nth-child(2)').textContent = T('儲存圖片，到 Instagram 限時動態選它', 'Save the image, then pick it for your Story'); $('.m-sh-tip').textContent = T('也可以長按圖片儲存', 'You can also press and hold the image to save it'); }
-      }).catch(function () { $('.m-sh-im').innerHTML = '<p>' + T('圖片沒有做成功，請先用複製連結分享。', 'The image could not be made. Please copy the link instead.') + '</p>'; });
+        $('.m-sh-im').innerHTML = '<img alt="' + T('分享圖片：', 'Share image: ') + titleText.replace(/"/g, '') + '" src="' + u + '">'; sv.disabled = false;
+        if (ios && navigator.canShare && navigator.canShare({ files: [file] })) {
+          // iPhone: only the share menu can put a picture in Photos. A bare file with an empty title; anything more hides options
+          first2 = function () { turn(1); say(T('按下後選「儲存影像」，圖片就會進相簿', 'Tap it, then choose “Save Image” to add it to your photos')); };
+          sv.onclick = function () { navigator.share({ files: [file], title: '' }).then(saved, function () {}); };
+        } else if (ios || inApp) sv.onclick = function () { say(ios ? HOLD : T('這裡不能存圖，請點右上角選單，改用瀏覽器開啟', 'Images can’t be saved here. Use the menu at the top right to open this page in your browser')); turn(2); };
+        else { first2 = function () { turn(1); say(T('圖片會存到你的手機裡', 'The image is saved to your phone')); }; sv.onclick = function () { var l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); saved(); }; }
+        first2();
+      }).catch(function () { $('.m-sh-im').innerHTML = '<p>' + T('圖片沒有做成功，請先用複製連結分享。', 'The image could not be made. Please copy the link instead.') + '</p>'; say(''); });
     };
     share.onclick = again.onclick = function () { if (!sheet) build(); sheet.view(1); if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); sheet.focus(); };
   }
