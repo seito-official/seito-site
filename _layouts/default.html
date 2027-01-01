@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign seo = nil %}{% if page.layout == "post" %}{% assign seo_slug = page.url | remove_first: "/en/articles/" | remove_first: "/articles/" | remove: "/" %}{% assign seo = site.data.seo.posts[seo_slug] %}{% else %}{% if en %}{% assign seo_key = page.url | remove_first: "/en" %}{% else %}{% assign seo_key = page.url %}{% endif %}{% assign seo = site.data.seo.pages[seo_key] %}{% endif %}
+{% if page.url == "/" %}<meta name="google-site-verification" content="{{ site.google_verify }}">
+{% endif %}{% assign seo = nil %}{% if page.layout == "post" %}{% assign seo_slug = page.url | remove_first: "/en/articles/" | remove_first: "/articles/" | remove: "/" %}{% assign seo = site.data.seo.posts[seo_slug] %}{% else %}{% if en %}{% assign seo_key = page.url | remove_first: "/en" %}{% else %}{% assign seo_key = page.url %}{% endif %}{% assign seo = site.data.seo.pages[seo_key] %}{% endif %}
 {% if page.layout == "post" %}{% if en %}{% assign seo_title = seo.en | default: page.title %}{% else %}{% assign seo_title = seo.zh | default: page.title %}{% endif %}{% elsif en %}{% assign seo_title = seo.title_en | default: page.title %}{% assign seo_desc = seo.desc_en %}{% else %}{% assign seo_title = seo.title | default: page.title %}{% assign seo_desc = seo.desc %}{% endif %}
 {% for sc in site.sections %}{% if seo_key == sc.path %}{% if en %}{% assign seo_desc = sc.intro_en %}{% else %}{% assign seo_desc = sc.intro %}{% endif %}{% endif %}{% endfor %}{% for rp in site.reel_programs %}{% if seo_key == rp.path %}{% if en %}{% assign seo_desc = rp.intro_en %}{% else %}{% assign seo_desc = rp.intro %}{% endif %}{% endif %}{% endfor %}
 <title>{{ seo_title | default: "SEITO" }}{% unless seo_title contains "SEITO" or seo_title == nil %}{% if en %} | {% else %}｜{% endif %}SEITO{% endunless %}</title>
@@ -38,7 +39,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/mobile.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="(max-width: 680px)">
-</head>
+{% include analytics.html %}</head>
 <body class="{{ page.body_class }}">
 {% include header.html %}
 <main id="main">
