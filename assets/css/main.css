@@ -724,6 +724,11 @@ html, body { overflow-x: clip; }
 .article-body.photo-rows img { margin: 0; cursor: zoom-in; }
 /* opening sentence on one line (phrase.js); no paragraph ends on one or two stray characters */
 .article-body .lede.is-one { width: max-content; max-width: none; white-space: nowrap; }
+@media (min-width: 681px) {
+  .article-body .lede { text-align: center; }
+  .article-body .lede.is-one { position: relative; left: 50%; transform: translateX(-50%); }
+  .article-body .lede.is-long { width: fit-content; margin-left: auto; margin-right: auto; text-align: left; } /* four lines or more: the block is centred, the words stay left */
+}
 .article-body p { text-wrap: pretty; }
 
 /* ---------- language switch ---------- */

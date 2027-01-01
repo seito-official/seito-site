@@ -142,7 +142,7 @@
     });
     all('.lead-story h1').forEach(function (h) { lay(h, h.parentNode.clientWidth, { max: Math.min(72, window.innerWidth * .05), min: Math.max(26, Math.min(44, window.innerWidth * .025)), title: 1, hang: 1, flush: 1 }); });
     all('.article-head .dek, .lead-story .dek').forEach(function (d) { lay(d, Math.min(d.parentNode.clientWidth, inner(d.parentNode), d.closest('.is-land') ? d.clientWidth : 640)); });
-    all('.article-body .lede').forEach(function (e) { e.style.fontSize = ''; e.classList.remove('is-one'); var W = inner(e), x = e.getBoundingClientRect().left; open(e, W, Math.max(W, Math.min(920, document.documentElement.clientWidth - x - 40)), 22, 20); });
+    all('.article-body .lede').forEach(function (e) { e.style.fontSize = ''; e.classList.remove('is-one', 'is-long'); var W = inner(e); open(e, W, Math.max(W, Math.min(920, document.documentElement.clientWidth - 80)), 22, 20); var n = Math.round((e.clientHeight) / parseFloat(getComputedStyle(e).lineHeight)); e.classList.toggle('is-long', n > 3); });
     all('.article-body .pull blockquote').forEach(function (e) { if (!e.children.length || e._t) lay(e, inner(e), { title: 1, lines: 9 }); });
     all('.read-next .card-title').forEach(function (e) { lay(e, e.parentNode.clientWidth, { max: 24, min: 18, title: 1 }); });
     all('[data-wall].is-built').forEach(SEITO.wall);
