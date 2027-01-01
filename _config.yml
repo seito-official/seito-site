@@ -1,8 +1,8 @@
 title: SEITO
 tagline: for the People, the Community and the Culture
 description: >-
-  SEITO 是臺語「梳妝打扮」的諧音，2021 年創立於臺灣的獨立時尚媒體，
-  呈現時尚、創意與社群。For the People, the Community and the Culture.
+  SEITO 取自臺語「梳妝打扮」，是 2021 年創立於臺灣、呈現時尚、創意與社群的文化媒體。
+  For the People, the Community, and the Culture.
 og_image: /assets/img/og-default.jpg
 url: "https://seito-official.com"
 baseurl: ""
@@ -64,6 +64,11 @@ collections:
     permalink: /en/archive/:name/
 
 defaults:
+  # 訂購頁與舊網址不進網站地圖
+  - scope: { path: seito-checkout.html }
+    values: { sitemap: false }
+  - scope: { path: issue-001.html }
+    values: { sitemap: false }
   - scope: { path: "", type: posts }
     values: { layout: post }
   - scope: { path: "", type: events }

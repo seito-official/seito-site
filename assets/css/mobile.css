@@ -177,6 +177,8 @@
   .m2 .article-body .split-media > img:only-child, .m2 .article-body .split-media > video:only-child {
     width: auto; max-width: 100%; height: auto; max-height: calc(100svh - 53px); margin-left: auto; margin-right: auto;
   }
+  /* known proportions: the picture keeps its place before it has loaded */
+  .m2 .article-body .m-full > img[width], .m2 .article-body .m-single > img[width], .m2 .article-body .split-media > img[width]:only-child { width: min(100%, calc((100svh - 53px) * var(--r))); max-height: none; }
   /* ---- share ---- */
   .m2 .m-share { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px 0 16px; border: 0; border-radius: 999px; background: #f3efec; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .m2 .m-share:active { background: #e8e1dc; }

@@ -203,8 +203,8 @@
   var rows = document.querySelectorAll('.article-body .m-pair, .article-body .m-trio');
   var quotes = document.querySelectorAll('.article-body .quote-img');
   function fitQuote(fig) {
-    var img = fig.querySelector('img'); if (!img || !img.naturalWidth) return;
-    var r = img.naturalWidth / img.naturalHeight, w = fig.clientWidth;
+    var img = fig.querySelector('img'); var r = ratio(img); if (!r) return;
+    var w = fig.clientWidth;
     var maxH = window.innerHeight * (window.innerWidth <= 680 ? 0.8 : 0.92);
     var pad = Math.max(0, Math.floor((w - r * maxH) / 2));
     fig.style.paddingLeft = fig.style.paddingRight = pad + 'px';
@@ -222,7 +222,7 @@
   function ratio(m) {
     if (!m) return 0;
     if (m.tagName === 'VIDEO') return m.videoWidth ? m.videoWidth / m.videoHeight : 0;
-    return m.naturalWidth ? m.naturalWidth / m.naturalHeight : 0;
+    return m.naturalWidth ? m.naturalWidth / m.naturalHeight : +m.getAttribute('width') / +m.getAttribute('height') || 0;
   }
   function layout(row) {
     if (document.documentElement.classList.contains('m2') && window.innerWidth <= 680) return; // laid out by mobile.js

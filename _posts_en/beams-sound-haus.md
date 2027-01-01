@@ -17,7 +17,7 @@ section: article
 <p>From the start, BEAMS has done more than sell clothes. It has shared its view of how to live through music, art and design. In its eyes, wearing clothes you love and playing a song you love are both ways of expressing yourself. This time music takes the lead, exploring what connects it to fashion.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/04.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/05.jpg" alt="" width="2000" height="2000" style="--r:1.0000"><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/04.jpg" alt="" width="2000" height="2000" style="--r:1.0000"></figure>
 
 Sharing the bill are Japanese producer [STUTS](https://www.instagram.com/stuts_atik/) and Taiwanese singer-songwriter [9m88](https://www.instagram.com/9m88/). Born in 1989, STUTS is a trackmaker who wrote “Presence,” the theme of the drama My Dear Exes, and has twice headlined Nippon Budokan. 9m88 builds on jazz and blends in R&B, neo-soul and hip-hop. Trained in fashion design, she often expresses her aesthetic through clothes, visuals and the stage.
 

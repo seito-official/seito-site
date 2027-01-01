@@ -3,33 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} | {% endif %}SEITO</title>
-{% assign desc = page.dek | default: tx.desc | strip_newlines | strip %}
+{% assign seo = nil %}{% if page.layout == "post" %}{% assign seo_slug = page.url | remove_first: "/en/articles/" | remove_first: "/articles/" | remove: "/" %}{% assign seo = site.data.seo.posts[seo_slug] %}{% else %}{% if en %}{% assign seo_key = page.url | remove_first: "/en" %}{% else %}{% assign seo_key = page.url %}{% endif %}{% assign seo = site.data.seo.pages[seo_key] %}{% endif %}
+{% if page.layout == "post" %}{% if en %}{% assign seo_title = seo.en | default: page.title %}{% else %}{% assign seo_title = seo.zh | default: page.title %}{% endif %}{% elsif en %}{% assign seo_title = seo.title_en | default: page.title %}{% assign seo_desc = seo.desc_en %}{% else %}{% assign seo_title = seo.title | default: page.title %}{% assign seo_desc = seo.desc %}{% endif %}
+{% for sc in site.sections %}{% if seo_key == sc.path %}{% if en %}{% assign seo_desc = sc.intro_en %}{% else %}{% assign seo_desc = sc.intro %}{% endif %}{% endif %}{% endfor %}{% for rp in site.reel_programs %}{% if seo_key == rp.path %}{% if en %}{% assign seo_desc = rp.intro_en %}{% else %}{% assign seo_desc = rp.intro %}{% endif %}{% endif %}{% endfor %}
+<title>{{ seo_title | default: "SEITO" }}{% unless seo_title contains "SEITO" or seo_title == nil %}{% if en %} | {% else %}｜{% endif %}SEITO{% endunless %}</title>
+{% assign desc = page.dek | default: seo_desc | default: tx.desc | strip_newlines | strip %}
 {% assign share_img = page.cover | default: page.images[0] | default: site.og_image %}
 <meta name="description" content="{{ desc | escape }}">
-{% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="robots" content="{% if page.noindex %}noindex, nofollow{% else %}max-image-preview:large, max-snippet:-1{% endif %}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {% if en %}{% assign zh_url = page.url | remove_first: "/en" %}{% assign en_url = page.url %}{% else %}{% assign zh_url = page.url %}{% assign en_url = page.url | prepend: "/en" %}{% endif %}
 {% unless page.noindex %}<link rel="alternate" hreflang="zh-Hant" href="{{ zh_url | absolute_url }}">
 <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
 <link rel="alternate" hreflang="x-default" href="{{ zh_url | absolute_url }}">{% endunless %}
 <meta property="og:locale" content="{% if en %}en_US{% else %}zh_TW{% endif %}">
-<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:type" content="{% if page.layout == "post" %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="SEITO">
 <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}SEITO{% endif %}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ share_img | absolute_url }}">
+{% if page.layout == "post" %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:section" content="{{ page.category | default: "Culture" }}">{% endif %}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icon-32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="512x512" href="{{ '/assets/img/icon-512.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/img/icon-180.png' | relative_url }}">
 <meta name="theme-color" content="#88271d">
-{% if page.url == "/" %}
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"SEITO","url":"{{ site.url }}","logo":"{{ '/assets/img/icon-512.png' | absolute_url }}","image":"{{ site.og_image | absolute_url }}","sameAs":["{{ site.instagram }}"],"email":"info@seito-official.com"}
-</script>
-{% endif %}
+{% include schema.html %}
+<link rel="alternate" type="application/rss+xml" title="SEITO" href="{{ '/feed.xml' | relative_url }}">
 {% if page.url == "/" %}<script>/* returning reader who chose English */try{if(localStorage.getItem('seito-lang')==='en'&&!/seito-official\.com/.test(document.referrer))location.replace('/en/')}catch(e){}</script>{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

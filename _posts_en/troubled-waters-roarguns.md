@@ -18,7 +18,7 @@ cover: /assets/uploads/stories/troubled-waters-roarguns/07.jpg
 <p>Two brands more than twenty years apart meet under one message. Polo has been buying ROARGUNS for years. In TROUBLED WATERS, Hamanaka sees something nostalgic, and something new.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/05.jpg" alt=""><video src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v01.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v01.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/05.jpg" alt="" width="2000" height="2667" style="--r:0.7499"><video src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v01.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v01.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
 
 <section class="split rev"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v03.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v03.jpg" controls playsinline preload="metadata"></video></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q1</span><h3 class="qa-q">When you first met each other and saw each other’s work, what went through your mind?</h3></div>
@@ -26,7 +26,7 @@ cover: /assets/uploads/stories/troubled-waters-roarguns/07.jpg
 <p><span class="speaker">Saburo Hamanaka</span>We share a style, so there’s a sense of nostalgia. Add the new elements young people bring today, and the two blend together really well. I remember being very moved.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/04.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/10.jpg" alt=""><figcaption>In keeping with ROARGUNS’ Love & Peace, the guns and knives in the collection’s graphics are drawn as if they’ve been laid down on the floor. That feeling is completely different from using a weapon.</figcaption></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/04.jpg" alt="" width="2000" height="2667" style="--r:0.7499"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/10.jpg" alt="" width="2000" height="2667" style="--r:0.7499"><figcaption>In keeping with ROARGUNS’ Love & Peace, the guns and knives in the collection’s graphics are drawn as if they’ve been laid down on the floor. That feeling is completely different from using a weapon.</figcaption></figure>
 
 <section class="split"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v06.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v06.jpg" controls playsinline preload="metadata"></video></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q2</span><h3 class="qa-q">In attitude, how are TROUBLED WATERS and ROARGUNS alike, and how do they differ?</h3></div>
@@ -34,7 +34,7 @@ cover: /assets/uploads/stories/troubled-waters-roarguns/07.jpg
 <p><span class="speaker">Saburo Hamanaka</span>It isn’t only about the statement. We both have a surprisingly shy side too, and we both like things a little vintage.</p>
 </div></section>
 
-<figure class="quote-img"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/11.jpg" alt=""><div class="qi-text"><blockquote>I think the world right now needs a message of love and peace.</blockquote><p class="pull-en">I feel like the world needs like a love and peace message now.</p><figcaption>Polo Cheng</figcaption></div></figure>
+<figure class="quote-img"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/11.jpg" alt="" width="2000" height="2667" style="--r:0.7499"><div class="qi-text"><blockquote>I think the world right now needs a message of love and peace.</blockquote><p class="pull-en">I feel like the world needs like a love and peace message now.</p><figcaption>Polo Cheng</figcaption></div></figure>
 
 <section class="split rev"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v09.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/v09.jpg" controls playsinline preload="metadata"></video></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q3</span><h3 class="qa-q">If you swapped jobs for a day, what’s the first thing you’d want to do?</h3></div>
@@ -42,4 +42,4 @@ cover: /assets/uploads/stories/troubled-waters-roarguns/07.jpg
 <p><span class="speaker">Saburo Hamanaka</span>First, I’d want all that energy! And Polo speaks several languages. I’d want that ability, to get past only speaking Japanese and take on more overseas.</p>
 </div></section>
 
-<figure class="m-single"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/08.jpg" alt=""></figure>
+<figure class="m-single"><img src="{{ site.baseurl }}/assets/uploads/stories/troubled-waters-roarguns/08.jpg" alt="" width="2000" height="2667" style="--r:0.7499"></figure>

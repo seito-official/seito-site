@@ -19,8 +19,8 @@ Pattinson 在聲明中說，能接下這個角色「是一生的榮幸」；Vill
 
 而 007 這個角色，已經陪伴影迷超過 60 年；距離 Daniel Craig 最後一次演出的《生死交戰》，也已經過了 5 年；趁這個機會，一起回顧在 Robert Pattinson 之前的六位 007。
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/bond/connery.jpg" alt=""><video src="{{ site.baseurl }}/assets/uploads/stories/bond/lazenby.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/bond/lazenby.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/bond/connery.jpg" alt="" width="1200" height="1600" style="--r:0.7500"><video src="{{ site.baseurl }}/assets/uploads/stories/bond/lazenby.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/bond/lazenby.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
 
 <figure class="m-pair"><video src="{{ site.baseurl }}/assets/uploads/stories/bond/moore.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/bond/moore.jpg" autoplay muted loop playsinline preload="metadata"></video><video src="{{ site.baseurl }}/assets/uploads/stories/bond/dalton.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/bond/dalton.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/bond/brosnan.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/bond/craig.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/bond/brosnan.jpg" alt="" width="1200" height="1600" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/bond/craig.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure>

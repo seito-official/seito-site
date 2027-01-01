@@ -21,24 +21,24 @@ Record stores are visible again, limited colored pressings sell out on release, 
 
 Collecting vinyl isn’t a bad thing. But if owning it is the result, maybe we all care too much about results in this revival: which one you got, which wall the sleeve goes on, whether it photographs well. Before the result, there used to be a much longer process called digging.
 
-<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/04.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/07.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/10.jpg" alt=""></figure>
+<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/04.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/07.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/10.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/03.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/03.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <p>There’s nothing efficient about digging. You walk into a record store, crouch in front of rows of crates and flip through them one at a time, past covers and names you’ve mostly never seen. You might leave empty-handed after a whole afternoon. Or, in some corner, you might pull out a record you never imagined you’d love.</p>
 <p>And that “never imagined” is the best part of digging.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/11.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/05.jpg" alt="" width="1011" height="1349" style="--r:0.7494"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/11.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure>
 
 <figure class="pull"><blockquote>Streaming platforms know you better than you know yourself, but they can hardly give you something you never imagined you’d love.</blockquote></figure>
 
 They know what you played yesterday and what you’ll probably want today. They know what you loved this year and who could be your Audio Twin. But “never imagined” can’t be predicted from data.
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/06.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/06.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure><div class="split-text">
 <p>Digging is the opposite experience: no recommendations, just you and a crate of unknowns. Which one you pick up, which cover makes you stop, which melody makes you stay, all of it is your choice and a little bit of chance.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/01.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/09.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/01.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/09.jpg" alt="" width="940" height="1254" style="--r:0.7496"></figure>
 
 It has nothing to do with taste, and there’s nothing to prove.
 

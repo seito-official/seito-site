@@ -21,7 +21,7 @@ Take a recent short by Turkish AI creator Şafak Gür [@gursafak](https://www.in
 <p>He isn’t the only one. AI accounts such as <a href="https://www.instagram.com/animetrue.ai/">@animetrue.ai</a> and <a href="https://www.instagram.com/sparkd.thestudio/">@sparkd.thestudio</a> have joined in, and it goes beyond Pokémon, with creators placing other anime characters in everyday scenes. The characters and settings differ, but what they give the viewer is the same.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/machamp.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/onsen.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/machamp.jpg" alt="" width="1200" height="1600" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/onsen.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure>
 
 Nobody would mistake these images for real. One glance tells you they are simply more AI work, made with technology that keeps getting easier to use.
 
@@ -29,4 +29,4 @@ Nobody would mistake these images for real. One glance tells you they are simply
 <p>Yet they also wake up a daydream we haven’t had in a long time: living alongside Pokémon. In a moment as uncertain as this one, imagining something that could never come true isn’t a bad thing.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/hypno.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/carwash.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/hypno.jpg" alt="" width="1200" height="1600" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/carwash.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure>

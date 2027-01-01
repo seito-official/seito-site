@@ -18,16 +18,16 @@ cover: /assets/uploads/stories/usay-panan/01.jpg
 <p><small>(The official romanization of Panan is Pa’enan. This interview uses Panan.)</small></p>
 </div></section>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/03.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/03.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q1</span><h3 class="qa-q">Was there a traditional song, an elder or a moment that made you decide to write and sing your own songs?</h3></div>
 <p>There’s an old Jingpu song about a husband going to live with his wife’s family. The son-in-law marries into her home and longs for Jingpu, with the mountains behind it and the sea in front. It’s full of anticipation, and also the urge to leave home. It’s a song about everyday life.</p>
 <p>At first I combined it with Faye Wong’s “傳奇” (“Legend”), and it was surprisingly a match.</p>
 <p>I was also taking in a lot of different music, like Afro R&B. That got me thinking about how to bring those elements together with our language and culture through writing, songs and visuals, until it became the style of Usay Panan.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/04.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/05.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/04.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/05.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/06.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/06.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q2</span><h3 class="qa-q">If someone asked you today, “Cima kiso? Whose child are you?”, how would you answer?</h3></div>
 <p>This is how I think now: whether we grew up in the city or in our home communities, we’re all the result of changing times, crystals formed by this era.</p>
 <p>I’m playing one of the roles of this era, and real identity lies in ourselves. If I hadn’t grown up the way I did, I wouldn’t have a different perspective on my own community. Life is amazing.</p>
@@ -43,7 +43,7 @@ cover: /assets/uploads/stories/usay-panan/01.jpg
 <p>We’re grateful for the voices of those who came before. But now the pen has been handed to us. It’s precious, and it shines. We’ll keep the spirit of tradition and create from where our generation stands.</p>
 </div></section>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/07.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/07.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q4</span><h3 class="qa-q">For the stage or a music video, how do you usually decide on the styling? Is there a piece that means something special to you?</h3></div>
 <p>The visuals for “Cima Kiso” and “Aray ko Salikaka” were both made with designer <a href="https://www.instagram.com/qsurux_/">@qsurux_</a>, who is from Taroko.</p>
 <p>In the videos and at many live shows, I wear a necklace of Job’s tears. It’s a pure plant that Indigenous shamans often use to ward off evil, and I’ve heard it only grows where the water and soil are very clean.</p>

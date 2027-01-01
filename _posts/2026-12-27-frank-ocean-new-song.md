@@ -24,7 +24,7 @@ cover: /assets/uploads/stories/frank-ocean-new-song/cover.jpg
 <p>貼文以對話形式展開，先由「Taylor」一口氣補上新年、聖誕與週年紀念的祝福，再為自己總是遲到道歉；據報導，這段口白由演員 <a href="https://www.instagram.com/tayrussell/">Taylor Russell</a> 獻聲，她也將出演 Frank Ocean 首部執導長片。</p>
 </div></section>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/frank-ocean-new-song/01.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/frank-ocean-new-song/01.jpg" alt="" width="846" height="1129" style="--r:0.7493"></figure><div class="split-text">
 <p>接著輪到以「Me」標示的 Frank Ocean：他從自己每年聖誕的習慣唱起，場景由邁阿密的 Biscayne 一路跳到坎城；歌詞中，他坦承對孤單的恐懼，讓自己不斷愛上難以去愛的人。</p>
 </div></section>
 
@@ -32,7 +32,7 @@ cover: /assets/uploads/stories/frank-ocean-new-song/cover.jpg
 <p>後段則寫到一段無法公開的關係：寄往海外的禮物，他看不見對方拆開；想見對方的家人，也遭到拒絕；他形容自己是對方還沒準備好在聖誕晚餐上談起的話題，並在最後唱到年復一年重演的課題，以及對改變心懷感謝。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/frank-ocean-new-song/02.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/frank-ocean-new-song/03.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/frank-ocean-new-song/02.jpg" alt="" width="1200" height="1600" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/frank-ocean-new-song/03.jpg" alt="" width="674" height="899" style="--r:0.7497"></figure>
 
 這是 Frank Ocean 自 2020 年〈Dear April〉與〈Cayendo〉後，再度公開完整新作；歌曲目前尚未公布歌名，也未說明是否收錄於專輯或電影原聲帶之中。
 

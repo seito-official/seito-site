@@ -14,7 +14,7 @@ section: article
 
 Since 2018, Room Service has been held once a year for just two days, bringing together unconventional creators in art, independent publishing, fashion, music and even food in a single space to show the many faces of independent work.
 
-<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/room-service/01.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/room-service/02.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/room-service/03.jpg" alt=""></figure>
+<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/room-service/01.jpg" alt="" width="1499" height="2000" style="--r:0.7495"><img src="{{ site.baseurl }}/assets/uploads/stories/room-service/02.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/room-service/03.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
 Alongside the familiar regulars, this year adds many emerging Taiwanese creators. Continuing the international exchange that began the year before last, it gathers more than 20 creators and groups from Korea, Japan, France and Hong Kong, letting work from different cultures meet and creators and visitors chat face to face.
 

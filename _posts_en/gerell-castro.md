@@ -17,7 +17,7 @@ thumb: /assets/uploads/stories/gerell-castro/cover.jpg
 
 A dancer since childhood, Gerell has practiced slow motion down to the blink of an eye, so that every video plays like a small story. SEITO caught up with him to talk about how he makes it all look real.
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/06.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/12.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/06.jpg" alt="" width="2000" height="2667" style="--r:0.7499"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/12.jpg" alt="" width="2000" height="2667" style="--r:0.7499"></figure>
 
 <section class="split"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/v7.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/v7.jpg" autoplay muted loop playsinline controls preload="metadata"></video></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q1</span><h3 class="qa-q">In your videos you seem to run through rooms and walk into entirely new places, but you’re not really “moving.” When did you realize you could do this?</h3></div>
@@ -27,7 +27,7 @@ A dancer since childhood, Gerell has practiced slow motion down to the blink of 
 <p>I fell in love with making these videos. It’s a little funny to say, but I feel like I was born to do this.</p>
 </div></section>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/09.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/09.jpg" alt="" width="2000" height="2667" style="--r:0.7499"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q2</span><h3 class="qa-q">Where does your inspiration usually come from? Is there ever a moment, a place or something you see that makes you think, “I should film this”?</h3></div>
 <p>Honestly, anything can inspire me: a movie, a song, a video game. When I make these videos, I’m really just trying to tell a story.</p>
 <p>I see my videos as works of art. Each one tells a different story, with its own meaning and feeling.</p>

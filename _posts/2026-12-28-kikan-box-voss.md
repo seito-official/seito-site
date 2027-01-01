@@ -14,22 +14,22 @@ cover: /assets/uploads/stories/kikan-box-voss/07.jpg
 
 <p class="lede">一件衣服，到底能被怎麼穿？</p>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/01.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/01.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <p>臺北選品店 <a href="https://www.instagram.com/kikan_box/">KIKAN BOX</a> 邀請來東京選品店 <a href="https://www.instagram.com/voss_tokyo/">VOSS</a>，在大稻埕 <a href="https://www.instagram.com/road__sign/">Road Sign</a> 一起策劃快閃；兩者都是設計師 Archive &amp; Vintage 單品的收藏店鋪，更因此交織出一次富含文化的服飾交流。</p>
 <p>從可以上下顛倒穿的 Comme des Garçons，到近看才發現玄機的 Dolce &amp; Gabbana 褲子，SEITO 跟著兩位主理人一紅和 Retsu 逛了一圈，也再次體會到，這些衣服的魅力，要親自觸摸、試穿之後才感受得到。</p>
 </div></section>
 
 <figure class="pull"><blockquote>「東京有很多厲害的 Vintage 店，但 VOSS 給我的第一印象很不一樣。」</blockquote></figure>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/04.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/04.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <h2>臺北與東京在大稻埕碰頭</h2>
 <p>KIKAN BOX 主理人一紅在開店之前，就逛過這間藏在神宮前住宅區的選品店，對它的印象是風格多元，又帶點怪異。</p>
 <p>這次 VOSS 主理人 Retsu 帶著在東京挑選的單品來到臺北，兩間店首度合作，在大稻埕的 Road Sign 策劃 POP-UP。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/08.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/02.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/08.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/02.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/05.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/05.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <h2>穿梭在現實與夢境之間</h2>
 <p>在 Road Sign 保留的老屋木構屋頂、裸露樑柱與深色木地板之下，KIKAN BOX 放進帶有皺褶的白色帷幕、古典線板與金屬陳列架。</p>
 <p>間接光源和衣物的柔軟，與室內空間的古典、工業感相衝突，卻因此塑造介於現實與夢境之間的氛圍，也讓人自然放慢腳步感受。</p>
@@ -52,13 +52,13 @@ cover: /assets/uploads/stories/kikan-box-voss/07.jpg
 <p>Dolce &amp; Gabbana D&amp;G 的褲子，遠看是大面積的《維納斯的誕生》。</p>
 </div></section>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/03.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/03.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <h2>不同年代的文化在這裡交錯</h2>
 <p>就像 KIKAN BOX 與 VOSS 不同品牌、年代、風格的單品能在造型中混搭一樣，過往時尚的各種文化、思想、主義也在這裡交錯。</p>
 <p>對他們來說，流行或稀有程度不是重點，反倒更在意衣服和每個人之間感性的連結。</p>
 </div></section>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/06.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kikan-box-voss/06.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <h2>需要親自體會的重量</h2>
 <p>這種深刻的連結是需要親自體會的。</p>
 <p>照片看得出品牌和年份，卻傳達不了布料帶來的手感與重量，以及穿上之後，輪廓會怎麼跟著身體改變。</p>

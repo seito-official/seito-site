@@ -18,7 +18,7 @@ thumb: /assets/uploads/stories/gerell-castro/cover.jpg
 
 從小跳舞的 Gerell，把慢動作練到連眨眼都算進去，讓每一支影片都像一個小故事。這次 SEITO 找到 Gerell，聊聊他怎麼用慢動作讓一切看起來像真的。
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/06.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/12.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/06.jpg" alt="" width="2000" height="2667" style="--r:0.7499"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/12.jpg" alt="" width="2000" height="2667" style="--r:0.7499"></figure>
 
 <section class="split"><figure class="split-media"><video src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/v7.mp4" poster="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/v7.jpg" autoplay muted loop playsinline controls preload="metadata"></video></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q1</span><h3 class="qa-q">你的影片看起來像在房間裡奔跑、走進一個全新的地方，但你其實沒有真的「移動」；你是什麼時候發現自己做得到的？</h3></div>
@@ -28,7 +28,7 @@ thumb: /assets/uploads/stories/gerell-castro/cover.jpg
 <p>我愛上了做這些影片的過程；說起來有點好笑，但我覺得自己就是為了做這件事而生的。</p>
 </div></section>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/09.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/gerell-castro/09.jpg" alt="" width="2000" height="2667" style="--r:0.7499"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q2</span><h3 class="qa-q">你的靈感通常從哪裡來？有沒有哪個瞬間、地方或看到的東西，會讓你覺得「我應該拍這個」？</h3></div>
 <p>老實說，什麼都能給我靈感：一部電影、一首歌、一款電玩都可以。我做這些影片，其實就是想說一個故事。</p>
 <p>我把我的影片當成藝術作品，每一支都在說不同的故事，傳遞不同的意義和感受。</p>

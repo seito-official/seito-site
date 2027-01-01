@@ -12,22 +12,22 @@ section: article
 
 <p class="lede">“Keep the ability to find beauty, and you’ll never grow old.” That is KAFKA’s note on its AW26 collection.</p>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/02.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/02.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <p>Set against a vivid blue, the campaign shoots the melody in your headphones, the turning of a page, the rhythm of a swing and a bunch of flowers as everyday scenery, sketching the life the brand has in mind.</p>
 </div></section>
 
-<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/03.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/04.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/05.jpg" alt=""></figure>
+<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/03.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/04.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/05.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/06.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/06.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <p>The pieces pair comfortable fabrics with clean cuts. From pocketed trench coats and striped shirts to tailored trousers, embroidered details and relaxed proportions blend formal with casual and add a touch of the literary.</p>
 </div></section>
 
 
 For KAFKA, getting dressed is an extension of feeling the everyday. As long as there’s scenery in your eyes, you can dress young and free.
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/07.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/08.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/07.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/08.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/09.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/kafka-2026-aw/09.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <p>KAFKA 2026 AW COLLECTION goes on sale online on Thursday, December 17, and in stores from Friday, December 18, including WHITEROCK STORE, PLAIN-ME, UNDERGARDEN, JKS and TILL BASE.</p>
 </div></section>
 

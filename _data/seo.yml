@@ -1,0 +1,62 @@
+# 搜尋引擎用的標題與圖片描述。頁面上看到的標題不受影響。
+# 每篇文章一筆：zh / en 搜尋標題（約 30 個中文字或 60 個英文字母以內），alt / alt_en 是圖片主題。沒寫的文章會用原標題。
+pages:
+  /: { title: "SEITO｜時尚、創意與社群的文化媒體", title_en: "SEITO | Fashion, creativity and community from Taiwan" }
+  /articles/: { title: "文章：時尚、音樂、文化與品牌新訊", title_en: "Articles: fashion, music, culture and brands", desc: "SEITO 的時尚、音樂、設計與文化文章：品牌新品與快閃店、人物專訪、展覽與社會觀察。", desc_en: "SEITO’s articles on fashion, music, design and culture: new releases and pop-ups, interviews, exhibitions and commentary." }
+  /reels/: { title: "Reels：TALK NICE、KNOCK KNOCK 等影片企劃", title_en: "Reels: TALK NICE, KNOCK KNOCK and more", desc: "SEITO 的影片企劃：TALK NICE、GET IT DONE、KNOCK KNOCK、SEITO TALK 與 WEAR STORY PROJECT。", desc_en: "SEITO’s video series: TALK NICE, GET IT DONE, KNOCK KNOCK, SEITO TALK and WEAR STORY PROJECT." }
+  /creative/: { title: "Creative：品牌合作與影像企劃案例", title_en: "Creative: brand collaborations and productions", desc: "SEITO 與 THE NORTH FACE、BEAMS Taiwan、STORY WEAR 等品牌合作的影像、造型與內容企劃。", desc_en: "Films, styling and content SEITO has made with brands such as THE NORTH FACE, BEAMS Taiwan and STORY WEAR." }
+  /events/: { title: "Events：品牌派對、講座與活動紀錄", title_en: "Events: brand parties, talks and gatherings", desc: "SEITO 策劃與主持的活動：與 BEAMS、STÜSSY、MOSCOT、NAMESAKE 一起舉辦的派對與對談。", desc_en: "Events SEITO has planned and hosted, with BEAMS, STÜSSY, MOSCOT and NAMESAKE." }
+  /archive/: { title: "Archive：SEITO 雜誌與周邊", title_en: "Archive: SEITO magazine and merch", desc: "SEITO 推出過的實體雜誌 Issue 001、球衣與周邊。", desc_en: "Issue 001, jerseys and everything else SEITO has made in print and cloth." }
+  /about/: { title: "關於 SEITO：取自臺語「梳妝打扮」的文化媒體", title_en: "About SEITO, a media brand from Taiwan" }
+  /creative/ald-tnf-special-shoot/: { desc: "SEITO 為 Aimé Leon Dore x THE NORTH FACE 執行的特別拍攝企劃，負責創意統籌與製作。", desc_en: "A special shoot for Aimé Leon Dore x THE NORTH FACE, with creative direction and production by SEITO." }
+  /creative/beams-taiwan-besnap-pearl-fang/: { desc: "SEITO 為 BEAMS Taiwan 拍攝的 BESNAP 企劃，跟著新生代饒舌歌手方品融 Pearl Fang 走過臺北的午後。", desc_en: "BESNAP for BEAMS Taiwan: an afternoon in Taipei with rapper Pearl Fang." }
+  /creative/wear-story-project/: { desc: "SEITO 與 STORY WEAR、寶島製造共同策劃的影音系列，由 HowZ 拜訪木工、刺青與改裝匠人，聊何謂「職人」。", desc_en: "A video series with STORY WEAR in which HowZ visits a woodworker, a tattoo artist and a motor customizer to ask what mastering a craft means." }
+  /archive/issue-001-bundle/: { desc: "SEITO 首本實體雜誌 Issue 001：內含雜誌、WEEKEND SERVICE 托特包與特製別針。", desc_en: "SEITO’s first print magazine, Issue 001, bundled with the WEEKEND SERVICE tote bag and a pin." }
+  /archive/3rd-anniv-football-jersey/: { desc: "SEITO 三週年足球球衣，2024 年 11 月 8 日發售，以數字「39」與「LEX AVE.」紀念 SEITO 在紐約的起點。", desc_en: "SEITO’s third-anniversary football jersey, released November 8, 2024, with the number 39 and LEX AVE. for where SEITO began in New York." }
+  /archive/team-jersey/: { desc: "SEITO TEAM JERSEY 球衣的照片與細節。", desc_en: "Photos and details of the SEITO TEAM JERSEY." }
+posts:
+  song-ning-interview: { zh: "宋寧專訪：唱著「流浪貓」的慵懶煙嗓", en: "Song Ning interview: the smoky voice behind “stray cat”", alt: "宋寧", alt_en: "Song Ning" }
+  the-weeknd-hong-kong: { zh: "The Weeknd 寫給香港的情書", en: "The Weeknd’s love letter to Hong Kong", alt: "The Weeknd 香港", alt_en: "The Weeknd in Hong Kong" }
+  gta-2013-2026: { zh: "從 GTA V 到 GTA VI：2013–2026 世界變了多少", en: "From GTA V to GTA VI: how the world changed, 2013–2026", alt: "GTA V 與 GTA VI", alt_en: "GTA V and GTA VI" }
+  pokemon-ai-city: { zh: "神奇寶貝住進城市：AI 創作者 Şafak Gür 的短片", en: "Pokémon on city streets: the AI films of Şafak Gür", alt: "出現在城市街景裡的神奇寶貝", alt_en: "Pokémon in city streets" }
+  robert-pattinson-007: { zh: "Robert Pattinson 接演新一代 007，第 7 位 James Bond", en: "Robert Pattinson is the new 007, the seventh James Bond", alt: "Robert Pattinson", alt_en: "Robert Pattinson" }
+  hadouken-photos: { zh: "日本女高中生「被打飛」照片：2013 年的 Hadouken 迷因", en: "Hadouken photos: the Japanese schoolgirl meme of 2013", alt: "日本女高中生波動拳照片", alt_en: "Hadouken photos by Japanese schoolgirls" }
+  microphones: { zh: "音樂人的麥克風：舞臺上最常被忽略的造型", en: "Microphones on stage: the detail nobody talks about", alt: "音樂人的麥克風", alt_en: "Microphones on stage" }
+  gerell-castro: { zh: "Gerell Castro 專訪：在同一個地點拍出整個世界", en: "Gerell Castro interview: a whole world from one spot", alt: "Gerell Castro", alt_en: "Gerell Castro" }
+  hengtai-zonezone: { zh: "恆隆行 zonezone 展覽《電氣時態》與《區間》音樂企劃", en: "Hengstyle’s zonezone: electric style and black moon", alt: "恆隆行 zonezone《電氣時態》展覽", alt_en: "Hengstyle exhibition" }
+  troubled-waters-roarguns: { zh: "TROUBLED WATERS × ROARGUNS 專訪：叛逆與「愛與和平」", en: "TROUBLED WATERS × ROARGUNS interview: born rebels", alt: "TROUBLED WATERS × ROARGUNS", alt_en: "TROUBLED WATERS × ROARGUNS" }
+  curation-vs-creation: { zh: "當每個人都在「策展」，誰還在創作？", en: "When everyone is curating, who is still creating?", alt: "策展與創作", alt_en: "Curation and creation" }
+  htc-vivee: { zh: "HTC VIVEE：會聊天、會生氣的 AI 包包吊飾", en: "HTC VIVEE: the AI bag charm that talks back", alt: "HTC VIVEE 包包吊飾", alt_en: "HTC VIVEE bag charm" }
+  someshiit-iceland: { zh: "someshiit 山姆的冰島日記：Iceland Airwaves 即可拍", en: "someshiit in Iceland: a disposable-camera diary", alt: "someshiit 山姆拍下的冰島", alt_en: "Iceland photographed by someshiit" }
+  beams-boy-pop-up: { zh: "BEAMS BOY 臺北快閃：原宿限定商品與設計總監來臺", en: "BEAMS BOY pop-up in Taipei, with Harajuku exclusives", alt: "BEAMS BOY 臺北快閃", alt_en: "BEAMS BOY pop-up in Taipei" }
+  beams-sound-haus: { zh: "BEAMS SOUND HAUS：STUTS、9m88 同台 Legacy Taipei", en: "BEAMS SOUND HAUS: STUTS and 9m88 at Legacy Taipei", alt: "BEAMS SOUND HAUS", alt_en: "BEAMS SOUND HAUS" }
+  room-service-2026: { zh: "Room Service 2026 市集：出版、樂團與滷肉飯", en: "Room Service 2026: zines, bands and braised pork rice", alt: "Room Service 市集", alt_en: "Room Service market" }
+  vinyl-digging: { zh: "黑膠回來了，「挖黑膠」卻淡去了", en: "Vinyl is back, but what happened to digging?", alt: "黑膠唱片", alt_en: "Vinyl records" }
+  saint-laurent-levis: { zh: "Saint Laurent × Levi's 聯名亮相：Vaccarello 的最後禮物", en: "Saint Laurent x Levi’s: Vaccarello’s parting gift", alt: "Saint Laurent × Levi's 聯名", alt_en: "Saint Laurent x Levi’s" }
+  kafka-2026-aw: { zh: "KAFKA 2026 秋冬系列形象：一片鮮明的藍", en: "KAFKA AW26: everyday scenes against vivid blue", alt: "KAFKA 2026 秋冬系列", alt_en: "KAFKA AW26" }
+  pinterest-predicts-2027: { zh: "Pinterest Predicts 2027 趨勢：不想被演算法決定", en: "Pinterest Predicts 2027: tired of the algorithm", alt: "Pinterest Predicts 2027", alt_en: "Pinterest Predicts 2027" }
+  tnf-skims: { zh: "The North Face × SKIMS 2026 冬季：迷彩、反光與修身雪衣", en: "The North Face x SKIMS Winter 2026: camo and reflective", alt: "The North Face × SKIMS 2026 冬季系列", alt_en: "The North Face x SKIMS Winter 2026" }
+  invincible-vans-crash-work: { zh: "INVINCIBLE × Vans LX Authentic：第三度聯名的工裝細節", en: "INVINCIBLE x Vans LX Authentic: workwear, third time round", alt: "INVINCIBLE × Vans LX Authentic", alt_en: "INVINCIBLE x Vans LX Authentic" }
+  uniqlo-fleece: { zh: "UNIQLO 刷毛外套 30 年：從登報增產到 20 種新色", en: "UNIQLO fleece at 30: back in 20-plus colors", alt: "UNIQLO 刷毛外套", alt_en: "UNIQLO fleece" }
+  virgil-abloh-dreams: { zh: "Virgil Abloh「Dreams come true when you don't sleep」", en: "Virgil Abloh: “Dreams come true when you don’t sleep”", alt: "Virgil Abloh", alt_en: "Virgil Abloh" }
+  friction-maxxing: { zh: "Friction Maxxing 是什麼？年輕人為什麼刻意「找麻煩」", en: "What is friction maxxing? Choosing the harder way", alt: "Friction Maxxing", alt_en: "Friction maxxing" }
+  michael-caine: { zh: "Michael Caine 逝世，享耆壽 93 歲：1933–2026", en: "Michael Caine dies at 93: 1933–2026", alt: "Michael Caine", alt_en: "Michael Caine" }
+  kondo-kazuhisa: { zh: "《鋼彈》漫畫家近藤和久辭世，享年 67 歲", en: "Gundam manga artist Kazuhisa Kondo dies at 67", alt: "近藤和久", alt_en: "Kazuhisa Kondo" }
+  supreme-gucci: { zh: "Supreme × Gucci 聯名是真的嗎？紐約海報現身", en: "Supreme x Gucci: posters appear in New York", alt: "Supreme × Gucci 海報", alt_en: "Supreme x Gucci posters" }
+  carhartt-wip-holiday-2026: { zh: "Carhartt WIP 2026 節日系列：大衣、丹寧、睡衣與瓷器", en: "Carhartt WIP Holiday 2026: coats, denim and porcelain", alt: "Carhartt WIP 2026 節日系列", alt_en: "Carhartt WIP Holiday 2026" }
+  cayl-everyday-ground-cube: { zh: "CAYL 信義 A13 快閃：韓國戶外品牌的「日常方塊」", en: "CAYL pop-up in Taipei: the everyday cube", alt: "CAYL 信義 A13 快閃", alt_en: "CAYL pop-up in Taipei" }
+  ikea-storage-jacket: { zh: "IKEA 羽絨外套：塞得下一個行李箱，拉鍊頭是六角扳手", en: "IKEA Storage Jacket: it holds a whole suitcase", alt: "IKEA 收納羽絨外套", alt_en: "IKEA Storage Jacket" }
+  nipiko-taichung: { zh: "臺中勤美選品店 NIPIKO 開幕：一樓咖啡、二樓 16 個品牌", en: "NIPIKO, Taichung’s new select shop: coffee and 16 brands", alt: "臺中選品店 NIPIKO", alt_en: "NIPIKO in Taichung" }
+  pioneer-14ers: { zh: "Dr. Sole Pioneer 14ers：縮紋野牛皮登山靴", en: "Dr. Sole Pioneer 14ers: hiking boots in shrunken bison", alt: "Pioneer 14ers 登山靴", alt_en: "Pioneer 14ers boots" }
+  frank-ocean-christmas: { zh: "Frank Ocean 聖誕回歸？一張玫瑰照引發的倒數", en: "Is Frank Ocean back for Christmas? The roses, explained", alt: "Frank Ocean", alt_en: "Frank Ocean" }
+  groovy-yoke-connected-work-jacket: { zh: "GROOVY × YOKE 獨家工裝外套：兩種限定配色", en: "GROOVY x YOKE work jacket: two exclusive colors", alt: "GROOVY × YOKE 工裝外套", alt_en: "GROOVY x YOKE work jacket" }
+  rec-on-record: { zh: "REC 三週年「ON RECORD」：飾品、拍貼機與新品", en: "REC turns three: ON RECORD", alt: "REC 三週年 ON RECORD", alt_en: "REC third anniversary, ON RECORD" }
+  usay-panan: { zh: "Usay Panan 專訪：把 Afrobeat 融進原住民母語", en: "Usay Panan interview: Afrobeat in an Indigenous tongue", alt: "Usay Panan", alt_en: "Usay Panan" }
+  blink-effect-new-works: { zh: "Blink Effect 七款新作：臺灣皮革與金屬配件品牌", en: "Blink Effect: seven new accessories from Taiwan", alt: "Blink Effect 配件", alt_en: "Blink Effect accessories" }
+  anowhereman-womenswear: { zh: "ANOWHEREMAN 首個女裝系列：NIPIKO 與 BEHIND US 快閃", en: "ANOWHEREMAN’s first womenswear: two pop-ups", alt: "ANOWHEREMAN 女裝系列", alt_en: "ANOWHEREMAN womenswear" }
+  norihisa-mizuta-exhibition: { zh: "水田典寿個展：迪化街 URA.219 的漂流木雕刻", en: "Norihisa Mizuta’s driftwood sculptures at URA.219, Taipei", alt: "水田典寿的漂流木雕刻作品", alt_en: "Driftwood sculpture by Norihisa Mizuta" }
+  frank-ocean-new-song: { zh: "Frank Ocean 新歌無預警公開：近 6 分鐘的車內演唱", en: "Frank Ocean’s new song: six minutes in a moving car", alt: "Frank Ocean", alt_en: "Frank Ocean" }
+  kikan-box-voss: { zh: "KIKAN BOX × VOSS 快閃：大稻埕的 Archive 古著選品", en: "KIKAN BOX × VOSS pop-up: archive fashion in Taipei", alt: "KIKAN BOX × VOSS 快閃", alt_en: "KIKAN BOX × VOSS pop-up" }
+  nanga-pop-up: { zh: "NANGA 新光三越南西快閃店：時間、地點與羽絨外套", en: "NANGA pop-up at Shin Kong Mitsukoshi Nanxi, Taipei", alt: "NANGA 南西快閃店", alt_en: "NANGA pop-up in Taipei" }
+  one-hobby-2027: { zh: "2027 年選一個興趣，當個「愛好者」就夠了", en: "In 2027, pick one hobby and be an amateur", alt: "2027 年當個愛好者", alt_en: "Being an amateur in 2027" }
+  minsheng-daydream-mural: { zh: "民生早午餐 by 貓下去壁畫《民生白日夢》：藝術家李承道", en: "Chen-Dao Lee’s mural at Daily by Meowvelous, Taipei", alt: "李承道壁畫《民生白日夢》與民生早午餐", alt_en: "Chen-Dao Lee’s mural at Daily by Meowvelous" }

@@ -19,16 +19,16 @@ cover: /assets/uploads/stories/usay-panan/01.jpg
 <p><small>（Panan 法定系統拼作 Pa'enan，此專訪以 Panan 稱呼之）</small></p>
 </div></section>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/03.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/03.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q1</span><h3 class="qa-q">有沒有哪一首古謠、哪位長輩或哪個契機，讓你決定開始寫、唱自己的歌？</h3></div>
 <p>有一首關於「夫從妻居」的靜浦古調，講的是女婿入贅到女方家，對靜浦部落依山傍海的環境很是嚮往，充滿期盼，也有想離家出走的心情；這是一首生活歌謠。</p>
 <p>一開始，我把這首歌和王菲的〈傳奇〉結合在一起，意外地很 match。</p>
 <p>我也一直在吸收很多不同風格的音樂，像是 Afro R&B；這讓我開始思考怎麼把這些元素和母語、文化底蘊，透過創作、歌曲與影像結合在一起，最後變成 Usay Panan 的風格。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/04.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/05.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/04.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/05.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/06.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/06.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q2</span><h3 class="qa-q">如果今天再有人問你「Cima kiso？你是誰的小孩？」，你會怎麼回答？</h3></div>
 <p>我現在會這樣想：不管我們是在都市還是原鄉長大，都是見證時代更迭的結果與脈絡，是這個時代所產出的結晶。</p>
 <p>我在扮演這個時代裡的某一個角色，而真正的身分認同在我們自己身上；假如我沒有這樣的成長歷程，就不會有不同的視角來看待自己的部落，生命很神奇。</p>
@@ -44,7 +44,7 @@ cover: /assets/uploads/stories/usay-panan/01.jpg
 <p>我們感謝前人的聲音，但現在書寫的筆交到了我們手上，非常珍貴，也閃閃發亮；我們將保留傳統的精神，並以新世代為創作的出發點。</p>
 </div></section>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/07.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/usay-panan/07.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <div class="qa-head"><span class="qa-num">Q4</span><h3 class="qa-q">上台或拍 MV 的時候，造型通常怎麼決定？有沒有哪樣單品對你有特別的意義？</h3></div>
 <p>〈Cima Kiso〉與〈Aray ko Salikaka〉的影像，都是和來自太魯閣的設計師 <a href="https://www.instagram.com/qsurux_/">@qsurux_</a> 合作。</p>
 <p>在影像和許多場現場演出裡，我都會戴著薏苡珠項鍊：薏苡是原住民巫師常用來驅邪的一種乾淨植物，聽說要在非常純淨的水和土地裡才長得出來。</p>

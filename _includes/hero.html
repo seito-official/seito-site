@@ -5,7 +5,7 @@
 </figure>
 {% elsif page.cover %}
 <figure class="article-hero">
-  <img src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }}"{% assign ht = site.data.thumbs[page.cover] %}{% if ht %} data-r="{{ ht.w | times: 1.0 | divided_by: ht.h }}" style="aspect-ratio: auto {{ ht.w }} / {{ ht.h }}"{% endif %}>
+  <img src="{{ page.cover | relative_url }}" alt="{{ pic_alt | default: page.title }}" fetchpriority="high"{% assign ht = site.data.thumbs[page.cover] %}{% if ht %} data-r="{{ ht.w | times: 1.0 | divided_by: ht.h }}" style="aspect-ratio: auto {{ ht.w }} / {{ ht.h }}"{% endif %}>
   {% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}
 </figure>
 {% endif %}

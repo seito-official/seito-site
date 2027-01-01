@@ -18,7 +18,7 @@ section: article
 <p>從創立開始，BEAMS 就不只賣衣服，也透過音樂、藝術與設計分享它對生活風格的看法。在它眼裡，穿上喜歡的衣服和播一首喜歡的歌，都是表達自己的方式；這次則以音樂為主軸，探索音樂與時尚之間的連結。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/04.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/05.jpg" alt="" width="2000" height="2000" style="--r:1.0000"><img src="{{ site.baseurl }}/assets/uploads/stories/sound-haus/04.jpg" alt="" width="2000" height="2000" style="--r:1.0000"></figure>
 
 同台的是日本音樂製作人 [STUTS](https://www.instagram.com/stuts_atik/) 與臺灣創作歌手 [9m88](https://www.instagram.com/9m88/)。STUTS 是 1989 年出生的 Trackmaker，曾為日劇《大豆田永久子與三個前夫》創作主題曲〈Presence〉，並先後兩度站上日本武道館舉辦專場；9m88 則以爵士為基礎，融合 R&B、Neo-Soul 與 Hip-Hop，服裝設計出身的她，也常透過服裝、影像與舞台呈現自己的美學。
 

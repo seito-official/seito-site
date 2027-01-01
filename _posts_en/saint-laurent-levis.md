@@ -12,15 +12,15 @@ section: article
 
 <p class="lede">Saint Laurent x Levi’s has finally made its official appearance in a campaign.</p>
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/02.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/02.jpg" alt="" width="1600" height="2000" style="--r:0.8000"></figure><div class="split-text">
 <p><a href="https://www.instagram.com/ysl/">Saint Laurent</a> recently unveiled its Spring 27 campaign, art directed by former creative director <a href="https://www.instagram.com/anthonyvaccarello/">Anthony Vaccarello</a>, who announced his departure in October, and shot by <a href="https://www.instagram.com/petrafcollins/">Petra Collins</a>. The season is still his work, which gives these images a hint of farewell.</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/03.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/04.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/03.jpg" alt="" width="1600" height="2000" style="--r:0.8000"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/04.jpg" alt="" width="1600" height="2000" style="--r:0.8000"></figure>
 
 The cast includes <a href="https://www.instagram.com/zoeisabellakravitz/">Zoë Kravitz</a>, <a href="https://www.instagram.com/roses_are_rosie/">ROSÉ</a>, <a href="https://www.instagram.com/charlottecardin/">Charlotte Cardin</a>, <a href="https://www.instagram.com/anja_rubik/">Anja Rubik</a> and <a href="https://www.instagram.com/sayyidalami/">Sayyid Alami</a>. The stars are three bags, the SIMONE, NIKI and SAILOR, with the much-anticipated Levi’s® 501® collaboration woven in between.
 
-<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/06.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/07.jpg" alt=""></figure>
+<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/05.jpg" alt="" width="1080" height="1350" style="--r:0.8000"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/06.jpg" alt="" width="1080" height="1350" style="--r:0.8000"><img src="{{ site.baseurl }}/assets/uploads/stories/ysl-levis/07.jpg" alt="" width="1080" height="1350" style="--r:0.8000"></figure>
 
 News of the 501® had already spread online in November. Now it’s official: working from a 1970s 501® in the Levi’s archive, the two have made three limited washes in light blue, indigo and black. It’s also the first time the collaboration has appeared in the house’s own imagery.
 

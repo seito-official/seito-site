@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel>
+<title>SEITO</title><link>{{ site.url }}/</link><description>{{ site.description | strip | xml_escape }}</description><language>zh-tw</language>
+<atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+{% for p in site.posts limit: 30 %}{% assign pic = p.thumb | default: p.cover %}<item><title>{{ p.title | xml_escape }}</title><link>{{ p.url | absolute_url }}</link><guid isPermaLink="true">{{ p.url | absolute_url }}</guid><pubDate>{{ p.date | date_to_rfc822 }}</pubDate><category>{{ p.category | xml_escape }}</category><description>{{ p.dek | xml_escape }}</description>{% if pic %}<media:content url="{{ pic | absolute_url }}" medium="image"/>{% endif %}</item>
+{% endfor %}</channel></rss>

@@ -23,7 +23,7 @@ cover: /assets/uploads/stories/pokemon/stage.jpg
 <p>類似的內容不只出現在他的帳號，<a href="https://www.instagram.com/animetrue.ai/">@animetrue.ai</a>、<a href="https://www.instagram.com/sparkd.thestudio/">@sparkd.thestudio</a> 等 AI 創作帳號，也加入這股風潮；而這股風潮也不限於神奇寶貝，同樣有創作者把其他動漫角色放進日常場景；即便角色與畫面各不相同，帶給觀眾的共同點卻是一樣的。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/machamp.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/onsen.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/machamp.jpg" alt="" width="1200" height="1600" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/onsen.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure>
 
 這些畫面不會讓人信以為真，我們一眼就能看出這不過是科技進步下，又一個製作過程愈漸容易的 AI 創作。
 
@@ -31,4 +31,4 @@ cover: /assets/uploads/stories/pokemon/stage.jpg
 <p>但是，它同時也喚醒了我們已經很久沒做的白日夢：幻想與神奇寶貝們一同生活的場景。這樣不可能成真的想像，在撲朔迷離的當下，也不是件壞事。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/hypno.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/carwash.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/hypno.jpg" alt="" width="1200" height="1600" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/pokemon/carwash.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure>

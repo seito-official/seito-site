@@ -78,10 +78,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // article pictures
   $$('.article-body .split').forEach(function (s) { if (s.querySelector('.split-text > .qa-head')) s.classList.add('has-q'); });
   var media = function (el) { return el.matches('img, video') ? el : el.querySelector('img, video'); };
-  var ratio = function (m) { return m.tagName === 'VIDEO' ? m.videoWidth / m.videoHeight : m.naturalWidth / m.naturalHeight; };
+  var ratio = function (m) { return m.tagName === 'VIDEO' ? m.videoWidth / m.videoHeight : m.naturalWidth ? m.naturalWidth / m.naturalHeight : +m.getAttribute('width') / +m.getAttribute('height'); };
   var ready = function (row, fn) {
     var ms = $$('img, video', row), run = function () { var r = ms.map(ratio); if (r.every(function (x) { return x > 0; })) fn(r); };
-    ms.forEach(function (m) { m.loading = 'eager'; m.addEventListener(m.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', run); }); run();
+    ms.forEach(function (m) { m.addEventListener(m.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', run); }); run();
   };
   $$('.article-body .m-pair').forEach(function (row) {
     ready(row, function (r) {

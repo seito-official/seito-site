@@ -22,24 +22,24 @@ section: article
 
 收藏黑膠不是件壞事，但如果把「擁有黑膠」看成結果，那在這場復興裡，我們或許都太在意結果了。專注在買到哪一張、封面該放在哪面牆上、拍起來好不好看，而在結果之前，原本還有一段更長的過程，叫作「挖唱片」。
 
-<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/04.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/07.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/10.jpg" alt=""></figure>
+<figure class="m-trio"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/04.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/07.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/10.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure>
 
-<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/03.jpg" alt=""></figure><div class="split-text">
+<section class="split rev"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/03.jpg" alt="" width="1500" height="2000" style="--r:0.7500"></figure><div class="split-text">
 <p>挖唱片沒有什麼效率可言，大致流程就是走進一間唱片行，蹲在一排排唱片箱前，一張一張地邊翻邊看；瀏覽著大多數沒見過的封面、名字，可能翻了一個下午之後空手而回，也可能在某個角落，抽出一張你從沒想過會喜歡的唱片。</p>
 <p>但這份「沒想過」，正是挖唱片過程裡最迷人的地方。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/05.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/11.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/05.jpg" alt="" width="1011" height="1349" style="--r:0.7494"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/11.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure>
 
 <figure class="pull"><blockquote>串流平臺比你還懂你自己，但它很難給你「你從沒想過會喜歡的」。</blockquote></figure>
 
 它知道你昨天聽了什麼、今天大概會想聽什麼，它知道你今年喜歡什麼、誰能當你的 Audio Twin；但那份「沒想過」，根本無從靠數據預測出來。
 
-<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/06.jpg" alt=""></figure><div class="split-text">
+<section class="split"><figure class="split-media"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/06.jpg" alt="" width="1200" height="1600" style="--r:0.7500"></figure><div class="split-text">
 <p>挖唱片則是種相反的經驗：沒有推薦，只有你和一整箱未知；拿起哪一張、因為哪個封面停下又被哪段旋律留住，全都是你的選擇與那一點偶然。</p>
 </div></section>
 
-<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/01.jpg" alt=""><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/09.jpg" alt=""></figure>
+<figure class="m-pair"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/01.jpg" alt="" width="1500" height="2000" style="--r:0.7500"><img src="{{ site.baseurl }}/assets/uploads/stories/vinyl/09.jpg" alt="" width="940" height="1254" style="--r:0.7496"></figure>
 
 這和品味無關，也不需要證明什麼。
 
